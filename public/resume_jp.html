@@ -94,7 +94,7 @@
 <div class="section">
   <div class="section-title">要約</div>
   <div class="summary">
-    DevOps Engineer の高東見です。
+    Software Engineer の高東見です。
     Terraform と Kubernetes ベースのインフラを、PR 承認なしには変更できない GitOps 構造へ移行し、移行中に遭遇した Atlantis の不具合は迂回せず原因を突き止めて上流にマージさせました（v0.41.0）。
     散在していた社内の業務データは組織全体で見る生産性指標にまとめ、営業部門のリード対応のように開発チームの外にある問題も現場ヒアリングから計測・定着まで自分で担当しています。
   </div>
@@ -109,7 +109,7 @@
     <div class="row"><span class="label">(プログラミング)</span> Golang, Python, Java, SQL</div>
     <div class="row"><span class="label">(AI 開発ツール)</span> Claude Code, Codex, Gemini, Notion Custom Agent, Obsidian, MCP</div>
     <div class="row"><span class="label">(AI/ML &amp; セキュリティ)</span> BERT, Hugging Face, NetworkX, NLP, Gemini, WebAssembly, SpinKube</div>
-    <div class="row"><span class="label">(フレームワーク)</span> Spring Boot, Apollo Federation, GraphQL, Django, FastAPI, Node.js</div>
+    <div class="row"><span class="label">(フレームワーク)</span> Spring Boot, Apollo Federation, GraphQL</div>
     <div class="row"><span class="label">(言語)</span> 韓国語 (ネイティブ), 英語 (日常会話), 日本語 (日常会話)</div>
   </div>
 </div>
@@ -124,25 +124,28 @@
       <span class="entry-date">2026.01 - 在職中</span>
     </div>
     <div class="entry-sub">
-      <span>DevOps Engineer / Infra · Platform · AX</span>
+      <span>Software Engineer / Business Platform チーム | 2026.07 - 在職中</span>
       <span>ソウル, 韓国</span>
+    </div>
+    <div class="entry-sub">
+      <span>DevOps チームインターン | 2026.01 - 2026.06</span>
     </div>
     <ul>
       <li>Terraform・Atlantis で社内 GitOps 環境を構築
         <ul>
-          <li>Helm Chart で Atlantis を Kubernetes にデプロイ、PR 単位の承認を強制し Terraform 作業の監査証跡を全件確保。2026.01 以降、社内のインフラ変更は全件この経路のみで運用中</li>
-          <li>AWS AssumeRole の最小権限に移行、開発者ローカルの Access Key を全量回収</li>
+          <li>Helm Chart で Atlantis を Kubernetes にデプロイ、PR 単位の承認を強制し Terraform 作業の監査証跡を確保</li>
+          <li>AWS AssumeRole の最小権限に移行、開発者ローカルの Access Key を回収</li>
         </ul>
       </li>
       <li>インバウンドリード SLA 体系を構築
         <ul>
-          <li>リード受付から担当者アサインまでの平均を 33.6 時間から 0.4 時間へ短縮 (98.7% 短縮)、1 時間以内の担当者アサイン率 9% → 86%</li>
+          <li>リード受付から担当者アサインまでの平均を 33.6 時間から 0.4 時間へ短縮、1 時間以内の担当者アサイン率 9% → 86%</li>
           <li>営業時間 (週末・祝日・時間外を除外) 基準で SLA を自動計測し、放置リードの通知・エスカレーションを構築</li>
         </ul>
       </li>
       <li>社内 AX 生産性指標の体系を構築 (測定指標として DORA を採用)
         <ul>
-          <li>1 日 200 件以上の業務を自動分類 (社内検証基準の分類精度 91.7%) しデプロイ・障害データを収集、2026.02 から毎日自動算出を運用中</li>
+          <li>1 日 200 件以上の業務を自動分類しデプロイ・障害データを収集、2026.02 から毎日自動算出を運用中</li>
           <li>チーム別のデプロイ基準を合意・文書化し算出基準として固定</li>
         </ul>
       </li>
@@ -182,7 +185,7 @@
       <span>Amazon Web Services (AWS)</span>
     </div>
     <ul>
-      <li>Group Leader としてコアメンバーを組成し、SNS 運営と学内コミュニティ環境を構築。専攻を問わず学生向けクラウド実習セッションを運営 (資料制作・実習環境の事前検証)</li>
+      <li>Group Leader としてコアメンバーを組成し、SNS 運営と学内コミュニティ環境を構築。専攻を問わず学生向けクラウド実習セッションを運営 (資料制作・実習環境の事前検証)。Group Leader としてイベントを16回以上開催</li>
       <li>Dongguk Dev Conference 2026 を統括 (2026.10.02)。UMC、CAPS、GDGoC、Likelion など東国大の開発サークルから約100名、企画から当日運営、外部登壇者の招致まで担当</li>
       <li>AWS SBG Apex Badge を取得、<a href="https://www.linkedin.com/company/aws-student-builder-group-at-dongguk-university/">LinkedIn グループページ ↗</a> を運営</li>
     </ul>
@@ -216,7 +219,7 @@
       <span><a href="https://github.com/runatlantis/atlantis/pull/6186">github.com/runatlantis/atlantis/pull/6186 ↗</a></span>
     </div>
     <ul>
-      <li>autoplan のバグ修正: FetchPullStatus() が呼ばれず IsMergeable が常に false (Go ゼロ値) となり、plan_requirements: [mergeable] 設定時にクリーンな PR がすべてブロックされる問題を解決</li>
+      <li>autoplan のバグ修正: FetchPullStatus() が呼ばれず IsMergeable が常に false (Go ゼロ値) となり、plan_requirements: [mergeable] 設定時にクリーンな PR がブロックされる問題を解決</li>
     </ul>
   </div>
 
@@ -226,10 +229,10 @@
       <span class="entry-date">2025.12</span>
     </div>
     <div class="entry-sub">
-      <span><a href="https://github.com/spinframework/spin-python-sdk/pull/128">github.com/spinframework/spin-python-sdk ↗</a></span>
+      <span><a href="https://github.com/spinframework/spin-python-sdk/pull/124">github.com/spinframework/spin-python-sdk ↗</a></span>
     </div>
     <ul>
-      <li>Spin Framework によるサーバーレス WebAssembly アプリケーション開発のための Python SDK を改善するため、PR 3 件・Issue 3 件を貢献</li>
+      <li>Spin Python SDK の Postgres サンプルがクエリ結果を表形式で返すよう修正し、他ユーザーの Issue を解決。サンプル README の誤り 2 件 (#126, #128) も修正</li>
     </ul>
   </div>
 </div>
@@ -248,8 +251,8 @@
       <span><a href="https://github.com/Softbank-Final">GitHub ↗</a> &nbsp;|&nbsp; <a href="https://builder.aws.com/content/3I2Mw8lAM0x9sODvAwmHN8RylXM/building-a-faas-on-ec2-without-lambda-and-splitting-cold-start-into-three-layers">AWS Article ↗</a></span>
     </div>
     <ul>
-      <li>AWS EC2 上にセルフホスト型 FaaS プラットフォームを設計。Docker Warm Pool (Pause/Unpause) により Cold Start を改善 (3 秒 → 0.2 秒)、リアルタイムメモリ分析 Auto-Tuner で関数別の適正メモリを算定 (分析基準で最大 96% の過剰割当)</li>
-      <li>リクエスト量に応じたオートスケーリングを自ら設計：CPU使用率ではなくSQSの待機リクエスト数を基準に拡張し、負荷がサーバーに反映される前に対応。EC2ウォームプールでインスタンスを停止状態で待機させ、常時2台分の費用で5台分の拡張を準備（1万件のリクエストを約11秒で処理）</li>
+      <li>AWS EC2 上にセルフホスト型 FaaS プラットフォームを設計。チームではインフラとセキュリティを担当し、インフラ全体を Terraform で記述 (Multi-AZ、WAF 5 種、IAM 最小権限)</li>
+      <li>リクエスト量に応じたオートスケーリングを自ら設計：CPU使用率ではなくSQSの待機リクエスト数を基準に拡張し、負荷がサーバーに反映される前に対応</li>
     </ul>
   </div>
 
@@ -263,7 +266,7 @@
       <span><a href="https://github.com/Roomeya">GitHub ↗</a></span>
     </div>
     <ul>
-      <li>Terraform IaC で AWS フルサーバーレスアーキテクチャを設計。Lambda 9 個、Step Functions マッチングワークフロー、DynamoDB 4 テーブル、API Gateway HTTP API v2、Cognito OAuth 2.0、SES メール連携を実装し、オフシーズンの待機コストゼロ (scale-to-zero) を達成</li>
+      <li>Terraform IaC で AWS サーバーレスアーキテクチャを設計。Lambda 9 個、Step Functions マッチングワークフロー、DynamoDB 4 テーブル、API Gateway HTTP API v2、Cognito OAuth 2.0、SES メール連携を実装し、学期初め以外は利用量に合わせて縮小するサーバーレス (scale-to-zero) 構成</li>
     </ul>
   </div>
 
@@ -320,7 +323,6 @@
   <div class="skills-grid">
     <div class="row"><span class="label">U-LINC アドベンチャーデザインコンテスト 奨励賞</span> · 2022.12 · 東国大学校 LINC 3.0 事業団長</div>
     <div class="row"><span class="label">学内学習施設 混雑度分析システム 奨励賞</span> · 2022.12 · 東国大学校 LINC 3.0 事業団長</div>
-    <div class="row"><span class="label">トーチ章 (횃불상)</span> · 2023.08 · 大韓民国 陸軍情報通信学校長</div>
     <div class="row"><span class="label">SoftBank Hackathon 本戦進出</span> · 2025.12 · NanoGrid</div>
   </div>
 </div>

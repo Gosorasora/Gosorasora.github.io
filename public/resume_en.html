@@ -100,7 +100,7 @@
 <div class="section">
   <div class="section-title">Summary</div>
   <div class="summary">
-    I am Ko Donghyeon, a DevOps Engineer.
+    I am Ko Donghyeon, a Software Engineer.
     I moved Terraform and Kubernetes infrastructure onto a GitOps workflow where nothing changes without PR approval, and when a bug in Atlantis blocked that rollout I traced the cause instead of working around it and got the fix merged upstream (v0.41.0).
     I turned scattered internal work data into a productivity metric the whole organization sees, and I take on problems outside the engineering team as well, like the sales team's lead response, from on-site interviews through measurement and adoption.
   </div>
@@ -115,7 +115,7 @@
     <div class="row"><span class="label">(Programming)</span> Golang, Python, Java, SQL</div>
     <div class="row"><span class="label">(AI Dev Tools)</span> Claude Code, Codex, Gemini, Notion Custom Agent, Obsidian, MCP</div>
     <div class="row"><span class="label">(AI/ML & Security)</span> BERT, Hugging Face, NetworkX, NLP, Gemini, WebAssembly, SpinKube</div>
-    <div class="row"><span class="label">(Frameworks)</span> Spring Boot, Apollo Federation, GraphQL, Django, FastAPI, Node.js</div>
+    <div class="row"><span class="label">(Frameworks)</span> Spring Boot, Apollo Federation, GraphQL</div>
     <div class="row"><span class="label">(Languages)</span> Korean (Native), English (Conversational), Japanese (Conversational)</div>
   </div>
 </div>
@@ -130,32 +130,35 @@
       <span class="entry-date">Jan 2026 - Present</span>
     </div>
     <div class="entry-sub">
-      <span>DevOps Engineer / Infra, Platform, AX</span>
+      <span>Software Engineer, Business Platform Team | Jul 2026 - Present</span>
       <span>Seoul, South Korea</span>
+    </div>
+    <div class="entry-sub">
+      <span>DevOps Intern, DevOps Team | Jan 2026 - Jun 2026</span>
     </div>
     <ul>
       <li>Built the company GitOps environment with Terraform and Atlantis
         <ul>
-          <li>Deployed Atlantis on Kubernetes via Helm chart; PR-level approval gives every Terraform operation an audit trail, and since Jan 2026 every infrastructure change has gone through this path only</li>
-          <li>Cut AWS access over to least-privilege AssumeRole and revoked every local developer key</li>
+          <li>Deployed Atlantis on Kubernetes via Helm chart; PR-level approval gives Terraform operations an audit trail</li>
+          <li>Cut AWS access over to least-privilege AssumeRole and revoked local developer keys</li>
         </ul>
       </li>
       <li>Built an SLA system for inbound leads
         <ul>
-          <li>Cut lead intake-to-owner assignment from 33.6h to 0.4h on average (98.7% faster); leads assigned to an owner within 1h rose from 9% to 86%</li>
+          <li>Cut lead intake-to-owner assignment from 33.6h to 0.4h on average; leads assigned to an owner within 1h rose from 9% to 86%</li>
           <li>SLA measured on business hours only (weekends, holidays, after-hours excluded), with escalation for untouched leads</li>
         </ul>
       </li>
       <li>Built the internal AX productivity metric system (DORA adopted as the measure)
         <ul>
-          <li>Auto-classifies 200+ tasks per day (91.7% classification accuracy on internal review) to collect deploy and incident data; running daily since Feb 2026</li>
+          <li>Auto-classifies 200+ tasks per day to collect deploy and incident data; running daily since Feb 2026</li>
           <li>Agreed and documented per-team deploy criteria as the fixed basis</li>
         </ul>
       </li>
       <li>Built and ran internal Notion agents
         <ul>
           <li>Agent reviews deployment quality automatically and links release-related tasks, keeping the data consistent</li>
-          <li>Notion Workers turn calendar events into meeting notes, rolled out company-wide and in use since</li>
+          <li>Notion Workers turn calendar events into meeting notes, rolled out company-wide and still in use</li>
           <li>Per-vendor (Vertex AI, AI Studio, OpenAI) LLM cost labeling; built the usage monitoring and alerting system</li>
         </ul>
       </li>
@@ -187,8 +190,8 @@
       <span>Amazon Web Services (AWS)</span>
     </div>
     <ul>
-      <li>As Group Leader, built a core-member team to run SNS channels and the on-campus community, and runs hands-on cloud sessions for students of all majors (session material, full lab dry-runs)</li>
-      <li>Led Dongguk Dev Conference 2026 (2026.10.02): about 100 developers from Dongguk clubs including UMC, CAPS, GDGoC and Likelion; owned planning, operations and external speaker outreach</li>
+      <li>As Group Leader, built a core-member team to run SNS channels and the on-campus community, and runs hands-on cloud sessions for students of all majors (session material, full lab dry-runs); 16+ events as Group Leader</li>
+      <li>Organized Dongguk Dev Conference 2026 (2026.10.02): about 100 developers from Dongguk clubs including UMC, CAPS, GDGoC and Likelion; owned planning, operations and external speaker outreach</li>
       <li>Earned the AWS SBG Apex Badge; runs the <a href="https://www.linkedin.com/company/aws-student-builder-group-at-dongguk-university/">LinkedIn group page ↗</a></li>
     </ul>
   </div>
@@ -221,7 +224,7 @@
       <span><a href="https://github.com/runatlantis/atlantis/pull/6186">github.com/runatlantis/atlantis/pull/6186 ↗</a></span>
     </div>
     <ul>
-      <li>Fixed autoplan bug where FetchPullStatus() was never called, causing IsMergeable to always be false (Go zero value) and blocking all clean PRs when plan_requirements: [mergeable] was set</li>
+      <li>Fixed autoplan bug where FetchPullStatus() was never called, causing IsMergeable to always be false (Go zero value) and blocking clean PRs when plan_requirements: [mergeable] was set</li>
     </ul>
   </div>
 
@@ -231,10 +234,10 @@
       <span class="entry-date">Dec 2025</span>
     </div>
     <div class="entry-sub">
-      <span><a href="https://github.com/spinframework/spin-python-sdk/pull/128">github.com/spinframework/spin-python-sdk ↗</a></span>
+      <span><a href="https://github.com/spinframework/spin-python-sdk/pull/124">github.com/spinframework/spin-python-sdk ↗</a></span>
     </div>
     <ul>
-      <li>Contributed 3 merged PRs and 3 issues to the Spin Python SDK, the toolchain for running serverless WebAssembly workloads</li>
+      <li>Fixed the Spin Python SDK Postgres example so it returns query results as a table, resolving another user's issue; also fixed two example README errors (#126, #128)</li>
     </ul>
   </div>
 </div>
@@ -253,8 +256,8 @@
       <span><a href="https://github.com/Softbank-Final">GitHub ↗</a> &nbsp;|&nbsp; <a href="https://builder.aws.com/content/3I2Mw8lAM0x9sODvAwmHN8RylXM/building-a-faas-on-ec2-without-lambda-and-splitting-cold-start-into-three-layers">AWS Article ↗</a></span>
     </div>
     <ul>
-      <li>Built a self-hosted FaaS platform on AWS EC2. A Docker warm pool (pause/unpause) cut cold start (3s → 0.2s), and a real-time memory auto-tuner sized per-function memory (analysis showed up to 96% over-allocation)</li>
-      <li>Designed autoscaling from scratch: scaled on SQS queue depth instead of CPU so capacity reacts before load reaches the servers, and held instances stopped in an EC2 warm pool so the cost of two keeps five ready (10,000 requests in about 11 seconds).</li>
+      <li>Built a self-hosted FaaS platform on AWS EC2; owned infrastructure and security on the team and wrote the whole infrastructure in Terraform (Multi-AZ, WAF with 5 rule groups, IAM least privilege)</li>
+      <li>Designed autoscaling from scratch: scaled on SQS queue depth instead of CPU so capacity reacts before load reaches the servers.</li>
     </ul>
   </div>
 
@@ -268,7 +271,7 @@
       <span><a href="https://github.com/Roomeya">GitHub ↗</a></span>
     </div>
     <ul>
-      <li>Designed a full serverless AWS stack in Terraform: 9 Lambda functions, a Step Functions matching workflow, 4 DynamoDB tables, API Gateway HTTP API v2, Cognito, SES. Scale-to-zero cut idle cost to $0</li>
+      <li>Designed a serverless AWS stack in Terraform: 9 Lambda functions, a Step Functions matching workflow, 4 DynamoDB tables, API Gateway HTTP API v2, Cognito, SES; scales to zero outside the start of semester</li>
     </ul>
   </div>
 
@@ -325,7 +328,6 @@
   <div class="skills-grid">
     <div class="row"><span class="label">U-LINC Adventure Design Competition, Encouragement Prize</span>, Dec 2022, Dongguk LINC 3.0 Director</div>
     <div class="row"><span class="label">Campus Study-Facility Occupancy Analysis System, Encouragement Prize</span>, Dec 2022, Dongguk LINC 3.0 Director</div>
-    <div class="row"><span class="label">Torch Award (횃불상)</span>, Aug 2023, ROK Army Information &amp; Communication School</div>
     <div class="row"><span class="label">SoftBank Hackathon, Finalist</span>, Dec 2025, NanoGrid</div>
   </div>
 </div>

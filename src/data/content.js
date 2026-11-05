@@ -3,12 +3,12 @@ export const content = {
     hero: {
       greeting: "Hello, I'm",
       title: "Ko Donghyeon.",
-      subtitle: "DevOps Engineer.",
-      description: "인프라를 만들 때도, 사내 업무를 자동화할 때도 그것을 쓸 사람의 이야기를 먼저 듣습니다.\n사람과의 연결을 중시하는 DevOps 엔지니어입니다. 인프라와 AX로 팀의 일을 잇고, 전공과 동아리가 다른 개발자들이 섞이는 커뮤니티를 만들고 이끌어 왔습니다.\n영업팀 리드 배정처럼 개발 밖의 업무도 담당자를 직접 인터뷰해 측정 기준부터 세웁니다.",
+      subtitle: "Software Engineer.",
+      description: "인프라를 만들 때도, 사내 업무를 자동화할 때도 그것을 쓸 사람의 이야기를 먼저 듣습니다.\n사람과의 연결을 중시하는 소프트웨어 엔지니어입니다. 인프라와 AX로 팀의 일을 잇고, 전공과 동아리가 다른 개발자들이 섞이는 커뮤니티를 만들고 이끌어 왔습니다.\n영업팀 리드 배정처럼 개발 밖의 업무도 담당자를 직접 인터뷰해 측정 기준부터 세웁니다.",
       cta: "프로젝트 보기",
-      label: "DevOps Engineer · BUZZ & BEYOND 2026~",
+      label: "Software Engineer · BUZZ & BEYOND 2026~",
       highlights: [
-        { label: "DevOps", text: "Terraform과 Atlantis로 GitOps 구축, 개발자 Access Key 전량 회수" },
+        { label: "DevOps", text: "Terraform과 Atlantis로 GitOps 구축, 개발자 로컬 Access Key 회수" },
         { label: "Open Source", text: "CNCF Atlantis 버그 수정, 공식 릴리스 v0.41.0 반영" },
         { label: "AX", text: "Notion과 FLEX를 잇는 전사 업무량 모니터링 구축 및 운영, CS와 리드 응대 에이전트 구축" },
         { label: "Community", text: "AWS SBG at DGU Leader, Notion Campus Leader" }
@@ -48,10 +48,10 @@ export const content = {
         diagram: "/assets/diagrams/atlantis-gitops.svg",
         diagramAlt: "Atlantis GitOps 구성도. 개발자의 PR이 Bitbucket Webhook으로 Kubernetes 위 Atlantis에 전달되고, 파드의 base role이 서비스별 target role을 AssumeRole해 plan과 apply를 실행합니다. 상태 파일 버킷은 허용 목록 밖의 접근을 거부해 로컬 실행이 막힙니다.",
         summary: "로컬 Terraform 실행을 PR 승인 절차로 옮기고, 그 과정에서 막힌 안전장치는 끄지 않고 업스트림에서 고쳤습니다.",
-        outcome: "개발자 PC의 장기 Access Key 0개, 비상 복구 외 Terraform 변경은 PR 단위로 기록",
+        outcome: "개발자 PC의 장기 Access Key 회수, 비상 복구 외 Terraform 변경은 PR 단위로 기록",
         problem: "인프라를 만지는 사람이 한 명에서 여럿으로 늘었습니다. 한 명일 때는 로컬에서 terraform apply를 실행해도 문제가 드러나지 않았지만, 사람이 늘자 같은 구조가 그대로 문제가 됐습니다. 전 시스템이 관리자 권한으로 돌아가고 있어 누구에게나 전부를 열어 주는 구조였습니다. 누가 언제 무엇을 바꿨는지 추적할 수 없었습니다. 동시 작업으로 State Lock이 걸리면 누가 잡고 있는지 메신저로 물어봐야 했습니다. 로컬 실행을 위해 개발자 각자가 장기 AWS Access Key를 들고 있었습니다.",
-        decision: "변경을 사람의 기억과 합의에 맡기지 않고 저장소의 기록과 승인 절차로 옮기기로 했습니다. Terraform Cloud는 유료이고 상태 파일을 외부 SaaS에 맡겨야 해서 제외했습니다. 범용 CI로 직접 구성하면 plan 결과를 PR에 붙이고 apply를 승인과 연동하는 로직을 전부 만들어야 해 결국 Atlantis를 다시 만드는 일이 됩니다. 그래서 Atlantis를 자체 호스팅했고, 문제가 나면 우리가 고쳐야 한다는 비용을 받아들였습니다. 배포 위치는 별도 EC2 대신 이미 운영 중이던 Kubernetes 클러스터로 정해 관측과 롤아웃, 시크릿 관리를 있던 체계 그대로 썼습니다. Access Key가 남아 있으면 급할 때 누군가는 그 길을 쓰므로 전량 회수하고, AssumeRole로 배포 시점에만 서비스별 최소 권한을 발급했습니다. 로컬 우회는 상태 파일 버킷 정책의 명시적 거부로 막았습니다. 삭제 권한 제거는 잘못 만든 리소스도 못 지우게 되고 태그 기반 제어는 태그를 바꿔 우회할 수 있어 기각했습니다. 긴급 배포 속도를 포기하는 대신 승인자를 복수로 두어 대기 시간을 줄였습니다.",
-        result: "Terraform 변경은 Atlantis의 PR 단위로 기록되고, 승인 없이는 apply할 수 없습니다. 개발자 PC에 있던 장기 Access Key는 0개가 됐습니다. 권한은 서비스별 역할로 나뉘어, 정의되지 않은 서비스에 접근하면 거부됩니다. 운영 중 plan_requirements: mergeable이 정상 PR까지 막던 버그는 옵션을 끄지 않고 직접 고쳐 PR #6186으로 Atlantis v0.41.0에 반영됐습니다.",
+        decision: "변경을 사람의 기억과 합의에 맡기지 않고 저장소의 기록과 승인 절차로 옮기기로 했습니다. Terraform Cloud는 유료이고 상태 파일을 외부 SaaS에 맡겨야 해서 제외했습니다. 범용 CI로 직접 구성하면 plan 결과를 PR에 붙이고 apply를 승인과 연동하는 로직을 전부 만들어야 해 결국 Atlantis를 다시 만드는 일이 됩니다. 그래서 Atlantis를 자체 호스팅했고, 문제가 나면 우리가 고쳐야 한다는 비용을 받아들였습니다. 배포 위치는 별도 EC2 대신 이미 운영 중이던 Kubernetes 클러스터로 정해 관측과 롤아웃, 시크릿 관리를 있던 체계 그대로 썼습니다. Access Key가 남아 있으면 급할 때 누군가는 그 길을 쓰므로 회수하고, AssumeRole로 배포 시점에만 서비스별 최소 권한을 발급했습니다. 로컬 우회는 상태 파일 버킷 정책의 명시적 거부로 막았습니다. 삭제 권한 제거는 잘못 만든 리소스도 못 지우게 되고 태그 기반 제어는 태그를 바꿔 우회할 수 있어 기각했습니다. 긴급 배포 속도를 포기하는 대신 승인자를 복수로 두어 대기 시간을 줄였습니다.",
+        result: "Terraform 변경은 Atlantis의 PR 단위로 기록되고, 승인 없이는 apply할 수 없습니다. 개발자 PC에 있던 장기 Access Key는 회수했습니다. 권한은 서비스별 역할로 나뉘어, 정의되지 않은 서비스에 접근하면 거부됩니다. 운영 중 plan_requirements: mergeable이 정상 PR까지 막던 버그는 옵션을 끄지 않고 직접 고쳐 PR #6186으로 Atlantis v0.41.0에 반영됐습니다.",
         learned: "우회할 길을 열어 둔 채로 만든 절차는 절차가 아니라 권고가 됩니다. 구축 중 겪은 설정 문제 여럿은 서버 설정(values.yaml)과 저장소 설정(atlantis.yaml)이 각각 어디까지 적용되는지 몰라서 생겼습니다. 계층이 둘인 설정 체계에서는 각 계층의 범위부터 확인했어야 했습니다. 명시적 거부는 강력한 만큼 되돌리기 어렵습니다. 업스트림 수정에서는 고치는 시간보다 증상에서 원인을 좁히고 처음 보는 코드베이스의 관례에 맞춰 테스트를 쓰는 시간이 훨씬 길었습니다. Go에 미숙했던 것이 오히려 도움이 됐습니다. 안다고 생각했다면 건너뛰었을 코드를 한 줄씩 읽다가 IsMergeable이 어디서도 채워지지 않는다는 것을 찾았습니다.",
         constraints: [
           "Atlantis가 올라간 Kubernetes 클러스터에 장애가 나면 인프라 배포도 함께 멈춥니다. 인프라 배포는 상시 필요한 작업이 아니라고 보고 감수했습니다.",
@@ -75,12 +75,12 @@ export const content = {
         projectId: 7,
         diagram: "/assets/diagrams/nanogrid.svg",
         diagramAlt: "NanoGrid 구성도. 요청은 AWS WAF와 ALB를 거쳐 퍼블릭 서브넷의 Controller EC2로 들어가고, SQS를 통해 프라이빗 서브넷의 Worker ASG로 전달됩니다. 결과는 ElastiCache Redis로 돌아오며, Worker는 Gateway VPC Endpoint로 S3와 DynamoDB에 접근하고 AI 노드를 호출합니다.",
-        summary: "관리형 FaaS의 실행 시간 상한과 데이터 반출 제약을 EC2 위에서 걷어내고, 대가로 떠안은 확장성은 콜드 스타트를 시간 규모가 다른 세 층으로 나눠 보고, 실행 단위는 컨테이너 풀로, 스케일링 판단은 큐 깊이로 풀었습니다.",
-        outcome: "실행 단위 콜드 스타트 3초에서 0.2초, 워커 IAM을 큐 하나의 3개 액션으로 축소",
+        summary: "관리형 FaaS의 실행 시간 상한과 데이터 반출 제약을 EC2 위에서 걷어냈습니다. 요청은 Control Plane이 받아 SQS 큐에 넣고, Data Plane 워커가 꺼내 실행하며, LLM 호출은 프라이빗 서브넷의 AI Node가 처리합니다. 이 인프라를 Terraform으로 작성했습니다.",
+        outcome: "팀 워커의 실행 단위 콜드 스타트 3초에서 0.2초, 워커 IAM을 큐 하나의 3개 액션으로 축소",
         problem: "과제는 HTTP 요청 처리를 EC2 위에서 해야 한다는 제약이었습니다. Lambda가 대신 해 주던 함수 업로드와 HTTP 호출, 즉시 실행을 관리형 FaaS 없이 직접 만들어야 했습니다. 요청이 몰릴 때 워커를 늘리는 확장성도 스스로 책임져야 했습니다. 팀은 여기에 목표를 하나 더 얹어, 직접 호스팅한다면 관리형 FaaS의 제약(당시 구성한 API Gateway의 29초 통합 타임아웃, 런타임 제약, 추론 데이터의 외부 반출)도 함께 풀기로 했습니다.",
-        decision: "익숙한 API Gateway와 Dispatcher Lambda로 6시간 만에 프로토타입을 띄웠지만 요청 경로에 API Gateway가 남아 실행 시간 상한이 그대로였습니다. 202를 먼저 돌려주고 결과를 나중에 알리는 우회는 제약을 옮길 뿐이라 택하지 않고, ALB와 EC2 Controller로 바꿨습니다. 콜드 스타트는 실행 단위, 워커 인스턴스, 스케일링 판단이라는 시간 규모가 다른 세 층으로 나눠 봤습니다. 실행 단위는 요청마다 컨테이너를 만들지 않고 런타임별(Python, Node.js, C++, Go) 풀에서 빌려 쓰고 반납하게 했습니다. 스케일링 판단은 CPU 대신 SQS 큐 깊이를 기준으로 삼았습니다. CPU는 임계값에 닿을 때면 이미 사용자가 지연을 겪은 뒤이고, 큐 길이는 부하가 워커에 닿기 전에 올라가기 때문입니다. 작업 투입은 유실되면 안 되므로 SQS에, 결과 전달은 호출자가 기다리고 있으므로 지연이 낮은 Redis Pub/Sub에 맡겼습니다. 임의의 사용자 코드를 실행하는 플랫폼이라 워커 IAM을 SQS FullAccess에서 큐 하나의 3개 액션으로 줄였습니다.",
-        result: "실행 단위 콜드 스타트는 3초에서 0.2초로 줄었습니다. Prometheus의 worker_job_duration_seconds 히스토그램으로 적용 전후 분포가 옮겨 간 것을 확인한 값입니다. 워커 권한의 폭발 반경은 계정 전체에서 큐 하나로 줄었습니다. 추론 노드(Ollama)는 인터넷 경로와 퍼블릭 주소가 없는 프라이빗 서브넷에 두고, 워커 보안 그룹에서만 닿게 했습니다. SoftBank Hackathon 본선에 올랐습니다.",
-        learned: "세 층 모두 「어떻게 더 빨리 준비할까」라는 같은 질문이었습니다. 끝나고 나서야 「애초에 켤 것을 얼마나 작게 만들 수 있을까」라는 다른 축의 질문이 있다는 것을 알았고, 이것이 WebAssembly 런타임 연구로 이어졌습니다.",
+        decision: "익숙한 API Gateway와 Dispatcher Lambda로 6시간 만에 프로토타입을 띄웠지만 요청 경로에 API Gateway가 남아 실행 시간 상한이 그대로였습니다. 202를 먼저 돌려주고 결과를 나중에 알리는 우회는 제약을 옮길 뿐이라 택하지 않고, ALB와 EC2 Controller로 바꿨습니다. 구조는 요청을 받는 Control Plane, 작업을 실행하는 Data Plane 워커, LLM 추론을 맡는 AI Node로 나눴습니다. 워커는 요청마다 컨테이너를 만들지 않고 런타임별(Python, Node.js, C++, Go) 풀에서 빌려 쓰고 반납합니다. 워커 수 조정은 CPU 대신 SQS 큐 깊이를 기준으로 삼았습니다. CPU는 임계값에 닿을 때면 이미 사용자가 지연을 겪은 뒤이고, 큐 길이는 부하가 워커에 닿기 전에 올라가기 때문입니다. 작업 투입은 유실되면 안 되므로 SQS에, 결과 전달은 호출자가 기다리고 있으므로 지연이 낮은 Redis Pub/Sub에 맡겼습니다. 임의의 사용자 코드를 실행하는 플랫폼이라 워커 IAM을 SQS FullAccess에서 큐 하나의 3개 액션으로 줄였습니다.",
+        result: "팀이 만든 Data Plane 워커에서 실행 단위 콜드 스타트는 3초에서 0.2초로 줄었습니다. Prometheus의 worker_job_duration_seconds 히스토그램으로 적용 전후 분포가 옮겨 간 것을 확인한 값입니다. 워커 권한의 폭발 반경은 계정 전체에서 큐 하나로 줄었습니다. 추론 노드(Ollama)는 인터넷 경로와 퍼블릭 주소가 없는 프라이빗 서브넷에 두고, 워커 보안 그룹에서만 닿게 했습니다. SoftBank Hackathon 본선에 올랐습니다.",
+        learned: "컨테이너 풀도 큐 깊이 스케일링도 「어떻게 더 빨리 준비할까」라는 같은 질문이었습니다. 끝나고 나서야 「애초에 켤 것을 얼마나 작게 만들 수 있을까」라는 다른 축의 질문이 있다는 것을 알았고, 이것이 WebAssembly 런타임 연구로 이어졌습니다.",
         constraints: [
           "해커톤 본선에서 만든 구성이고, 실사용자 트래픽을 받아 본 시스템은 아닙니다. 팀에서 저는 인프라와 보안을 맡았습니다.",
           "Controller와 Worker를 잇는 것은 SQS 하나뿐이고 서로를 알지 못합니다. Controller는 퍼블릭 서브넷 2개 AZ에, Worker는 프라이빗 서브넷에 둡니다.",
@@ -119,8 +119,8 @@ export const content = {
     about: {
       title: "About Me",
       intro: [
-        "안녕하세요! 저는 **DevOps Engineer** **고동현**입니다.",
-        "2022년 Cloud Club 1기에서는 받기만 하는 쪽이었지만, CAPS 부회장으로 소모임의 중앙동아리 승격에 참여해 인원이 30명에서 200명으로 늘어나는 과정을 함께했습니다. 지금은 **AWS Student Builder Group at Dongguk University**의 Leader와 **Notion Campus Leader at Dongguk University**로 활동하며, [Hands-on Seminar 10회 이상](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past)과 교내 개발동아리가 모인 약 100명 규모의 [Dongguk Dev Conference 2026](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/)을 열었습니다.",
+        "안녕하세요! 저는 **Software Engineer** **고동현**입니다.",
+        "2022년 Cloud Club 1기에서는 받기만 하는 쪽이었지만, CAPS 부회장으로 소모임의 중앙동아리 승격에 참여해 인원이 30명에서 200명으로 늘어나는 과정을 함께했습니다. 지금은 **AWS Student Builder Group at Dongguk University**의 Leader와 **Notion Campus Leader at Dongguk University**로 활동하며, [Hands-on Seminar 등 행사 16회 이상](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past)과 교내 개발동아리가 모인 약 100명 규모의 [Dongguk Dev Conference 2026](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/)을 열었습니다.",
         "어려움을 겪는 사람을 직접 찾아가 이야기를 듣습니다. 영업팀 리드 응대처럼 개발 밖의 문제도 담당자를 직접 인터뷰해 기준부터 세웠고, 최근에는 **LLM과 Notion 에이전트로 사내 반복 업무를 자동화하는 AX**에 집중하고 있습니다.",
         "Terraform과 Kubernetes로 인프라와 GitOps 배포 환경을 구축하고 운영합니다. 구축만큼 운영을 중요하게 생각해, 운영 중 생긴 장애는 근본 원인을 파악해 해결합니다.",
         "코딩의 문턱이 낮아진 만큼, 무엇을 만들지 정하고 다른 사람에게 설명하고 쓰게 만드는 일이 더 중요해졌다고 생각합니다. 그 일을 하는 엔지니어가 되겠습니다."
@@ -134,14 +134,14 @@ export const content = {
       },
       experience: [
         {
-          title: 'DevOps Engineer / Infra·Platform·AX',
+          title: 'Software Engineer / Business Platform팀 (2026.01~06 DevOps팀 인턴)',
           company: 'BUZZ & BEYOND (버즈앤비)',
           period: '2026.01 ~ 재직중',
           description: [
             'Terraform·Atlantis로 사내 GitOps 환경 구축',
             [
-              'PR 단위 승인 강제로 Terraform 작업 전건 감사 추적 확보',
-              'AWS AssumeRole 최소 권한 전환, 개발자 로컬 Access Key 전량 회수',
+              'PR 단위 승인 강제로 Terraform 작업 감사 추적 확보',
+              'AWS AssumeRole 최소 권한 전환, 개발자 로컬 Access Key 회수',
               'Atlantis 오픈소스 기여 [PR #6186](https://github.com/runatlantis/atlantis/pull/6186) 머지 (v0.41.0 반영)'
             ],
             '사내 AX 생산성 지표 체계 구축 (측정 지표로 DORA 채택)',
@@ -151,7 +151,7 @@ export const content = {
             ],
             '인바운드 리드 SLA 체계 구축',
             [
-              '리드 접수에서 담당자 배정까지 평균 33.6시간을 약 26분으로 단축 (98.7% 단축), 1시간 내 담당자 배정 비율 9% → 86%',
+              '리드 접수에서 담당자 배정까지 평균 33.6시간을 0.4시간으로 단축, 1시간 내 담당자 배정 비율 9% → 86%',
               '영업시간 기준 SLA 자동 측정, 방치 리드 알림·에스컬레이션 체계 구축'
             ],
             'Notion 사내 에이전트 구축·운영',
@@ -169,9 +169,9 @@ export const content = {
           period: '2025.07 ~ 현재',
           description: [
             'Cloud Club Member 2025.07 ~ 2026.04, Leader 2026.05 ~ 현재',
-            '전공 무관 학생 대상 Hands-on Seminar 10회 이상 운영 ([Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past))',
+            '전공 무관 학생 대상 Hands-on Seminar 등 행사 16회 이상 운영 ([Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past))',
             'AWS SBG 배지 7종 획득 (Leader, Spark, Ignite, Surge, Strato, Flare, Apex. 최상위 Apex는 행사 6회 개최 기준, [AWS SBG Apex Badge](https://www.credly.com/badges/796266ba-affe-4d6c-a811-5d0c33ce1bd4))',
-            'Dongguk Dev Conference 2026 총괄 (2026.10.02, 7개 개발 동아리 약 100명 참여, 종합 만족도 4.80/5, [LinkedIn 후기](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/))',
+            'Dongguk Dev Conference 2026 총괄 (2026.10.02, UMC, CAPS, GDGoC, 멋쟁이사자처럼 등 교내 개발 동아리 약 100명 참여, 종합 만족도 4.80/5, [LinkedIn 후기](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/))',
             'LinkedIn [AWS Student Builder Group at Dongguk University](https://www.linkedin.com/company/aws-student-builder-group-at-dongguk-university/) 페이지 운영',
           ],
           tags: ['AWS', 'Leadership']
@@ -303,7 +303,7 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 4: "DORA 4지표 매일 자동 산출, 검수 에이전트 전사 사용", 3: "일 200건+ 업무 자동 분류", 15: "담당자 배정 33.6시간 → 약 26분", 6: "AKS 1.34 실측", 5: "PR #124 머지", 8: "비시즌 실행 비용이 들지 않는 구성", 11: "2022년 자발적 이전", 12: "벤더와 용도별 지출 추적, 임계치 알림", 14: "전사 배포" },
+      metrics: { 4: "DORA 4지표 매일 자동 산출, 검수 에이전트 전사 배포", 3: "일 200건+ 업무 자동 분류", 15: "담당자 배정 33.6시간 → 0.4시간", 6: "AKS 1.34 실측", 5: "PR #124 머지", 8: "학기 초에만 늘어나는 서버리스 구성", 11: "2022년 자발적 이전", 12: "벤더와 용도별 지출 추적, 임계치 알림", 14: "전사 배포" },
       order: [15, 3, 4, 8, 12, 14, 5, 10, 9, 11],
       showMore: "더 보기",
       showLess: "접기",
@@ -338,18 +338,18 @@ export const content = {
           title: 'Atlantis 기반 GitOps Terraform CI/CD 구축',
           category: 'DevOps & Infra',
           image: null,
-          description: "Terraform 변경을 로컬 실행에서 Atlantis의 PR 승인 절차(GitOps)로 옮겨, 누가 언제 무엇을 바꿨는지 PR 단위로 기록에 남겼습니다. 서비스별 AssumeRole로 권한을 나눠 개발자 PC의 장기 Access Key를 전부 회수했습니다.",
+          description: "Terraform 변경을 로컬 실행에서 Atlantis의 PR 승인 절차(GitOps)로 옮겨, 누가 언제 무엇을 바꿨는지 PR 단위로 기록에 남겼습니다. 서비스별 AssumeRole로 권한을 나눠 개발자 PC의 장기 Access Key를 회수했습니다.",
           how: "Terraform 변경을 PR 승인 뒤에만 적용하려고 Atlantis를 자체 호스팅했습니다. 상태 파일을 외부 SaaS에 맡기는 Terraform Cloud와, plan 게시와 Lock 관리를 직접 만들어야 하는 범용 CI는 제외했습니다.",
           details: {
             problem: "인프라를 만지는 사람이 한 명에서 여럿으로 늘었습니다. 전 시스템이 관리자 권한으로 돌아가고 있어 사람이 늘자 누구에게나 전부를 열어 주는 구조가 됐고, 누가 언제 무엇을 바꿨는지 추적할 수 없었으며, 동시 작업으로 잠금이 걸리면 누가 잡고 있는지 메신저로 물어봐야 했습니다.",
             decision: "변경을 사람의 기억에 맡기지 않고 저장소의 기록과 승인 절차로 옮기기로 했습니다. Terraform Cloud는 상태 파일을 외부에 맡겨야 했고 범용 CI는 승인 절차를 직접 만들어야 해서, Atlantis를 자체 운영하는 쪽을 골랐습니다. 접근 키가 남아 있으면 급할 때 누군가는 그 길을 쓴다고 보고 키도 함께 회수했습니다.",
-            result: "권한을 서비스별로 나누고 개인 PC의 접근 키를 전부 회수했으며, 모든 변경이 승인을 거쳐 기록으로 남습니다.",
+            result: "권한을 서비스별로 나누고 개인 PC의 접근 키를 회수했으며, 변경은 승인을 거쳐 기록으로 남습니다.",
             role: 'Platform Engineer (DevOps 팀)',
             tech: ['Terraform', 'Atlantis', 'Kubernetes', 'Helm', 'AWS IAM (AssumeRole)', 'Bitbucket'],
             features: [
               "Atlantis를 Helm으로 Kubernetes에 배포, 인프라 변경을 PR 승인 절차로 전환",
               "병합할 수 없는 PR은 plan 단계에서 차단 (plan_requirements: mergeable)",
-              "AssumeRole로 배포 시점에만 임시 권한 발급, 개인 PC 접근 키 전부 회수",
+              "AssumeRole로 배포 시점에만 임시 권한 발급, 개인 PC 접근 키 회수",
               "상태 파일 버킷에 허용 목록 외 전부 거부를 걸어 로컬 우회 실행 차단"
             ]
           },
@@ -363,14 +363,14 @@ export const content = {
           title: 'NanoGrid: 관리형 FaaS의 제약을 걷어낸 함수 실행 플랫폼',
           category: 'DevOps & Infra',
           image: null,
-          description: "관리형 FaaS(AWS Lambda)의 실행 시간 상한과 런타임 제약, 추론 데이터의 외부 반출을 EC2 위에서 걷어낸 함수 실행 플랫폼입니다. 대가로 직접 떠안은 확장성은 콜드 스타트를 실행 단위, 워커 인스턴스, 스케일링 판단의 세 층으로 나눠 풀었고, 실행 단위 콜드 스타트는 컨테이너 풀 재사용으로 3초에서 0.2초가 됐습니다(Prometheus 히스토그램으로 전후 측정). SoftBank Hackathon 본선 진출작입니다.",
+          description: "관리형 FaaS(AWS Lambda)의 실행 시간 상한과 런타임 제약, 추론 데이터의 외부 반출을 EC2 위에서 걷어낸 함수 실행 플랫폼입니다. 요청을 받는 Control Plane, SQS로 작업을 받아 실행하는 Data Plane 워커, LLM 추론을 맡는 AI Node로 나눴고, 인프라 전체를 Terraform으로 작성했습니다. 팀의 Data Plane 워커는 컨테이너 풀 재사용으로 실행 단위 콜드 스타트를 3초에서 0.2초로 줄였습니다(Prometheus 히스토그램으로 전후 측정). SoftBank Hackathon 본선 진출작입니다.",
           how: "CPU 사용률은 오를 때면 이미 사용자가 지연을 겪은 뒤라 SQS 큐 깊이로 워커를 늘리고, 요청마다 만들던 Docker 컨테이너는 런타임별 풀에서 빌려 쓰게 바꿨습니다.",
           details: {
             problem: "HTTP 요청 처리를 EC2 위에서 해야 한다는 제약 아래, Lambda가 대신 해 주던 함수 업로드와 호출, 실행을 직접 만들어야 했습니다. 요청이 몰릴 때 서버를 늘리는 일도 스스로 책임져야 했습니다.",
             decision: "익숙한 API Gateway와 Lambda로 먼저 프로토타입을 띄웠지만 실행 시간 상한이 그대로 남아, 걷어내고 ALB와 EC2 Controller로 바꿨습니다. 요청마다 컨테이너를 새로 만들지 않고 런타임별로 미리 띄워 둔 것을 빌려 쓰게 했고, 서버를 늘릴지는 CPU가 아니라 SQS에 쌓인 요청 수로 판단했습니다. CPU는 수치가 오를 때면 이미 사용자가 지연을 겪은 뒤이기 때문입니다.",
-            result: "실행을 시작하기까지 걸리는 시간이 3초에서 0.2초로 줄었고, SoftBank Hackathon 본선에 올랐습니다.",
+            result: "팀 워커의 실행 시작 시간이 3초에서 0.2초로 줄었고, SoftBank Hackathon 본선에 올랐습니다.",
             role: "Infrastructure & Security. 팀에서 인프라와 보안을 맡았습니다.",
-            tech: ['AWS EC2', 'ALB', 'Auto Scaling Warm Pool', 'AWS SQS', 'AWS S3', 'DynamoDB', 'ElastiCache Redis', 'AWS WAF', 'Terraform', 'Docker', 'Prometheus', 'Ollama', 'GCP Cloud Storage'],
+            tech: ['AWS EC2', 'ALB', 'AWS SQS', 'AWS S3', 'DynamoDB', 'ElastiCache Redis', 'AWS WAF', 'Terraform', 'Docker', 'Prometheus', 'Ollama', 'GCP Cloud Storage'],
             features: [
               "워커 권한을 큐 하나의 3개 액션으로 축소, WAF 룰 5종 적용",
               "인터넷 경로가 없는 프라이빗 서브넷에 Ollama를 두고 워커에서만 접근"
@@ -435,7 +435,7 @@ export const content = {
           details: {
             problem: "모두가 AI로 생산성이 올랐다고 말하지만 얼마나 올랐는지 답할 방법이 없었습니다. 업무는 Notion 태스크에, 배포는 릴리스 문서에, 장애는 또 다른 DB에 남아 하나의 기준으로 이어지지 않았습니다. 배포 품질 검수는 담당자가 릴리스 문서를 직접 확인하는 방식이라 기준이 사람에 따라 달랐고, 릴리스와 태스크를 잇는 일도 손으로 하고 있었습니다.",
             decision: "커밋 수는 코드를 많이 바꿨다는 뜻일 뿐이고 토큰 사용량은 개인이 부풀리기 쉬워, 의미 있는 배포로 이어진 것만 생산성으로 인정했습니다. 무엇을 배포로 셀지는 팀마다 따로 이야기해 합의하고 문서로 고정했는데, 기준을 한쪽에서 정하면 팀이 지표를 믿지 않기 때문입니다. 지표는 모두가 매일 쓰는 Notion 릴리스 문서에서 뽑아 배포가 끝나면 측정도 함께 끝나게 했습니다.\n\n사람이 하는 검수는 처음에는 정확하지만 반복되면 형식만 남고 기준이 흔들린다고 봤습니다. 그래서 판정을 Notion Custom Agent에 옮겨, 릴리스 문서를 입력으로 받아 팀별 배포 기준 문서를 옮긴 프롬프트에 비춰 판정하게 했습니다. 판단 하나하나의 정확도가 사람보다 낮을 수 있다는 점은 감수했습니다. 릴리스에 연결되지 않은 태스크를 찾아 잇는 일도 에이전트에 맡겨, 배포 기록과 업무 기록이 어긋나지 않게 했습니다.",
-            result: "배포 품질 검수, 릴리스에 연결되지 않은 태스크 찾아 잇기, DORA 점수 리포트 발행이 모두 자동으로 돌고, 배포 검수 에이전트는 전사에서 씁니다. 정성으로만 말하던 생산성을 숫자로 증명하게 되어 사내 AX 전환의 주요 지표로 씁니다.",
+            result: "배포 품질 검수, 릴리스에 연결되지 않은 태스크 찾아 잇기, DORA 점수 리포트 발행이 모두 자동으로 돌고, 배포 검수 에이전트는 전사에 배포했습니다. 정성으로만 말하던 생산성을 숫자로 증명하게 되어 사내 AX 전환의 주요 지표로 씁니다.",
             learned: "측정이 별도 작업으로 남아 있으면 바쁠 때 가장 먼저 밀리고, 밀린 데이터로 만든 지표는 신뢰를 잃습니다. 그래서 구현보다 팀마다 배포 기준을 합의하고 문서로 고정하는 데 시간을 더 썼습니다.",
             role: "AX Engineer. 측정 구조 설계와 구현 담당",
             tech: ['Python', 'Notion API', 'Notion Custom Agent', '프롬프트 엔지니어링', 'Argo Workflows', 'SQLite', 'Grafana'],
@@ -465,7 +465,7 @@ export const content = {
           },
           links: {
             demo: null,
-            github: 'https://github.com/spinframework/spin-python-sdk/pull/128'
+            github: 'https://github.com/spinframework/spin-python-sdk/pull/124'
           }
         },
         {
@@ -598,9 +598,9 @@ export const content = {
           details: {
             problem: "리드가 접수된 뒤 담당자가 배정되기까지 평균 33.6시간이 걸렸고, 1시간 안에 배정되는 비율은 9%였습니다(영업시간 기준). 고객에게 첫 연락이 언제 닿았는지는 지표로 남지 않아 늦은 대응은 사후에 우연히 발견됐습니다.",
             decision: "문제가 코드가 아니라 영업 조직의 업무 흐름 안에 있어, 설계에 앞서 영업 담당자의 업무를 따라가며 물었습니다. 왜 연락이 늦었는지, 알림을 보고도 움직이지 못한 이유가 무엇인지를 들었고 지금의 설계는 그 대화에서 나왔습니다.\n\n가장 어려웠던 것은 「응답」의 정의였습니다. 시스템 관점에서는 담당자가 배정된 시각이고, 영업 관점에서는 고객과 실제로 연락이 닿은 시각입니다. 배정만 세면 숫자는 훨씬 좋아 보이지만 두 지표를 모두 남기고, 더 불리한 첫 고객 연락 기준을 버리지 않았습니다. 대가는 성과를 보고할 때 미달 지표를 함께 들고 가야 한다는 점입니다.\n\nSLA는 영업시간 기준으로만 쟀습니다. 금요일 저녁 문의를 월요일 아침에 받은 것까지 지연으로 세면 지표가 현실과 어긋나기 때문입니다. 알림은 담당자가 대응할 수 있는 시간대로 좁히고, 방치된 리드는 상위 직급자에게 넘어가게 했습니다.",
-            result: "접수에서 담당자 배정까지 평균 33.6시간이 약 26분으로 줄었고, 1시간 안에 배정되는 비율은 9%에서 86%로 올랐습니다(98.7% 단축, 개선 전후 모두 영업시간 기준). 첫 고객 연락 기준 지표는 아직 목표에 미치지 못합니다. 접수와 배정 시각은 이전에도 기록되던 필드라 전후를 같은 필드, 같은 기준으로 계산했습니다.",
+            result: "접수에서 담당자 배정까지 평균 33.6시간이 0.4시간으로 줄었고, 1시간 안에 배정되는 비율은 9%에서 86%로 올랐습니다(개선 전후 모두 영업시간 기준). 첫 고객 연락 기준 지표는 아직 목표에 미치지 못합니다. 접수와 배정 시각은 이전에도 기록되던 필드라 전후를 같은 필드, 같은 기준으로 계산했습니다.",
             learned: "유리한 기준으로 갈아타는 순간 지표는 개선 도구가 아니라 보고용 숫자가 됩니다.",
-            role: 'DevOps Engineer',
+            role: 'Software Engineer',
             tech: ['Notion', '사내 백오피스', 'SLA 지표 설계', '알림·에스컬레이션', '과거 데이터 백필'],
             features: [
               "접수, 담당자 배정, 첫 고객 연락 3구간 시각을 자동 기록하고 실시간 모니터링 화면으로 표시",
@@ -622,7 +622,7 @@ export const content = {
           details: {
             problem: "회의록을 주최자가 직접 만들다 보니 만들어지는 시점이 회의마다 달랐고, 미리 만들어지지 않으면 논의할 내용을 다른 곳에 적어 둬야 했습니다.",
             decision: "캘린더 일정에서 정해진 양식의 회의록이 자동으로 만들어지게 했습니다. 배포만으로는 쓰는 사람이 늘지 않아 사용 문서를 쓰고 팀별로 도입 방법을 안내했습니다.",
-            result: "Notion Workers로 구성했고, 지금은 전사에서 씁니다.",
+            result: "Notion Workers로 구성해 전사에 배포했고, 지금도 전사에서 씁니다. 첫 7주 동안 회의록 141건이 만들어져 그중 약 77%가 쓰였습니다.",
             role: 'AX Engineer',
             tech: ['Notion Workers (서버리스)', 'Notion API', 'Calendar API'],
             features: [
@@ -647,12 +647,12 @@ export const content = {
     hero: {
       greeting: "Hi, I'm",
       title: "Ko Donghyeon.",
-      subtitle: "DevOps Engineer.",
-      description: "Whether I build infrastructure or automate internal work, I start by listening to the people who will use it.\nI'm a DevOps engineer who cares about connecting people. I tie teams' work together through infrastructure and AI transformation (AX), and I've built and led communities that bring together developers across majors and student clubs.\nEven outside engineering, such as sales lead assignment, I interview the people doing the work and set the measurement criteria first.",
+      subtitle: "Software Engineer.",
+      description: "Whether I build infrastructure or automate internal work, I start by listening to the people who will use it.\nI'm a software engineer who cares about connecting people. I tie teams' work together through infrastructure and AI transformation (AX), and I've built and run communities that bring together developers across majors and student clubs.\nEven outside engineering, such as sales lead assignment, I interview the people doing the work and set the measurement criteria first.",
       cta: "Check out my work",
-      label: "DevOps Engineer · BUZZ & BEYOND 2026~",
+      label: "Software Engineer · BUZZ & BEYOND 2026~",
       highlights: [
-        { label: "DevOps", text: "Built a GitOps workflow with Terraform and Atlantis; revoked all developer AWS access keys" },
+        { label: "DevOps", text: "Built a GitOps workflow with Terraform and Atlantis; revoked developer AWS access keys" },
         { label: "Open Source", text: "Fixed a CNCF Atlantis bug, shipped in official release v0.41.0" },
         { label: "AI Automation", text: "Built and ran company-wide workload monitoring linking Notion with FLEX (HR system), plus customer-support and lead-response agents" },
         { label: "Community", text: "Leader, AWS Student Builder Group at Dongguk University; Notion Campus Leader" }
@@ -692,10 +692,10 @@ export const content = {
         diagram: "/assets/diagrams/atlantis-gitops.svg",
         diagramAlt: "Atlantis GitOps diagram. A developer's PR reaches Atlantis on Kubernetes through a Bitbucket webhook, and the pod's base role assumes a per-service target role to run plan and apply. The state bucket denies access from outside the allowlist, so local runs are blocked.",
         summary: "Moved local Terraform runs onto PR approval, and when a safeguard got in the way, fixed it upstream instead of turning it off.",
-        outcome: "Zero long-lived access keys on developer machines; Terraform changes outside emergency recovery recorded per PR",
+        outcome: "Long-lived access keys on developer machines revoked; Terraform changes outside emergency recovery recorded per PR",
         problem: "The number of people touching infrastructure grew from one to several. With one person, running terraform apply locally caused no visible problem; with several, the same setup became the problem. Every system ran on admin permissions, so access meant opening everything to everyone. There was no way to trace who changed what and when. When concurrent work hit a state lock, finding out who held it meant asking around on chat. Each developer also held a long-lived AWS Access Key for local runs.",
-        decision: "We moved changes out of people's memory and agreement and into repository history and an approval step. Terraform Cloud was ruled out because it is paid and keeps state files in an external SaaS. Building it on general-purpose CI would mean writing the logic to post plan output on the PR and tie apply to approval, which amounts to rebuilding Atlantis. So we self-hosted Atlantis and accepted the cost that when it breaks, we fix it. It runs on the Kubernetes cluster we already operated rather than a separate EC2 instance, reusing the existing observability, rollout and secret management. A leftover Access Key gets used the moment someone is in a hurry, so every key was withdrawn and AssumeRole issues per-service least-privilege credentials only at deploy time. Local bypass is blocked by an explicit deny in the state bucket policy. Removing delete permissions was rejected because mistakes could no longer be cleaned up, and tag-based control because tags can be edited to get around it. Emergency deploy speed was traded away, softened by having multiple approvers.",
-        result: "Terraform changes are recorded per PR in Atlantis, and nothing applies without approval. The only exception with direct access to the state bucket is an admin account kept for emergency recovery. Long-lived Access Keys on developer machines went to zero. Permissions are split into per-service roles, and access to a service that is not defined is denied. When plan_requirements: mergeable started blocking clean PRs in operation, I fixed the bug instead of turning the option off, and PR #6186 shipped in Atlantis v0.41.0.",
+        decision: "We moved changes out of people's memory and agreement and into repository history and an approval step. Terraform Cloud was ruled out because it is paid and keeps state files in an external SaaS. Building it on general-purpose CI would mean writing the logic to post plan output on the PR and tie apply to approval, which amounts to rebuilding Atlantis. So we self-hosted Atlantis and accepted the cost that when it breaks, we fix it. It runs on the Kubernetes cluster we already operated rather than a separate EC2 instance, reusing the existing observability, rollout and secret management. A leftover Access Key gets used the moment someone is in a hurry, so the keys were withdrawn and AssumeRole issues per-service least-privilege credentials only at deploy time. Local bypass is blocked by an explicit deny in the state bucket policy. Removing delete permissions was rejected because mistakes could no longer be cleaned up, and tag-based control because tags can be edited to get around it. Emergency deploy speed was traded away, softened by having multiple approvers.",
+        result: "Terraform changes are recorded per PR in Atlantis, and nothing applies without approval. The only exception with direct access to the state bucket is an admin account kept for emergency recovery. Long-lived Access Keys on developer machines were revoked. Permissions are split into per-service roles, and access to a service that is not defined is denied. When plan_requirements: mergeable started blocking clean PRs in operation, I fixed the bug instead of turning the option off, and PR #6186 shipped in Atlantis v0.41.0.",
         learned: "A process built with a bypass left open is a suggestion, not a process. Several configuration problems during the build came from not knowing how far the server config (values.yaml) and the repo config (atlantis.yaml) each reach. With two layers of configuration, the scope of each layer should be checked first. An explicit deny is as hard to undo as it is strong.",
         constraints: [
           "If the Kubernetes cluster hosting Atlantis goes down, infrastructure deploys stop with it. We accepted this because infrastructure deploys are not needed constantly. Normally a local run is denied at the state bucket; only in an emergency like this is recovery done locally with the admin account kept on the allowlist.",
@@ -720,12 +720,12 @@ export const content = {
         projectId: 7,
         diagram: "/assets/diagrams/nanogrid.svg",
         diagramAlt: "NanoGrid diagram. Requests pass AWS WAF and the ALB to Controller EC2 instances in public subnets, then go through SQS to the Worker ASG in private subnets. Results return through ElastiCache Redis, and workers reach S3 and DynamoDB through Gateway VPC Endpoints and call the AI node.",
-        summary: "Shed managed FaaS limits on execution time and data egress by running on EC2, then paid back the lost scalability by splitting cold start into three layers.",
-        outcome: "Execution-unit cold start from 3s to 0.2s; worker IAM narrowed to three actions on a single queue",
+        summary: "Shed managed FaaS limits on execution time and data egress by running on EC2. A Control Plane takes requests and queues them on SQS, Data Plane workers pick them up and run them, and a private AI Node serves LLM calls. I wrote the infrastructure in Terraform.",
+        outcome: "Execution-unit cold start on the team's workers from 3s to 0.2s; worker IAM narrowed to three actions on a single queue",
         problem: "The brief required HTTP request handling to run on EC2. Function upload, HTTP invocation and immediate execution, which Lambda normally provides, had to be built without a managed FaaS. Scaling workers when requests pile up was ours to handle too. The team added one more goal: if we host it ourselves, also remove the limits of managed FaaS (the 29-second integration timeout of the API Gateway setup we used then, runtime constraints, inference data leaving the network). On the team, I owned infrastructure and security.",
-        decision: "A prototype on the familiar API Gateway plus a Dispatcher Lambda was up in six hours, but API Gateway stayed on the request path and so did the execution time ceiling. Returning 202 and reporting the result later would only have moved the constraint, so we replaced it with an ALB and an EC2 Controller. We treated cold start as three layers with different time scales: execution unit, worker instance and scaling decision. For the execution unit, containers are no longer created per request but borrowed from and returned to per-runtime pools (Python, Node.js, C++, Go). For the scaling decision we used SQS queue depth instead of CPU. By the time CPU reaches its threshold users have already felt the delay, while queue length rises before the load reaches the workers. Job intake must not be lost, so it goes through SQS; result delivery has a caller waiting, so it goes through low-latency Redis Pub/Sub. Because the platform runs arbitrary user code, worker IAM was cut from SQS FullAccess to three actions on a single queue.",
-        result: "Execution-unit cold start fell from 3s to 0.2s. That figure comes from the shift in the Prometheus worker_job_duration_seconds histogram before and after the change. The blast radius of worker credentials shrank from the whole account to one queue. The inference node (Ollama) sits in a private subnet with no internet route or public address, reachable only from the worker security group. The project reached the SoftBank Hackathon finals.",
-        learned: "All three layers asked the same question: how do we get ready faster. Only afterwards did I see there was a question on another axis: how small can we make the thing we start in the first place. That led to my WebAssembly runtime research.",
+        decision: "A prototype on the familiar API Gateway plus a Dispatcher Lambda was up in six hours, but API Gateway stayed on the request path and so did the execution time ceiling. Returning 202 and reporting the result later would only have moved the constraint, so we replaced it with an ALB and an EC2 Controller. We split the platform into a Control Plane that takes requests, Data Plane workers that run jobs, and an AI Node that serves LLM inference. Workers no longer create a container per request; they borrow from and return to per-runtime pools (Python, Node.js, C++, Go). To scale workers we used SQS queue depth instead of CPU. By the time CPU reaches its threshold users have already felt the delay, while queue length rises before the load reaches the workers. Job intake must not be lost, so it goes through SQS; result delivery has a caller waiting, so it goes through low-latency Redis Pub/Sub. Because the platform runs arbitrary user code, worker IAM was cut from SQS FullAccess to three actions on a single queue.",
+        result: "On the Data Plane workers the team built, execution-unit cold start fell from 3s to 0.2s. That figure comes from the shift in the Prometheus worker_job_duration_seconds histogram before and after the change. The blast radius of worker credentials shrank from the whole account to one queue. The inference node (Ollama) sits in a private subnet with no internet route or public address, reachable only from the worker security group. The project reached the SoftBank Hackathon finals.",
+        learned: "The container pool and queue-depth scaling both asked the same question: how do we get ready faster. Only afterwards did I see there was a question on another axis: how small can we make the thing we start in the first place. That led to my WebAssembly runtime research.",
         constraints: [
           "SQS is the only link between Controller and Worker; neither knows the other. The Controller sits in public subnets across two AZs, Workers in private subnets.",
           "S3 and DynamoDB are reached through Gateway VPC Endpoints, so worker traffic does not go through NAT.",
@@ -764,9 +764,9 @@ export const content = {
     about: {
       title: "About Me",
       intro: [
-        "Hello! I'm **Ko Donghyeon**, a **DevOps Engineer**.",
+        "Hello! I'm **Ko Donghyeon**, a **Software Engineer**.",
         "I build and run Terraform- and Kubernetes-based infrastructure with GitOps deployment. My focus now is **AX: automating repetitive internal work with LLMs and Notion agents**, and I prefer to sit next to the team that has the problem, hear it firsthand, and fix it there.",
-        "As **Leader of AWS Student Builder Group at Dongguk University**, I have run 10+ hands-on seminars and Dongguk Dev Conference 2026."
+        "As **Leader of AWS Student Builder Group at Dongguk University**, I have run 16+ events, including hands-on seminars and Dongguk Dev Conference 2026."
       ],
       tabs: {
         experience: "Experience",
@@ -777,14 +777,14 @@ export const content = {
       },
       experience: [
         {
-          title: 'DevOps Engineer / Infra·Platform·AX',
+          title: 'Software Engineer, Business Platform Team (DevOps Intern, Jan to Jun 2026)',
           company: 'BUZZ & BEYOND',
           period: '2026.01 ~ Present',
           description: [
             'Built the company GitOps environment with Terraform and Atlantis',
             [
-              'PR-level approval required, giving every Terraform operation an audit trail',
-              'Moved AWS access to least-privilege AssumeRole, removing all local developer keys',
+              'PR-level approval required, giving Terraform operations an audit trail',
+              'Moved AWS access to least-privilege AssumeRole, removing local developer keys',
               'Atlantis OSS contribution, [PR #6186](https://github.com/runatlantis/atlantis/pull/6186) merged (shipped in v0.41.0)'
             ],
             'Built the internal AX productivity metric system (DORA adopted as the measure)',
@@ -794,7 +794,7 @@ export const content = {
             ],
             'Built an SLA system for inbound leads',
             [
-              'Cut lead intake-to-owner assignment from 33.6h to about 26 minutes on average (98.7% faster); leads assigned to an owner within 1h rose from 9% to 86%',
+              'Cut lead intake-to-owner assignment from 33.6h to 0.4h on average; leads assigned to an owner within 1h rose from 9% to 86%',
               'Measures SLA on business hours only, with alerts and escalation for leads left untouched'
             ],
             'Built and ran internal Notion agents',
@@ -812,9 +812,9 @@ export const content = {
           period: '2025.07 ~ Present',
           description: [
             'Cloud Club Member 2025.07 ~ 2026.04, Leader since 2026.05',
-            'Ran 10+ hands-on seminars for students of all majors ([Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past))',
+            'Ran 16+ events, including hands-on seminars, for students of all majors ([Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past))',
             'Earned all 7 AWS SBG badges (Leader, Spark, Ignite, Surge, Strato, Flare, Apex; the top-tier Apex requires 6 hosted events, [AWS SBG Apex Badge](https://www.credly.com/badges/796266ba-affe-4d6c-a811-5d0c33ce1bd4))',
-            'Led Dongguk Dev Conference 2026 (2026.10.02, about 100 people from 7 developer clubs, overall satisfaction 4.80/5, [LinkedIn recap](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/))',
+            'Organized Dongguk Dev Conference 2026 (2026.10.02, about 100 developers from UMC, CAPS, GDGoC, Likelion and more, overall satisfaction 4.80/5, [LinkedIn recap](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/))',
             'Run the [AWS Student Builder Group at Dongguk University](https://www.linkedin.com/company/aws-student-builder-group-at-dongguk-university/) LinkedIn page',
           ],
           tags: ['AWS', 'Cloud']
@@ -938,7 +938,7 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 1: "Four DORA metrics computed daily", 4: "PR #6186 merged, in v0.41.0", 2: "200+ tasks auto-classified/day", 15: "Owner assignment 33.6h → about 26 min", 6: "Measured on AKS 1.34", 5: "PR #124 merged", 8: "Designed for no execution cost off-season", 11: "Self-initiated move to AWS, 2022", 12: "Spend tracked by vendor and use, threshold alerts", 13: "Release review and task linking automated", 14: "Rolled out company-wide" },
+      metrics: { 1: "Four DORA metrics computed daily", 4: "PR #6186 merged, in v0.41.0", 2: "200+ tasks auto-classified/day", 15: "Owner assignment 33.6h → 0.4h", 6: "Measured on AKS 1.34", 5: "PR #124 merged", 8: "Serverless, scales to zero off-season", 11: "Self-initiated move to AWS, 2022", 12: "Spend tracked by vendor and use, threshold alerts", 13: "Release review and task linking automated", 14: "Rolled out company-wide" },
       order: [15, 2, 4, 1, 13, 8, 12, 14, 5, 10, 9, 11],
       showMore: "Show more",
       showLess: "Show less",
@@ -980,7 +980,7 @@ export const content = {
             decision: "Commit counts only show that a lot of code changed, and token usage is easy for an individual to inflate, so only work that led to a meaningful deployment counts as productivity. What counts as a deployment was agreed team by team and fixed in writing, because teams do not trust a metric whose rules were set for them. The metrics are drawn from the Notion release documents everyone already uses daily, so measurement finishes when the deployment does.",
             result: "Productivity that had only been described in words can now be shown in numbers, and the metrics serve as a key indicator of our internal AX transition.",
             learned: "When measurement is left as a separate job it is the first thing dropped in a busy week, and metrics built on late data lose trust. So more time went into agreeing deploy criteria with each team and fixing them in writing than into the implementation.",
-            role: 'DevOps Engineer',
+            role: 'Software Engineer',
             tech: ['Python', 'SQLite', 'REST API', 'Grafana'],
             features: [
               "Deployment criteria agreed with each team and fixed in writing",
@@ -1017,14 +1017,14 @@ export const content = {
           title: 'NanoGrid: A Function Platform Beyond Managed FaaS Limits',
           category: 'DevOps & Infra',
           image: null,
-          description: "A function execution platform on EC2 that sheds what managed FaaS (AWS Lambda) fixes for you: the execution time ceiling, runtime constraints, and inference data leaving your network. The scalability inherited in exchange was handled by splitting cold start into three layers (execution unit, worker instance, scaling decision); reusing pooled containers cut execution-unit cold start from 3s to 0.2s, measured before and after with a Prometheus histogram. SoftBank Hackathon finalist.",
+          description: "A function execution platform on EC2 that sheds what managed FaaS (AWS Lambda) fixes for you: the execution time ceiling, runtime constraints, and inference data leaving your network. A Control Plane takes requests, Data Plane workers run them through SQS, and a private AI Node serves LLM inference, with the infrastructure written in Terraform. The team's Data Plane workers reuse pooled containers, which cut execution-unit cold start from 3s to 0.2s, measured before and after with a Prometheus histogram. SoftBank Hackathon finalist.",
           how: "By the time CPU climbs users have already felt the delay, so workers scale on SQS queue depth, and Docker containers once created per request are borrowed from a per-runtime pool.",
           details: {
             problem: "HTTP request handling had to run on EC2, so we had to build what Lambda normally does for you: function upload, invocation and execution. Adding servers when requests piled up was ours to handle too.",
             decision: "We first got a prototype running on the familiar API Gateway and Lambda, but the execution time ceiling stayed, so we dropped it for an ALB and an EC2 Controller. Instead of creating a container per request, we keep containers started per runtime and reuse them, and we decide whether to add servers from the number of requests waiting in SQS rather than CPU. By the time CPU climbs, users have already felt the delay.",
-            result: "Time to start an execution dropped from 3 seconds to 0.2 seconds, and the project reached the SoftBank Hackathon finals.",
+            result: "On the team's workers, time to start an execution dropped from 3 seconds to 0.2 seconds, and the project reached the SoftBank Hackathon finals.",
             role: "Infrastructure & Security. On the team, I owned infrastructure and security.",
-            tech: ['AWS EC2', 'ALB', 'Auto Scaling Warm Pool', 'AWS SQS', 'AWS S3', 'DynamoDB', 'ElastiCache Redis', 'AWS WAF', 'Terraform', 'Docker', 'Prometheus', 'Ollama', 'GCP Cloud Storage'],
+            tech: ['AWS EC2', 'ALB', 'AWS SQS', 'AWS S3', 'DynamoDB', 'ElastiCache Redis', 'AWS WAF', 'Terraform', 'Docker', 'Prometheus', 'Ollama', 'GCP Cloud Storage'],
             features: [
               "Pre-started container pools per runtime (Python, Node.js, C++, Go), reused across requests",
               "Worker count adjusted by the number of requests waiting in SQS",
@@ -1068,12 +1068,12 @@ export const content = {
           title: 'GitOps Terraform CI/CD with Atlantis',
           category: 'DevOps & Infra',
           image: null,
-          description: "Moved Terraform changes from local runs to Atlantis PR approval (GitOps), so every change is recorded per PR with who changed what and when. Split permissions with per-service AssumeRole and withdrew every long-lived access key from developer machines.",
+          description: "Moved Terraform changes from local runs to Atlantis PR approval (GitOps), so changes are recorded per PR with who changed what and when. Split permissions with per-service AssumeRole and withdrew long-lived access keys from developer machines.",
           how: "Self-hosted Atlantis so Terraform changes apply only after PR approval, over Terraform Cloud, which keeps state in an external SaaS, and general-purpose CI, where plan posting and locking would have to be built by hand.",
           details: {
             problem: "The number of people touching infrastructure grew from one to several. Every system ran on admin permissions, so more people meant opening everything to everyone, with no way to trace who changed what and when, and a state lock meant asking around on chat to find out who was holding it.",
             decision: "We moved changes out of people's memory and into repository history and an approval step. Terraform Cloud would have meant handing our state files to an outside service, and a general-purpose CI would have meant building the approval flow ourselves, so we self-hosted Atlantis. A leftover access key gets used the moment someone is in a hurry, so the keys were withdrawn as well.",
-            result: "Permissions are split per service, every access key on personal machines has been withdrawn, and each change goes through approval and stays on record.",
+            result: "Permissions are split per service, access keys on personal machines have been withdrawn, and each change goes through approval and stays on record.",
             role: 'Platform Engineer',
             tech: ['Terraform', 'Atlantis', 'Kubernetes', 'Helm', 'AWS IAM', 'Golang'],
             features: [
@@ -1132,7 +1132,7 @@ export const content = {
           },
           links: {
             demo: null,
-            github: 'https://github.com/spinframework/spin-python-sdk/pull/128'
+            github: 'https://github.com/spinframework/spin-python-sdk/pull/124'
           }
         },
         {
@@ -1242,7 +1242,7 @@ export const content = {
           title: 'LLM Cost Labeling System',
           category: 'DevOps & Infra',
           image: null,
-          description: "Labeled every LLM call with its vendor (Vertex AI, AI Studio, OpenAI) and purpose, so spend can be tracked by purpose and an alert fires when a threshold is exceeded.",
+          description: "Labeled LLM calls with their vendor (Vertex AI, AI Studio, OpenAI) and purpose, so spend can be tracked by purpose and an alert fires when a threshold is exceeded.",
           how: "Spend had to be visible before AI use grew, so the internal LLM server code labels each call with its vendor (Vertex AI, OpenAI and others) and purpose.",
           details: {
             problem: "Internal LLM usage was growing, but there was no way to tell which vendor's models or which features the money was going to.",
@@ -1267,12 +1267,12 @@ export const content = {
           title: 'Inbound Lead SLA System',
           category: 'Platform Engineering',
           image: null,
-          description: "Cut lead intake-to-owner assignment from 33.6h to about 26 minutes on average (98.7% faster, both measured in business hours). Started by defining what counts as a \"response\" in the SLA, then built business-hours measurement, alerts, and escalation that hands neglected leads to someone more senior.",
+          description: "Cut lead intake-to-owner assignment from 33.6h to 0.4h on average (both measured in business hours). Started by defining what counts as a \"response\" in the SLA, then built business-hours measurement, alerts, and escalation that hands neglected leads to someone more senior.",
           how: "Assignment time alone can look good while what the customer feels is the first contact, so the SLA measures both, and before and after are compared in the same business hours.",
           details: {
             problem: "It took 33.6 hours on average from lead intake to owner assignment, and only 9% of leads had an owner within an hour (in business hours). Nothing recorded when the customer was first contacted, so slow responses were found only afterwards, by chance.",
             decision: "The problem sat inside the sales team's workflow, not in code, so before designing anything I followed the sales reps through their work and asked why contact was late and why an alert could not be acted on. The current design came out of those conversations.\n\nThe hardest part was defining \"response\". From the system's view it is when an owner is assigned; from sales' view it is when the customer is actually reached. Counting assignment alone makes the numbers look far better, but I kept both metrics and did not drop the less flattering first-contact one. The price is carrying a below-target metric into every report.\n\nThe SLA is measured in business hours only. Counting a Friday-evening inquiry picked up on Monday morning as a delay puts the metric out of step with reality. I narrowed alerts to hours when the owner can act instead of adding more, and neglected leads are handed to someone more senior instead.",
-            result: "Average time from intake to owner assignment fell from 33.6 hours to about 26 minutes, and leads assigned to an owner within an hour rose from 9% to 86%. Intake and assignment times were already being recorded, so before and after use the same fields and the same basis. The first-customer-contact metric is still short of target.",
+            result: "Average time from intake to owner assignment fell from 33.6 hours to 0.4 hours, and leads assigned to an owner within an hour rose from 9% to 86%. Intake and assignment times were already being recorded, so before and after use the same fields and the same basis. The first-customer-contact metric is still short of target.",
             learned: "The moment you switch to the flattering definition, a metric stops being a tool for improvement and becomes a number for reporting.",
             role: 'DevOps / FDE',
             tech: ['Notion', 'Backoffice', 'SLA Metrics', 'Alerting', 'Data Backfill'],
@@ -1298,7 +1298,7 @@ export const content = {
           details: {
             problem: "Deployment quality review meant a person opening each release document and checking it. Criteria varied by person, so things were missed or inconsistent, and linking releases to tasks was done by hand as well.",
             decision: "Human review is accurate at first, but with repetition it becomes a formality and the criteria drift. So I moved the judgment to a Notion Custom Agent working from the same criteria documents and prompts, accepting that any single judgment may be less accurate than a person's.\n\nThe agent takes a release document as input and judges whether it meets the criteria, using prompts built from each team's deploy criteria documents. Finding tasks not linked to a release and connecting them also went to the agent, so release records and work records do not drift apart.",
-            result: "Deployment quality review, finding and linking tasks not tied to a release, and publishing the DORA score report all run automatically, and the review agent is used across the company.",
+            result: "Deployment quality review, finding and linking tasks not tied to a release, and publishing the DORA score report all run automatically, and the review agent was rolled out company-wide.",
             role: 'AX Engineer',
             tech: ['Notion Custom Agent', 'Prompt Engineering', 'Notion API'],
             features: [
@@ -1318,12 +1318,12 @@ export const content = {
           title: 'Notion: Calendar-Based Meeting Notes Agent',
           category: 'AX Automation',
           image: null,
-          description: "Meeting notes in a fixed format are created automatically from calendar events. Built on Notion Workers and now used across the company.",
+          description: "Meeting notes in a fixed format are created automatically from calendar events. Built on Notion Workers, rolled out company-wide and still in use.",
           how: "Shipping alone did not grow usage, so alongside auto-generating notes from calendar events I wrote usage docs and walked each team through adoption.",
           details: {
             problem: "Organizers created meeting notes by hand, so the notes appeared at a different point for each meeting, and until they existed, discussion items had to be kept somewhere else.",
             decision: "Meeting notes in a fixed format are now created automatically from calendar events. Shipping it did not grow usage by itself, so I wrote usage docs and walked each team through adoption.",
-            result: "It is now used across the company.",
+            result: "Rolled out company-wide and still in use. In the first 7 weeks it created 141 meeting notes, and about 77% of them were used.",
             role: 'AX Engineer',
             tech: ['Notion Workers (serverless)', 'Notion API', 'Calendar API'],
             features: [
@@ -1350,12 +1350,12 @@ export const content = {
     hero: {
       greeting: "Hello, I'm",
       title: "Ko Donghyeon.",
-      subtitle: "DevOps Engineer.",
-      description: "インフラを作るときも社内業務を自動化するときも、まずそれを使う人の話を聞きます。\n人とのつながりを大切にする DevOps エンジニアです。インフラと AX でチームの仕事をつなぎ、専攻やサークルの異なる開発者が交わるコミュニティをつくり、率いてきました。\n営業チームのリード割り当てのような開発外の業務も、担当者に直接ヒアリングして測定基準から定めます。",
+      subtitle: "Software Engineer.",
+      description: "インフラを作るときも社内業務を自動化するときも、まずそれを使う人の話を聞きます。\n人とのつながりを大切にするソフトウェアエンジニアです。インフラと AX でチームの仕事をつなぎ、専攻やサークルの異なる開発者が交わるコミュニティをつくり、率いてきました。\n営業チームのリード割り当てのような開発外の業務も、担当者に直接ヒアリングして測定基準から定めます。",
       cta: "プロジェクトを見る",
-      label: "DevOps Engineer · BUZZ & BEYOND 2026~",
+      label: "Software Engineer · BUZZ & BEYOND 2026~",
       highlights: [
-        { label: "DevOps", text: "Terraform と Atlantis で GitOps 基盤を構築、開発者の AWS アクセスキーを全廃" },
+        { label: "DevOps", text: "Terraform と Atlantis で GitOps 基盤を構築、開発者の AWS アクセスキーを回収" },
         { label: "Open Source", text: "CNCF Atlantis のバグを修正、公式リリース v0.41.0 に反映" },
         { label: "AX", text: "Notion と FLEX（人事労務 SaaS）を連携した全社業務量モニタリングを構築・運用。CS とリード対応エージェントも開発" },
         { label: "Community", text: "AWS Student Builder Group（東国大学）リーダー、Notion Campus Leader" }
@@ -1395,10 +1395,10 @@ export const content = {
         diagram: "/assets/diagrams/atlantis-gitops.svg",
         diagramAlt: "Atlantis GitOps構成図。開発者のPRがBitbucketのWebhookでKubernetes上のAtlantisに届き、Podのbase roleがサービス別のtarget roleをAssumeRoleしてplanとapplyを実行します。状態ファイルのバケットは許可リスト外のアクセスを拒否するため、ローカル実行はできません。",
         summary: "ローカルでの Terraform 実行を PR 承認の手順に移し、途中で詰まった安全装置は無効化せずアップストリームで直しました。",
-        outcome: "開発者 PC の長期アクセスキー 0個、非常時の復旧以外の Terraform 変更を PR 単位で記録",
+        outcome: "開発者 PC の長期アクセスキーを回収、非常時の復旧以外の Terraform 変更を PR 単位で記録",
         problem: "インフラを触る人が一人から複数人に増えました。一人のときはローカルで terraform apply を実行しても問題は表に出ませんでしたが、人が増えると同じ構造がそのまま問題になりました。全システムが管理者権限で動いており、誰にでもすべてを開く構造でした。誰がいつ何を変えたかを追えませんでした。同時作業で State Lock がかかると、誰が握っているのかをチャットで聞いて回る必要がありました。ローカル実行のため、開発者それぞれが長期の AWS Access Key を持っていました。",
-        decision: "変更を人の記憶と合意に任せるのをやめ、リポジトリの記録と承認手続きに移すことにしました。Terraform Cloud は有料で、ステートファイルを外部 SaaS に預ける必要があるため外しました。汎用 CI で自作すると、plan の結果を PR に貼り apply を承認と連動させるロジックをすべて作ることになり、結局 Atlantis を作り直すことになります。そこで Atlantis をセルフホストし、問題が起きれば自分たちで直すというコストを受け入れました。配置先は別の EC2 ではなく既に運用していた Kubernetes クラスタにし、監視、ロールアウト、シークレット管理を既存の仕組みのまま使いました。Access Key が残っていれば急ぐときに誰かがその道を使うため全量回収し、AssumeRole でデプロイ時にのみサービス別の最小権限を発行しました。ローカルからの迂回は、ステートファイルのバケットポリシーの明示的な拒否で止めました。削除権限の除去は誤って作ったリソースも消せなくなり、タグによる制御はタグを書き換えれば迂回できるため却下しました。緊急デプロイの速度を諦める代わりに、承認者を複数置いて待ち時間を減らしました。",
-        result: "Terraform の変更は Atlantis の PR 単位で記録され、承認なしには apply できません。ステートファイルのバケットに直接触れられる例外は、非常時の復旧用の管理者アカウントに限りました。開発者 PC にあった長期 Access Key は 0 個になりました。権限はサービス別のロールに分かれ、定義されていないサービスへのアクセスは拒否されます。運用中に plan_requirements: mergeable が正常な PR まで止めたバグは、オプションを切らずに自ら修正し、PR #6186 として Atlantis v0.41.0 に反映されました。",
+        decision: "変更を人の記憶と合意に任せるのをやめ、リポジトリの記録と承認手続きに移すことにしました。Terraform Cloud は有料で、ステートファイルを外部 SaaS に預ける必要があるため外しました。汎用 CI で自作すると、plan の結果を PR に貼り apply を承認と連動させるロジックをすべて作ることになり、結局 Atlantis を作り直すことになります。そこで Atlantis をセルフホストし、問題が起きれば自分たちで直すというコストを受け入れました。配置先は別の EC2 ではなく既に運用していた Kubernetes クラスタにし、監視、ロールアウト、シークレット管理を既存の仕組みのまま使いました。Access Key が残っていれば急ぐときに誰かがその道を使うため回収し、AssumeRole でデプロイ時にのみサービス別の最小権限を発行しました。ローカルからの迂回は、ステートファイルのバケットポリシーの明示的な拒否で止めました。削除権限の除去は誤って作ったリソースも消せなくなり、タグによる制御はタグを書き換えれば迂回できるため却下しました。緊急デプロイの速度を諦める代わりに、承認者を複数置いて待ち時間を減らしました。",
+        result: "Terraform の変更は Atlantis の PR 単位で記録され、承認なしには apply できません。ステートファイルのバケットに直接触れられる例外は、非常時の復旧用の管理者アカウントに限りました。開発者 PC にあった長期 Access Key は回収しました。権限はサービス別のロールに分かれ、定義されていないサービスへのアクセスは拒否されます。運用中に plan_requirements: mergeable が正常な PR まで止めたバグは、オプションを切らずに自ら修正し、PR #6186 として Atlantis v0.41.0 に反映されました。",
         learned: "迂回路を残したまま作った手続きは、手続きではなく推奨に過ぎません。構築中に起きた設定の問題のいくつかは、サーバー側の設定（values.yaml）とリポジトリ側の設定（atlantis.yaml）がそれぞれどこまで効くのかを知らなかったことが原因でした。設定が二層ある仕組みでは、各層の範囲を先に確認すべきでした。明示的な拒否は強力なぶん、元に戻しにくいものです。",
         constraints: [
           "Atlantis を載せた Kubernetes クラスタに障害が起きると、インフラのデプロイも一緒に止まります。インフラのデプロイは常時必要な作業ではないと考えて受け入れました。普段はローカル実行がステートファイルのバケットで拒否され、こうした非常時に限り、許可リストに残した管理者アカウントでローカルから復旧します。",
@@ -1423,12 +1423,12 @@ export const content = {
         projectId: 7,
         diagram: "/assets/diagrams/nanogrid.svg",
         diagramAlt: "NanoGrid構成図。リクエストはAWS WAFとALBを通ってパブリックサブネットのController EC2に入り、SQSを介してプライベートサブネットのWorker ASGに渡されます。結果はElastiCache Redisで戻り、WorkerはGateway VPC EndpointでS3とDynamoDBにアクセスし、AIノードを呼び出します。",
-        summary: "マネージド FaaS の実行時間上限とデータ流出の制約を EC2 上で取り払い、代わりに背負った拡張性はコールドスタートを三つの層に分けて解きました。",
-        outcome: "実行単位のコールドスタートを 3秒から 0.2秒へ、ワーカーの IAM を単一キューの 3アクションに縮小",
+        summary: "マネージド FaaS の実行時間上限とデータ流出の制約を EC2 上で取り払いました。リクエストは Control Plane が受けて SQS に入れ、Data Plane ワーカーが取り出して実行し、LLM 呼び出しはプライベートサブネットの AI Node が処理します。このインフラを Terraform で記述しました。",
+        outcome: "チームのワーカーで実行単位のコールドスタートを 3秒から 0.2秒へ、ワーカーの IAM を単一キューの 3アクションに縮小",
         problem: "課題は、HTTP リクエストの処理を EC2 上で行うという制約でした。Lambda が代わりにやってくれていた関数のアップロード、HTTP 呼び出し、即時実行を、マネージド FaaS なしで自作する必要がありました。リクエストが集中したときにワーカーを増やす拡張性も、自分たちで担うことになりました。チームはここに目標をもう一つ足し、自前でホストするならマネージド FaaS の制約（当時の API Gateway 構成の 29 秒の統合タイムアウト、ランタイム制約、推論データの外部流出）も一緒に解くことにしました。チームでは私がインフラとセキュリティを担当しました。",
-        decision: "慣れている API Gateway と Dispatcher Lambda で 6 時間でプロトタイプを動かしましたが、リクエスト経路に API Gateway が残り、実行時間の上限もそのままでした。202 を先に返して結果を後で知らせる迂回は制約を移すだけなので選ばず、ALB と EC2 Controller に切り替えました。コールドスタートは、実行単位、ワーカーインスタンス、スケーリング判断という時間の規模が違う三つの層に分けて考えました。実行単位は、リクエストごとにコンテナを作らず、ランタイム別（Python、Node.js、C++、Go）のプールから借りて返す方式にしました。スケーリング判断は CPU ではなく SQS のキュー長を基準にしました。CPU はしきい値に達する頃にはすでに利用者が遅延を体験しており、キュー長は負荷がワーカーに届く前に上がるからです。ジョブの投入は失われてはならないので SQS に、結果の受け渡しは呼び出し側が待っているので遅延の小さい Redis Pub/Sub に任せました。任意のユーザーコードを実行するプラットフォームなので、ワーカーの IAM を SQS FullAccess から単一キューの 3 アクションに減らしました。",
-        result: "実行単位のコールドスタートは 3 秒から 0.2 秒に縮まりました。Prometheus の worker_job_duration_seconds ヒストグラムで、適用前後の分布が移ったことを確認した値です。ワーカー権限の影響範囲は、アカウント全体から単一のキューに縮まりました。推論ノード（Ollama）はインターネット経路もパブリックアドレスもないプライベートサブネットに置き、ワーカーのセキュリティグループからのみ届くようにしました。SoftBank Hackathon の本選に進みました。",
-        learned: "三つの層はどれも「どうすればもっと早く準備できるか」という同じ問いでした。終わってから、「そもそも起動するものをどこまで小さくできるか」という別の軸の問いがあることに気づき、これが WebAssembly ランタイムの研究につながりました。",
+        decision: "慣れている API Gateway と Dispatcher Lambda で 6 時間でプロトタイプを動かしましたが、リクエスト経路に API Gateway が残り、実行時間の上限もそのままでした。202 を先に返して結果を後で知らせる迂回は制約を移すだけなので選ばず、ALB と EC2 Controller に切り替えました。構成は、リクエストを受ける Control Plane、ジョブを実行する Data Plane ワーカー、LLM 推論を担う AI Node に分けました。ワーカーはリクエストごとにコンテナを作らず、ランタイム別（Python、Node.js、C++、Go）のプールから借りて返します。ワーカー数の調整は CPU ではなく SQS のキュー長を基準にしました。CPU はしきい値に達する頃にはすでに利用者が遅延を体験しており、キュー長は負荷がワーカーに届く前に上がるからです。ジョブの投入は失われてはならないので SQS に、結果の受け渡しは呼び出し側が待っているので遅延の小さい Redis Pub/Sub に任せました。任意のユーザーコードを実行するプラットフォームなので、ワーカーの IAM を SQS FullAccess から単一キューの 3 アクションに減らしました。",
+        result: "チームが作った Data Plane ワーカーで、実行単位のコールドスタートは 3 秒から 0.2 秒に縮まりました。Prometheus の worker_job_duration_seconds ヒストグラムで、適用前後の分布が移ったことを確認した値です。ワーカー権限の影響範囲は、アカウント全体から単一のキューに縮まりました。推論ノード（Ollama）はインターネット経路もパブリックアドレスもないプライベートサブネットに置き、ワーカーのセキュリティグループからのみ届くようにしました。SoftBank Hackathon の本選に進みました。",
+        learned: "コンテナプールもキュー長によるスケーリングも、「どうすればもっと早く準備できるか」という同じ問いでした。終わってから、「そもそも起動するものをどこまで小さくできるか」という別の軸の問いがあることに気づき、これが WebAssembly ランタイムの研究につながりました。",
         constraints: [
           "Controller と Worker をつなぐのは SQS 一つだけで、互いを知りません。Controller はパブリックサブネットの 2 AZ に、Worker はプライベートサブネットに置いています。",
           "S3 と DynamoDB には Gateway VPC Endpoint を付け、ワーカーの通信が NAT を通らないようにしています。",
@@ -1467,9 +1467,9 @@ export const content = {
     about: {
       title: "About Me",
       intro: [
-        "こんにちは！**DevOps Engineer**の**高東見**（コ・ドンヒョン）です。",
+        "こんにちは！**Software Engineer**の**高東見**（コ・ドンヒョン）です。",
         "Terraform・Kubernetesベースのインフラと GitOps デプロイ環境を構築・運用しています。最近は**LLM と Notion エージェントで社内の反復業務を自動化する AX**に注力しており、問題を抱えたチームのそばで直接聞いて直すやり方を取っています。",
-        "**AWS Student Builder Group at Dongguk University の Leader**として、Hands-on Seminar を10回以上、Dongguk Dev Conference 2026 を開催しました。"
+        "**AWS Student Builder Group at Dongguk University の Leader**として、Hands-on Seminar などのイベントを16回以上開催しました（Dongguk Dev Conference 2026 を含む）。"
       ],
       tabs: {
         experience: "経歴",
@@ -1480,14 +1480,14 @@ export const content = {
       },
       experience: [
         {
-          title: 'DevOps Engineer / Infra・Platform・AX',
+          title: 'Software Engineer / Business Platform チーム（2026.01〜06 DevOps チームインターン）',
           company: 'BUZZ & BEYOND',
           period: '2026.01 ~ 在職中',
           description: [
             'Terraform・Atlantisで社内GitOps環境を構築',
             [
-              'PR単位の承認を強制し、Terraform作業の監査証跡を全件確保',
-              'AWS AssumeRoleの最小権限に移行、開発者ローカルのAccess Keyを全量回収',
+              'PR単位の承認を強制し、Terraform作業の監査証跡を確保',
+              'AWS AssumeRoleの最小権限に移行、開発者ローカルのAccess Keyを回収',
               'Atlantis OSS貢献 [PR #6186](https://github.com/runatlantis/atlantis/pull/6186) マージ（v0.41.0に反映）'
             ],
             '社内 AX 生産性指標の体系を構築（測定指標として DORA を採用）',
@@ -1497,7 +1497,7 @@ export const content = {
             ],
             'インバウンドリードの SLA 体系を構築',
             [
-              'リード受付から担当者割り当てまでの平均を 33.6 時間から約 26 分へ短縮（98.7% 短縮）、1 時間以内の担当者割り当て率 9% → 86%',
+              'リード受付から担当者割り当てまでの平均を 33.6 時間から 0.4 時間へ短縮、1 時間以内の担当者割り当て率 9% → 86%',
               '営業時間基準で SLA を自動計測し、放置リードの通知・エスカレーション体系を構築'
             ],
             'Notionの社内エージェントを構築・運用',
@@ -1515,9 +1515,9 @@ export const content = {
           period: '2025.07 ~ 現在',
           description: [
             'Cloud Club Member 2025.07 ~ 2026.04、Leader 2026.05 ~ 現在',
-            '専攻を問わない学生向けに Hands-on Seminar を10回以上運営（[Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past)）',
+            '専攻を問わない学生向けに Hands-on Seminar などのイベントを16回以上運営（[Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past)）',
             'AWS SBG バッジ7種を取得（Leader、Spark、Ignite、Surge、Strato、Flare、Apex。最上位の Apex は6回開催基準、[AWS SBG Apex Badge](https://www.credly.com/badges/796266ba-affe-4d6c-a811-5d0c33ce1bd4)）',
-            'Dongguk Dev Conference 2026 を統括（2026.10.02、7つの開発サークルから約100名が参加、総合満足度 4.80/5、[LinkedIn レポート](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/)）',
+            'Dongguk Dev Conference 2026 を統括（2026.10.02、UMC、CAPS、GDGoC、LIKELION など学内の開発サークルから約100名が参加、総合満足度 4.80/5、[LinkedIn レポート](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/)）',
             'LinkedIn [AWS Student Builder Group at Dongguk University](https://www.linkedin.com/company/aws-student-builder-group-at-dongguk-university/) ページ運営',
           ],
           tags: ['AWS', 'Leadership']
@@ -1646,7 +1646,7 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 4: "DORA 4指標を毎日自動算出", 2: "PR #6186 マージ、v0.41.0 に収録", 3: "日次 200件+ 自動分類", 15: "担当者割り当て 33.6時間 → 約26分", 6: "AKS 1.34 実測", 5: "PR #124 マージ", 8: "オフシーズンは実行費用がかからない構成", 11: "2022年に自主的に移行", 12: "ベンダーと用途別の支出追跡、しきい値アラート", 13: "リリースレビューとタスク紐付けを自動化", 14: "全社展開" },
+      metrics: { 4: "DORA 4指標を毎日自動算出", 2: "PR #6186 マージ、v0.41.0 に収録", 3: "日次 200件+ 自動分類", 15: "担当者割り当て 33.6時間 → 0.4時間", 6: "AKS 1.34 実測", 5: "PR #124 マージ", 8: "学期初めだけ伸びるサーバーレス構成", 11: "2022年に自主的に移行", 12: "ベンダーと用途別の支出追跡、しきい値アラート", 13: "リリースレビューとタスク紐付けを自動化", 14: "全社展開" },
       order: [15, 3, 2, 4, 13, 8, 12, 14, 5, 10, 9, 11],
       showMore: "もっと見る",
       showLess: "閉じる",
@@ -1681,18 +1681,18 @@ export const content = {
           title: 'Atlantis による GitOps Terraform CI/CD 構築',
           category: 'DevOps & Infra',
           image: null,
-          description: "Terraform の変更をローカル実行から Atlantis の PR 承認手続き（GitOps）へ移し、誰がいつ何を変えたかを PR 単位で記録に残しました。サービス別の AssumeRole で権限を分け、開発者 PC の長期 Access Key をすべて回収しました。",
+          description: "Terraform の変更をローカル実行から Atlantis の PR 承認手続き（GitOps）へ移し、誰がいつ何を変えたかを PR 単位で記録に残しました。サービス別の AssumeRole で権限を分け、開発者 PC の長期 Access Key を回収しました。",
           how: "Terraform の変更を PR 承認後にのみ適用するため Atlantis をセルフホストしました。ステートを外部 SaaS に預ける Terraform Cloud と、plan の掲示やロック管理を自作する必要がある汎用 CI は比較のうえ外しました。",
           details: {
             problem: "インフラを触る人が一人から複数人に増えました。全システムが管理者権限で動いていたため、人が増えると誰にでもすべてを開く構造になり、誰がいつ何を変えたかを追えず、同時作業でロックがかかると誰が握っているのかをチャットで聞いて回る必要がありました。",
             decision: "変更を人の記憶に任せるのをやめ、リポジトリの記録と承認手続きに移すことにしました。Terraform Cloudは状態ファイルを外部に預ける必要があり、汎用CIは承認手続きを自分たちで作る必要があったため、Atlantisを自前で運用する方を選びました。アクセスキーが残っていれば急ぐときに誰かがその道を使うと考え、キーも併せて回収しました。",
-            result: "権限をサービスごとに分け、個人PCのアクセスキーをすべて回収し、すべての変更が承認を経て記録に残るようになりました。",
+            result: "権限をサービスごとに分け、個人PCのアクセスキーを回収し、変更は承認を経て記録に残るようになりました。",
             role: 'Platform Engineer',
             tech: ['Terraform', 'Atlantis', 'Kubernetes', 'Helm', 'AWS IAM', 'Golang'],
             features: [
               "AtlantisをHelmでKubernetesにデプロイし、インフラ変更をPR承認の手続きへ移行",
               "マージできないPRはplanの段階で遮断（plan_requirements: mergeable）",
-              "AssumeRoleでデプロイ時にのみ一時権限を発行、個人PCのアクセスキーをすべて回収",
+              "AssumeRoleでデプロイ時にのみ一時権限を発行、個人PCのアクセスキーを回収",
               "状態ファイルのバケットで許可リスト外をすべて拒否し、ローカルからの迂回実行を遮断"
             ]
           },
@@ -1726,14 +1726,14 @@ export const content = {
           title: 'NanoGrid: マネージド FaaS の制約を取り払った関数実行プラットフォーム',
           category: 'DevOps & Infra',
           image: null,
-          description: "マネージド FaaS（AWS Lambda）が定めていた実行時間の上限、ランタイム制約、推論データの外部流出を EC2 上で取り払った関数実行プラットフォームです。代わりに自ら背負うことになった拡張性は、コールドスタートを実行単位、ワーカーインスタンス、スケーリング判断の三つの層に分けて解きました。実行単位のコールドスタートはコンテナプールの再利用で 3 秒から 0.2 秒になりました（Prometheus のヒストグラムで前後を測定）。SoftBank Hackathon 本選進出。",
+          description: "マネージド FaaS（AWS Lambda）が定めていた実行時間の上限、ランタイム制約、推論データの外部流出を EC2 上で取り払った関数実行プラットフォームです。リクエストを受ける Control Plane、SQS 経由でジョブを実行する Data Plane ワーカー、LLM 推論を担う AI Node に分け、インフラ全体を Terraform で記述しました。チームの Data Plane ワーカーはコンテナプールの再利用で、実行単位のコールドスタートを 3 秒から 0.2 秒に縮めました（Prometheus のヒストグラムで前後を測定）。SoftBank Hackathon 本選進出。",
           how: "CPU 使用率は上がる頃にはすでに利用者が遅延を体験しているため SQS のキュー長でワーカーを増やし、リクエストごとに作っていた Docker コンテナはランタイム別のプールから借りる方式に変えました。",
           details: {
             problem: "HTTPリクエストの処理をEC2上で行うという制約のもと、Lambdaが代わりにやってくれていた関数のアップロード、呼び出し、実行を自分たちで作る必要がありました。リクエストが集中したときにサーバーを増やす仕事も、自分たちで担うことになりました。",
             decision: "まず慣れているAPI GatewayとLambdaでプロトタイプを動かしましたが、実行時間の上限がそのまま残るため取り外し、ALBとEC2 Controllerに切り替えました。リクエストごとにコンテナを作らず、ランタイム別にあらかじめ起動しておいたものを借りて使うようにし、サーバーを増やすかどうかはCPUではなくSQSに溜まったリクエスト数で判断しました。CPUは数値が上がる頃には、すでに利用者が遅延を体験した後だからです。",
-            result: "実行を始めるまでの時間が3秒から0.2秒に縮まり、SoftBank Hackathonの本選に進みました。",
+            result: "チームのワーカーで実行を始めるまでの時間が3秒から0.2秒に縮まり、SoftBank Hackathonの本選に進みました。",
             role: "Infrastructure & Security。チームではインフラとセキュリティを担当しました。",
-            tech: ['AWS EC2', 'ALB', 'Auto Scaling Warm Pool', 'AWS SQS', 'AWS S3', 'DynamoDB', 'ElastiCache Redis', 'AWS WAF', 'Terraform', 'Docker', 'Prometheus', 'Ollama', 'GCP Cloud Storage'],
+            tech: ['AWS EC2', 'ALB', 'AWS SQS', 'AWS S3', 'DynamoDB', 'ElastiCache Redis', 'AWS WAF', 'Terraform', 'Docker', 'Prometheus', 'Ollama', 'GCP Cloud Storage'],
             features: [
               "ランタイム別（Python、Node.js、C++、Go）のコンテナプールを事前起動して再利用",
               "SQSに溜まったリクエスト数を基準にワーカー数を調整",
@@ -1799,7 +1799,7 @@ export const content = {
             decision: "コミット数はコードを多く変えたというだけで、トークン使用量は個人が水増ししやすいため、意味のあるデプロイにつながったものだけを生産性と認めました。何をデプロイと数えるかはチームごとに話し合って合意し、文書で固定しました。基準を一方的に決めると、チームが指標を信じなくなるからです。指標は全員が毎日使っているNotionのリリース文書から取り出し、デプロイが終われば計測も一緒に終わるようにしました。",
             result: "言葉でしか語れなかった生産性を数字で示せるようになり、社内AX転換の主要指標として使っています。",
             learned: "計測が別の作業として残っていると、忙しいときに真っ先に後回しにされ、遅れたデータで作った指標は信頼を失います。そのため、実装よりもチームごとにデプロイ基準を合意して文書で固定することに時間をかけました。",
-            role: 'DevOps Engineer',
+            role: 'Software Engineer',
             tech: ['Python', 'SQLite', 'REST API', 'Grafana'],
             features: [
               "チームごとのデプロイ基準を各チームと合意し、文書で固定",
@@ -1828,7 +1828,7 @@ export const content = {
               "PR #126、#128: サンプルREADMEのタイトル誤りとタイプミスを修正"
             ]
           },
-          links: { demo: null, github: 'https://github.com/spinframework/spin-python-sdk/pull/128' }
+          links: { demo: null, github: 'https://github.com/spinframework/spin-python-sdk/pull/124' }
         },
         {
           id: 6,
@@ -1950,12 +1950,12 @@ export const content = {
           title: 'インバウンドリードの SLA の仕組み構築',
           category: 'Platform Engineering',
           image: null,
-          description: "リード受付から担当者割り当てまでの平均を 33.6 時間から約 26 分へ短縮しました（98.7% 短縮、改善前後とも営業時間基準）。「応答」を何と見なすかという SLA の定義から始め、営業時間基準の自動計測、通知、放置されたリードを上位職の人に引き継ぐエスカレーションまで作りました。",
+          description: "リード受付から担当者割り当てまでの平均を 33.6 時間から 0.4 時間へ短縮しました（改善前後とも営業時間基準）。「応答」を何と見なすかという SLA の定義から始め、営業時間基準の自動計測、通知、放置されたリードを上位職の人に引き継ぐエスカレーションまで作りました。",
           how: "担当者の割り当てだけを数えれば数字は良く見えても、顧客が感じる応答は最初の連絡なので、SLA を割り当て時刻と顧客への初回連絡の二つで測り、改善前後を同じ営業時間基準で比べました。",
           details: {
             problem: "リードの受付から担当者の割り当てまで平均 33.6 時間かかり、1 時間以内に担当者が割り当てられる割合は 9% でした（営業時間基準）。顧客への最初の連絡がいつ行われたのかは指標として残らず、対応の遅れは後から偶然見つかるだけでした。",
             decision: "問題はコードではなく営業組織の業務の流れの中にあったため、設計の前に営業担当者の仕事に付いて回って聞きました。なぜ連絡が遅れたのか、通知を見ても動けなかった理由は何か。今の設計はその対話から出てきました。\n\n最も難しかったのは「応答」の定義でした。システムの視点では担当者が割り当てられた時刻が自然で、営業の視点では顧客に実際に連絡がついた時刻です。割り当てだけを数えれば数字はずっと良く見えますが、二つの指標を両方残し、より不利な「顧客への初回連絡」の基準を捨てないことにしました。その代わり、成果を報告するたびに未達の指標も一緒に持っていくことになります。\n\nSLA は営業時間基準でのみ測りました。金曜の夜の問い合わせを月曜の朝に受けたものまで遅延と数えると、指標が現実とずれるからです。通知は増やさず、担当者が対応できる時間帯に絞り、代わりに放置されたリードは上位職の人に引き継がれるようにしました。",
-            result: "受付から担当者割り当てまでの平均は 33.6 時間から約 26 分に縮まり、1 時間以内に担当者が割り当てられる割合は 9% から 86% に上がりました。受付と割り当ての時刻は以前から記録されていた項目なので、前後を同じ項目、同じ基準で計算しています。顧客への初回連絡を基準にした指標は、まだ目標に届いていません。",
+            result: "受付から担当者割り当てまでの平均は 33.6 時間から 0.4 時間に縮まり、1 時間以内に担当者が割り当てられる割合は 9% から 86% に上がりました。受付と割り当ての時刻は以前から記録されていた項目なので、前後を同じ項目、同じ基準で計算しています。顧客への初回連絡を基準にした指標は、まだ目標に届いていません。",
             learned: "有利な基準に乗り換えた瞬間、指標は改善の道具ではなく報告用の数字になります。",
             role: 'DevOps / FDE',
             tech: ['Notion', 'Backoffice', 'SLA Metrics', 'アラートing', 'Data Backfill'],
@@ -1981,7 +1981,7 @@ export const content = {
           details: {
             problem: "デプロイ品質のレビューは、担当者がリリース文書を直接確認する方式でした。基準が人によって異なるため漏れやずれが生じ、リリースとタスクをつなぐ仕事も手作業でした。",
             decision: "人によるレビューは初めは正確でも、繰り返すうちに形だけになり基準がぶれると考えました。そこで判定を Notion Custom Agent に移し、同じ基準文書とプロンプトで判定させました。一つひとつの判断の正確さが人に劣りうる点は受け入れました。\n\nエージェントはリリース文書を入力として受け取り、チーム別のデプロイ基準文書を落としたプロンプトに照らして基準を満たしているかを判定します。リリースに紐付いていないタスクを見つけてつなぐ仕事もエージェントに任せ、リリース記録と業務記録がずれないようにしました。",
-            result: "デプロイ品質のレビュー、リリースに紐付いていないタスクの発見と紐付け、DORA スコアレポートの発行がすべて自動で動いており、レビューエージェントは全社で使われています。",
+            result: "デプロイ品質のレビュー、リリースに紐付いていないタスクの発見と紐付け、DORA スコアレポートの発行がすべて自動で動いており、レビューエージェントは全社に展開しました。",
             role: 'AX Engineer',
             tech: ['Notion Custom Agent', 'プロンプトエンジニアリング', 'Notion API'],
             features: [
@@ -1998,12 +1998,12 @@ export const content = {
           title: 'Notion: カレンダー連動の議事録自動生成エージェント',
           category: 'AX 業務自動化',
           image: null,
-          description: "カレンダーの予定から、決まった形式の議事録が自動で作られるようにしました。Notion Workers で構成し、現在は全社で使われています。",
+          description: "カレンダーの予定から、決まった形式の議事録が自動で作られるようにしました。Notion Workers で構成して全社に展開し、現在も使われています。",
           how: "配布だけでは利用者が増えなかったため、カレンダー連動の議事録自動生成とあわせて利用ドキュメントを書き、チームごとに導入を案内しました。",
           details: {
             problem: "議事録を主催者が手作業で作っていたため、作られるタイミングが会議ごとに違い、事前に作られていなければ議論する内容を別の場所に書いておく必要がありました。",
             decision: "カレンダーの予定から、決まった形式の議事録が自動で作られるようにしました。配布するだけでは使う人が増えなかったため、利用ドキュメントを書き、チームごとに導入方法を案内しました。",
-            result: "現在は全社で使われています。",
+            result: "全社に展開し、現在も使われています。最初の 7 週間で議事録 141 件が作られ、そのうち約 77% が使われました。",
             role: 'AX Engineer',
             tech: ['Notion Workers (サーバーレス)', 'Notion API', 'Calendar API'],
             features: [
