@@ -129,7 +129,7 @@
     <div class="row"><span class="label">(AI 개발 도구)</span> Claude Code, Codex, Gemini, Notion Custom Agent, Obsidian, MCP</div>
     <div class="row"><span class="label">(AI/ML &amp; 보안)</span> BERT, Hugging Face, NetworkX, NLP, Gemini, WebAssembly, SpinKube</div>
     <div class="row"><span class="label">(프레임워크)</span> Spring Boot, Apollo Federation, GraphQL</div>
-    <div class="row"><span class="label">(언어)</span> 한국어 (Native), 영어 (일상 회화), 일본어 (회화 가능)</div>
+    <div class="row"><span class="label">(언어)</span> 한국어 (Native), 영어 (일상 회화), 일본어 (비즈니스 회화 가능)</div>
   </div>
 </div>
 
@@ -146,6 +146,20 @@
       <span>Software Engineer / Business Platform팀 | 2026.07 - 재직중</span>
       <span>서울, 대한민국</span>
     </div>
+    <ul>
+      <li>AX 에이전트 구축과 운영
+        <ul>
+          <li>사내 리드 관리 파이프라인과 CRM 구축 및 운영, CS와 리드 응대 에이전트 구축</li>
+          <li>멀티모달 에이전트 구축과 관리</li>
+        </ul>
+      </li>
+      <li>인바운드 리드 SLA 체계 구축
+        <ul>
+          <li>리드 접수에서 담당자 배정까지 평균 33.6시간을 0.4시간으로 단축, 1시간 내 담당자 배정 비율 9%에서 86%로 상승</li>
+          <li>영업시간(주말, 공휴일, 시간외 제외) 기준 SLA 자동 측정, 방치 리드 알림과 에스컬레이션 구축</li>
+        </ul>
+      </li>
+    </ul>
     <div class="entry-sub">
       <span>DevOps팀 인턴 | 2026.01 - 2026.06</span>
     </div>
@@ -156,13 +170,12 @@
           <li>AWS AssumeRole 최소 권한 전환, 개발자 로컬 Access Key 회수</li>
         </ul>
       </li>
-      <li>인바운드 리드 SLA 체계 구축
+      <li>전사 피플 애널리틱스 구축
         <ul>
-          <li>리드 접수에서 담당자 배정까지 평균 33.6시간을 0.4시간으로 단축, 1시간 내 담당자 배정 비율 9% → 86%</li>
-          <li>영업시간(주말, 공휴일, 시간외 제외) 기준 SLA 자동 측정, 방치 리드 알림과 에스컬레이션 구축</li>
+          <li>FLEX 근태와 Notion 업무 기록을 대사해 기록 누락을 보정한 실제 업무량을 7, 30, 90일 단위로 산출, 3개 팀 추세와 코칭 근거 제공</li>
         </ul>
       </li>
-      <li>사내 AX 생산성 지표 체계 구축 (측정 지표로 DORA 채택)
+      <li>개발 생산성 지표 체계 구축 (DORA 지표)
         <ul>
           <li>일 200건 이상 업무 자동 분류로 배포 및 장애 데이터 수집, 2026.02부터 매일 자동 산출 운영 중</li>
           <li>팀별 배포 기준을 합의하고 문서화해 산출 기준으로 고정</li>
@@ -171,7 +184,7 @@
       <li>Notion 사내 에이전트 구축 및 운영
         <ul>
           <li>에이전트로 배포 품질 자동 검수, 릴리스 연관 태스크를 추적하고 연결해 데이터 정합성 확보</li>
-          <li>Notion Workers로 캘린더 일정에서 회의록 자동 생성, 전사 배포 후 운영 중</li>
+          <li>Notion Workers로 구글 캘린더 일정 기반 회의록 자동 생성 및 Agenda 선 작성 에이전트 구축, 전사 배포 후 운영 중</li>
           <li>벤더별(Vertex AI, AI Studio, OpenAI) LLM 비용 라벨링, 사용량 모니터링 환경과 Alert 시스템 구축</li>
         </ul>
       </li>
@@ -189,7 +202,7 @@
     </div>
     <ul>
       <li>NLP 기반 IaC 보안 분석 도구 개발 (<a href="https://github.com/Gosorasora/NLP-Enhanced-IaC-Security-Analyzer">GitHub ↗</a>): BERT 모델로 Terraform 시맨틱 이상 탐지 및 NetworkX 그래프 알고리즘으로 IAM 권한 상승 경로 시각화</li>
-      <li>WebAssembly vs 컨테이너 실환경 비교 (<a href="https://gosorasora.github.io/assets/wasm-spinkube-iot-layer-allocation.pdf">논문 ↗</a>): AKS에서 IoT 로그 파이프라인을 Edge, Transform, Ingestion 계층별로 실측, 통계 검정으로 계층별 런타임 할당 기준 도출. 선행 실험에서 Python Wasm → Rust 마이그레이션으로 바이너리 91배 감소, 처리량 7.8배</li>
+      <li>WebAssembly vs 컨테이너 실환경 비교 (<a href="https://gosorasora.github.io/assets/wasm-spinkube-iot-layer-allocation.pdf">논문 ↗</a>, KIIS 추계학술대회 1저자 포스터 발표, 2026.11.26~28): AKS에서 IoT 로그 파이프라인을 Edge, Transform, Ingestion 계층별로 실측, 통계 검정으로 계층별 런타임 할당 기준 도출. 선행 실험에서 Python Wasm을 Rust로 마이그레이션해 바이너리 91배 감소, 처리량 7.8배</li>
     </ul>
   </div>
 
@@ -199,12 +212,13 @@
       <span class="entry-date">2025.07 - 현재</span>
     </div>
     <div class="entry-sub">
-      <span>Member (2025.07~2026.04) → Group Leader (2026.05~)</span>
+      <span>Member (2025.07~2026.04), Group Leader (2026.05~)</span>
       <span>Amazon Web Services (AWS)</span>
     </div>
     <ul>
-      <li>Group Leader로 코어 멤버를 구성해 SNS 활동과 교내 커뮤니티 환경을 만들고, 전공 무관 학생 대상 클라우드 실습 세션 운영 (자료 제작, 실습 환경 전체 사전 검증), Group Leader로 행사 16회 이상 개최</li>
+      <li>Group Leader로 코어 멤버를 구성해 SNS 활동과 교내 커뮤니티 환경을 만들고, 전공 무관 학생 대상 클라우드 실습 세션 운영 (자료 제작, 실습 환경 전체 사전 검증), Group Leader로 행사 18회 개최 (Hands-on Seminar 14회 포함)</li>
       <li>Dongguk Dev Conference 2026 총괄 (2026.10.02): UMC, CAPS, GDGoC, 멋쟁이사자처럼 등 동국대 개발동아리 약 100명 규모, 기획부터 진행과 외부 세션 연사 섭외까지 담당</li>
+      <li>DevOps 실습 세션(2026.11.05, 카오스 엔지니어링과 온콜 대응) 발표, 실습 설계를 AWS Builder Center에 게재 (<a href="https://builder.aws.com/content/3K1n4R6VH3zEXMCT9Wyymj5jXU6">AWS Article ↗</a>)</li>
       <li>AWS SBG Apex Badge 획득, <a href="https://www.linkedin.com/company/aws-student-builder-group-at-dongguk-university/">LinkedIn 그룹 페이지 ↗</a> 운영</li>
     </ul>
   </div>
@@ -220,6 +234,7 @@
     </div>
     <ul>
       <li>교내 Notion 공식 캠퍼스 리더로 학생 대상 Notion 활용 확산 활동 운영</li>
+      <li>2026.11.13 동국대학교에서 노션 중상급 세션 진행 (주제: 노션을 AI 시대의 허브처럼 사용하기, 약 70명 참석)</li>
     </ul>
   </div>
 </div>
@@ -294,12 +309,12 @@
       <span class="entry-date">2025.09</span>
     </div>
     <div class="entry-sub">
-      <span>Infra &amp; Backend</span>
+      <span>Infra</span>
       <span><a href="https://github.com/Deploy-Land">GitHub ↗</a></span>
     </div>
     <ul>
-      <li>로그만 흐르던 배포 화면을 캐릭터가 파이프라인 단계를 뛰어가는 게임 화면으로 바꿔 배포 상태를 실시간 공유. CodePipeline, CodeBuild, Elastic Beanstalk 상태를 EventBridge → Lambda → DynamoDB로 추적해 Amplify 모니터링 앱에 반영</li>
-      <li>Terraform 인프라 관리, 배포 후 Health Check로 파이프라인은 성공했는데 실제로는 아무것도 바뀌지 않는 배포 차단, Bedrock으로 실패 로그 분석, Discord와 Slack 즉시 알림</li>
+      <li>로그만 흐르던 배포 화면을 캐릭터가 파이프라인 단계를 뛰어가는 게임 화면으로 바꾼 팀 프로젝트. CodePipeline, CodeBuild, Elastic Beanstalk 상태가 EventBridge → Lambda → DynamoDB를 거쳐 Amplify 모니터링 앱에 반영</li>
+      <li>Terraform으로 AWS 인프라 정의(CodePipeline, CodeBuild, Elastic Beanstalk, API Gateway, DynamoDB, IAM, Lambda). 배포 뒤 환경 상태와 HTTP 200을 다시 확인하고, 실패 로그는 Bedrock이 요약해 Discord와 Slack으로 알림</li>
     </ul>
   </div>
 </div>
@@ -349,7 +364,7 @@
 <div class="section">
   <div class="section-title">활동</div>
   <div class="skills-grid">
-    <div class="row"><span class="label">CAPS (동국대)</span>, 부회장 &amp; 홈페이지관리부 부장 (2022.03 - 2022.12)</div>
+    <div class="row"><span class="label">CAPS (동국대)</span>, 부회장 (2022.03 - 2023.03), 홈페이지관리부 부장 (2022.03 - 2023.09)</div>
     <div class="row"><span class="label">Cloud Club 1기</span>, 1st Member (2022.03 - 2023.09), 벤더에 종속되지 않는(vendor-neutral) IT 연합 동아리</div>
   </div>
 </div>

@@ -10,7 +10,7 @@ export const content = {
       highlights: [
         { label: "DevOps", text: "Terraform과 Atlantis로 GitOps 구축, 개발자 로컬 Access Key 회수" },
         { label: "Open Source", text: "CNCF Atlantis 버그 수정, 공식 릴리스 v0.41.0 반영" },
-        { label: "AX", text: "Notion과 FLEX를 잇는 전사 업무량 모니터링 구축 및 운영, CS와 리드 응대 에이전트 구축" },
+        { label: "AX", text: "피플 애널리틱스와 개발 생산성 지표 체계 구축, CS와 리드 응대 에이전트 구축" },
         { label: "Community", text: "AWS SBG at DGU Leader, Notion Campus Leader" }
       ],
       links: [
@@ -113,6 +113,7 @@ export const content = {
     ],
     writing: [
       { kind: "AWS Builder Center", title: "Building a FaaS on EC2 without Lambda and splitting cold start into three layers", url: "https://builder.aws.com/content/3I2Mw8lAM0x9sODvAwmHN8RylXM/building-a-faas-on-ec2-without-lambda-and-splitting-cold-start-into-three-layers" },
+      { kind: "AWS Builder Center", title: "Chaos Engineering a Serverless Pipeline with AWS FIS, and Why Every Alarm Needs Exactly One Job", url: "https://builder.aws.com/content/3K1n4R6VH3zEXMCT9Wyymj5jXU6" },
       { kind: "Open Source", title: "runatlantis/atlantis PR #6186: autoplan에서 plan_requirements: mergeable이 항상 차단되던 버그 수정 (v0.41.0)", url: "https://github.com/runatlantis/atlantis/pull/6186" },
       { kind: "Paper", title: "IoT 로그 파이프라인 계층별 런타임 할당 (WebAssembly vs 컨테이너)", url: "/assets/wasm-spinkube-iot-layer-allocation.pdf" }
     ],
@@ -120,7 +121,7 @@ export const content = {
       title: "About Me",
       intro: [
         "안녕하세요! 저는 **Software Engineer** **고동현**입니다.",
-        "2022년 Cloud Club 1기에서는 받기만 하는 쪽이었지만, CAPS 부회장으로 소모임의 중앙동아리 승격에 참여해 인원이 30명에서 200명으로 늘어나는 과정을 함께했습니다. 지금은 **AWS Student Builder Group at Dongguk University**의 Leader와 **Notion Campus Leader at Dongguk University**로 활동하며, [Hands-on Seminar 등 행사 16회 이상](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past)과 교내 개발동아리가 모인 약 100명 규모의 [Dongguk Dev Conference 2026](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/)을 열었습니다.",
+        "2022년 Cloud Club 1기에서는 받기만 하는 쪽이었지만, CAPS 부회장으로 소모임의 중앙동아리 승격에 참여해 인원이 30명에서 200명으로 늘어나는 과정을 함께했습니다. 지금은 **AWS Student Builder Group at Dongguk University**의 Leader와 **Notion Campus Leader at Dongguk University**로 활동하며, 교내 개발동아리가 모인 약 100명 규모의 [Dongguk Dev Conference 2026](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/)과 [Hands-on Seminar 14회](https://www.meetup.com/aws-sbg-at-dongguk-university/events/?type=past)를 포함해 행사 18회를 열었습니다.",
         "어려움을 겪는 사람을 직접 찾아가 이야기를 듣습니다. 영업팀 리드 응대처럼 개발 밖의 문제도 담당자를 직접 인터뷰해 기준부터 세웠고, 최근에는 **LLM과 Notion 에이전트로 사내 반복 업무를 자동화하는 AX**에 집중하고 있습니다.",
         "Terraform과 Kubernetes로 인프라와 GitOps 배포 환경을 구축하고 운영합니다. 구축만큼 운영을 중요하게 생각해, 운영 중 생긴 장애는 근본 원인을 파악해 해결합니다.",
         "코딩의 문턱이 낮아진 만큼, 무엇을 만들지 정하고 다른 사람에게 설명하고 쓰게 만드는 일이 더 중요해졌다고 생각합니다. 그 일을 하는 엔지니어가 되겠습니다."
@@ -134,9 +135,27 @@ export const content = {
       },
       experience: [
         {
-          title: 'Software Engineer / Business Platform팀 (2026.01~06 DevOps팀 인턴)',
+          title: 'Software Engineer / Business Platform팀',
           company: 'BUZZ & BEYOND (버즈앤비)',
-          period: '2026.01 ~ 재직중',
+          period: '2026.07 ~ 재직중',
+          description: [
+            'AX 에이전트 구축과 운영',
+            [
+              '사내 리드 관리 파이프라인과 CRM 구축 및 운영, CS와 리드 응대 에이전트 구축',
+              '멀티모달 에이전트 구축과 관리'
+            ],
+            '인바운드 리드 SLA 체계 구축',
+            [
+              '리드 접수에서 담당자 배정까지 평균 33.6시간을 0.4시간으로 단축, 1시간 내 담당자 배정 비율 9% → 86%',
+              '영업시간 기준 SLA 자동 측정, 방치 리드 알림·에스컬레이션 체계 구축'
+            ]
+          ],
+          tags: ['Notion', 'AI Agent', 'CRM']
+        },
+        {
+          title: 'DevOps 인턴 / DevOps팀',
+          company: 'BUZZ & BEYOND (버즈앤비)',
+          period: '2026.01 ~ 2026.06',
           description: [
             'Terraform·Atlantis로 사내 GitOps 환경 구축',
             [
@@ -144,19 +163,20 @@ export const content = {
               'AWS AssumeRole 최소 권한 전환, 개발자 로컬 Access Key 회수',
               'Atlantis 오픈소스 기여 [PR #6186](https://github.com/runatlantis/atlantis/pull/6186) 머지 (v0.41.0 반영)'
             ],
-            '사내 AX 생산성 지표 체계 구축 (측정 지표로 DORA 채택)',
+            '전사 피플 애널리틱스 구축',
+            [
+              'FLEX 근태와 Notion 업무 기록을 대사해 구성원별 기록 누락을 보정한 실제 업무량을 7, 30, 90일 단위로 산출',
+              '기록 누락과 휴일근무 감지, 업무유형별 비중으로 3개 팀의 추세와 리더 코칭 근거 제공'
+            ],
+            '개발 생산성 지표 체계 구축 (DORA 지표)',
             [
               '일 200건 이상 업무 자동 분류',
               '팀별 배포 기준을 합의·문서화해 산출 기준으로 고정'
             ],
-            '인바운드 리드 SLA 체계 구축',
-            [
-              '리드 접수에서 담당자 배정까지 평균 33.6시간을 0.4시간으로 단축, 1시간 내 담당자 배정 비율 9% → 86%',
-              '영업시간 기준 SLA 자동 측정, 방치 리드 알림·에스컬레이션 체계 구축'
-            ],
             'Notion 사내 에이전트 구축·운영',
             [
               '배포 품질 검수 자동화',
+              '구글 캘린더 일정 기반 회의록 자동 생성 및 Agenda 선 작성 에이전트 구축, 전사 배포 후 운영 중',
               '벤더별 LLM 비용 라벨링, 사용량 모니터링 환경과 Alert 시스템 구축'
             ]
           ],
@@ -169,7 +189,8 @@ export const content = {
           period: '2025.07 ~ 현재',
           description: [
             'Cloud Club Member 2025.07 ~ 2026.04, Leader 2026.05 ~ 현재',
-            '전공 무관 학생 대상 Hands-on Seminar 등 행사 16회 이상 운영 ([Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past))',
+            '전공 무관 학생 대상 행사 18회 개최 (Hands-on Seminar 14회 포함, [Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university/events/?type=past))',
+            'DevOps 실습 세션(2026.11.05, 카오스 엔지니어링과 온콜 대응) 발표, 실습 설계를 AWS Builder Center 아티클로 게재 ([AWS Article](https://builder.aws.com/content/3K1n4R6VH3zEXMCT9Wyymj5jXU6))',
             'AWS SBG 배지 7종 획득 (Leader, Spark, Ignite, Surge, Strato, Flare, Apex. 최상위 Apex는 행사 6회 개최 기준, [AWS SBG Apex Badge](https://www.credly.com/badges/796266ba-affe-4d6c-a811-5d0c33ce1bd4))',
             'Dongguk Dev Conference 2026 총괄 (2026.10.02, UMC, CAPS, GDGoC, 멋쟁이사자처럼 등 교내 개발 동아리 약 100명 참여, 종합 만족도 4.80/5, [LinkedIn 후기](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/))',
             'LinkedIn [AWS Student Builder Group at Dongguk University](https://www.linkedin.com/company/aws-student-builder-group-at-dongguk-university/) 페이지 운영',
@@ -181,7 +202,8 @@ export const content = {
           company: 'Notion',
           period: '2026.08 ~ 현재',
           description: [
-            '교내 Notion 공식 캠퍼스 리더로 활동, Notion 마켓플레이스에 [대학생 개발 프로젝트 관리 허브](https://www.notion.com/ko/templates/student-dev-project-hub) 템플릿 게시, 사내 업무 자동화 사례 공유'
+            '교내 Notion 공식 캠퍼스 리더로 활동, Notion 마켓플레이스에 [대학생 개발 프로젝트 관리 허브](https://www.notion.com/ko/templates/student-dev-project-hub) 템플릿 게시, 사내 업무 자동화 사례 공유',
+            '2026.11.13 동국대학교에서 노션 중상급 세션 진행 (주제: 노션을 AI 시대의 허브처럼 사용하기, 약 70명 참석)'
           ],
           tags: ['Notion', 'Community']
         },
@@ -192,7 +214,8 @@ export const content = {
           description: [
             '네트워크 보안 및 부하 분산 관련 연구 수행',
             'NLP 기반 IaC 보안 분석 도구 개별연구. Terraform IAM 리소스 관계를 그래프로 만들어 규칙 기반 스캐너(TFSec, Checkov)가 놓치는 만료 계정, 미사용 계정, 서비스 목적과 권한 불일치를 탐지',
-            'WebAssembly와 컨테이너의 실환경 비교 개별연구. AKS에서 IoT 로그 파이프라인을 계층별로 실측해 런타임 할당 기준 도출 (논문 [PDF](https://gosorasora.github.io/assets/wasm-spinkube-iot-layer-allocation.pdf))'
+            'WebAssembly와 컨테이너의 실환경 비교 개별연구. AKS에서 IoT 로그 파이프라인을 계층별로 실측해 런타임 할당 기준 도출 (논문 [PDF](https://gosorasora.github.io/assets/wasm-spinkube-iot-layer-allocation.pdf))',
+            'KIIS 추계학술대회(KIIS Fall Conference 2026, Proceedings Vol. 36, No. 2) 1저자 포스터 발표 (2026.11.26~28): WebAssembly와 컨테이너의 실환경 비교를 통한 IoT 로그 파이프라인 계층별 런타임 할당. 공저 왕인내, 교신저자 정준호'
           ],
           tags: ['Network Security', 'Load Balancing', 'AWS', 'NLP', 'WebAssembly']
         }
@@ -221,7 +244,7 @@ export const content = {
           period: '2022.03 ~ 2023.09',
           description: [
             '특정 벤더에 종속되지 않는(vendor-neutral) IT 연합 동아리 1기 멤버',
-            'AWS·GCP 등 벤더를 가리지 않고 클라우드 인프라를 다루며 학습·프로젝트 진행'
+            '세션 참여'
           ]
         },
         {
@@ -388,12 +411,12 @@ export const content = {
           category: 'DevOps & Infra',
           image: null,
           description: "배포 상태를 캐릭터가 파이프라인을 뛰어가는 게임 화면으로 실시간 공유하는 서버리스 CI/CD 플랫폼입니다.",
-          how: "배포 뒤에 환경 상태와 실제 HTTP 200 응답을 다시 확인해, 통과하지 못하면 파이프라인이 성공을 돌려줘도 실패로 뒤집었습니다.",
+          how: "배포 뒤에 환경 상태와 실제 HTTP 200 응답을 다시 확인해, 통과하지 못하면 파이프라인이 성공을 돌려줘도 실패로 뒤집는 구조입니다.",
           details: {
             problem: "배포 상태가 로그로만 흘러 개발자가 아니면 지금 어디까지 왔는지 알 수 없었습니다. 파이프라인이 성공을 돌려줘도 배포된 서비스가 실제로 응답하는지는 알 수 없었습니다.",
-            decision: "배포 과정을 캐릭터가 단계를 뛰어가는 게임 화면으로 바꿔 누구나 실시간으로 보게 했습니다. 파이프라인의 성공 응답을 최종 성공으로 보지 않고, 배포 뒤에 환경 상태와 실제 HTTP 200 응답을 다시 확인해 통과하지 못하면 실패로 뒤집었습니다. 실패하면 Bedrock이 로그에서 원인을 요약해 Discord와 Slack으로 바로 알립니다.",
+            decision: "팀은 배포 과정을 캐릭터가 단계를 뛰어가는 게임 화면으로 바꿔 누구나 실시간으로 보게 했습니다. 파이프라인의 성공 응답을 최종 성공으로 보지 않고, 배포 뒤에 환경 상태와 실제 HTTP 200 응답을 다시 확인해 통과하지 못하면 실패로 뒤집습니다. 실패하면 Bedrock이 로그에서 원인을 요약해 Discord와 Slack으로 바로 알립니다.",
             result: "GitHub Push부터 Build, Deploy, Health Check까지 전 과정이 자동으로 이어지고, 상태는 모니터링 화면에 실시간으로 그려집니다.",
-            role: "Infra & Backend. Terraform 인프라와 Lambda API 구현을 맡았습니다.",
+            role: "Infra. Terraform으로 AWS 인프라(CodePipeline, CodeBuild, Elastic Beanstalk, API Gateway, DynamoDB, IAM, Lambda)를 정의했습니다. 백엔드와 화면은 다른 팀원이 맡았습니다.",
             tech: ['AWS CodePipeline', 'AWS CodeBuild', 'Elastic Beanstalk', 'AWS Lambda', 'Amazon EventBridge', 'DynamoDB', 'Amazon Bedrock', 'AWS Amplify', 'Terraform'],
             features: [
               "EventBridge → Lambda → DynamoDB로 배포 상태 기록",
@@ -407,7 +430,7 @@ export const content = {
         },
         {
           id: 3,
-          title: 'Notion + FLEX: 업무량 모니터링 체계 구축 및 운영',
+          title: '피플 애널리틱스: 근태와 업무 기록을 대사한 업무량 지표 구축',
           category: 'AX 업무자동화',
           image: null,
           description: "Notion 업무 기록과 FLEX 근태 데이터를 이어 팀별 휴가와 실제 업무 기록을 함께 보는 모니터링을 구축하고 운영합니다. 분류 결과는 사내 다른 서비스가 GraphQL로 조회할 수 있습니다.",
@@ -415,7 +438,7 @@ export const content = {
           details: {
             problem: "업무가 여러 Notion DB에 흩어져 있어 구성원의 시간이 실제로 어디에 들어가는지 집계할 수 없었습니다. 손으로 분류하면 사람마다 기준이 달라 같은 성격의 일이 다른 유형으로 쌓였고, 그 위에 어떤 지표를 올려도 믿기 어려웠습니다.",
             decision: "단일 프롬프트에 제목만 주고 13개 유형 중 하나를 고르게 하면 정확도가 떨어졌습니다. 같은 제목이라도 어느 로드맵에 속한 일이냐에 따라 유형이 달라지기 때문입니다. 그래서 로드맵의 성격을 먼저 판정하고 그 결과를 컨텍스트로 넣어 업무를 분류하는 2단계로 나눴습니다. LLM 호출이 늘어나는 비용은 감수했습니다. 하루 한 번 도는 배치라 지연은 문제가 되지 않았습니다.\n\n모델은 상위 모델 대신 Gemini 2.5 Flash를 골랐습니다. 하루 200건 이상을 매일 도는 배치에서는 모델 단가가 그대로 운영비가 됩니다. 분류는 추론 난이도보다 판단 기준의 일관성이 중요한 작업이라, 모델을 올리기보다 프롬프트와 계층 구조에 투자하는 편이 낫다고 판단했습니다.\n\n분류 결과는 Apollo Federation Subgraph로 분리했습니다. 파이프라인 안에만 두면 다른 기능에서 같은 계산을 다시 하게 되어, 사내 다른 서비스가 GraphQL로 조회하게 했습니다.",
-            result: "하루 200건 이상의 업무를 13개 업무유형과 14개 미팅유형으로 Argo CronWorkflow에서 매일 자동 분류하고, 이 결과를 FLEX 근태 데이터와 이어 팀별 업무량을 봅니다.",
+            result: "하루 200건 이상의 업무를 13개 업무유형과 14개 미팅유형으로 Argo CronWorkflow에서 매일 자동 분류하고, 이 결과를 FLEX 근태 데이터와 이어 팀별 업무량을 봅니다. 근무시간과 업무 기록을 비교해, 기록이 근무보다 적으면 근무시간을, 많으면 기록을 채택해 7, 30, 90일 실제 업무량을 산출합니다. 부족분은 미팅을 뺀 업무유형에 나눠 보정하고, 기록 누락과 휴일근무를 감지해 3개 팀의 추세를 봅니다.",
             role: 'AX Engineer',
             tech: ['Gemini 2.5 Flash', 'Python', 'Argo Workflows', 'Apollo Federation', 'GraphQL', 'Notion API'],
             features: []
@@ -427,7 +450,7 @@ export const content = {
         },
         {
           id: 4,
-          title: '생산성 지표 체계와 배포 검수 에이전트',
+          title: '개발 생산성 지표 체계와 배포 검수 에이전트',
           category: 'AX 업무자동화',
           image: "/assets/diagrams/ax-metrics.svg",
           description: "「무엇을 배포로 셀지」를 팀마다 합의해 문서로 고정하고, DORA 4지표(배포 빈도, 변경 리드 타임, 변경 실패율, 복구 시간)를 Notion 릴리스 문서에서 매일 자동으로 산출합니다. 기준을 채웠는지는 Notion Custom Agent가 릴리스 문서를 받아 판정합니다.",
@@ -654,7 +677,7 @@ export const content = {
       highlights: [
         { label: "DevOps", text: "Built a GitOps workflow with Terraform and Atlantis; revoked developer AWS access keys" },
         { label: "Open Source", text: "Fixed a CNCF Atlantis bug, shipped in official release v0.41.0" },
-        { label: "AI Automation", text: "Built and ran company-wide workload monitoring linking Notion with FLEX (HR system), plus customer-support and lead-response agents" },
+        { label: "AI Automation", text: "Built people analytics and an engineering productivity metric system, plus customer-support and lead-response agents" },
         { label: "Community", text: "Leader, AWS Student Builder Group at Dongguk University; Notion Campus Leader" }
       ],
       links: [
@@ -758,6 +781,7 @@ export const content = {
     ],
     writing: [
       { kind: "AWS Builder Center", title: "Building a FaaS on EC2 without Lambda and splitting cold start into three layers", url: "https://builder.aws.com/content/3I2Mw8lAM0x9sODvAwmHN8RylXM/building-a-faas-on-ec2-without-lambda-and-splitting-cold-start-into-three-layers" },
+      { kind: "AWS Builder Center", title: "Chaos Engineering a Serverless Pipeline with AWS FIS, and Why Every Alarm Needs Exactly One Job", url: "https://builder.aws.com/content/3K1n4R6VH3zEXMCT9Wyymj5jXU6" },
       { kind: "Open Source", title: "runatlantis/atlantis PR #6186: fix autoplan always failing under plan_requirements: mergeable (v0.41.0)", url: "https://github.com/runatlantis/atlantis/pull/6186" },
       { kind: "Paper", title: "Layer-Specific Runtime Allocation in IoT Log Pipelines (WebAssembly vs Containers)", url: "/assets/wasm-spinkube-iot-layer-allocation.pdf" }
     ],
@@ -766,7 +790,7 @@ export const content = {
       intro: [
         "Hello! I'm **Ko Donghyeon**, a **Software Engineer**.",
         "I build and run Terraform- and Kubernetes-based infrastructure with GitOps deployment. My focus now is **AX: automating repetitive internal work with LLMs and Notion agents**, and I prefer to sit next to the team that has the problem, hear it firsthand, and fix it there.",
-        "As **Leader of AWS Student Builder Group at Dongguk University**, I have run 16+ events, including hands-on seminars and Dongguk Dev Conference 2026."
+        "As **Leader of AWS Student Builder Group at Dongguk University**, I have hosted 18 events, including 14 hands-on seminars and Dongguk Dev Conference 2026."
       ],
       tabs: {
         experience: "Experience",
@@ -777,9 +801,27 @@ export const content = {
       },
       experience: [
         {
-          title: 'Software Engineer, Business Platform Team (DevOps Intern, Jan to Jun 2026)',
+          title: 'Software Engineer, Business Platform Team',
           company: 'BUZZ & BEYOND',
-          period: '2026.01 ~ Present',
+          period: '2026.07 ~ Present',
+          description: [
+            'Built and run AX agents',
+            [
+              'Built and run the internal lead management pipeline and CRM; built CS and lead response agents',
+              'Built and manage multimodal agents'
+            ],
+            'Built an SLA system for inbound leads',
+            [
+              'Cut lead intake-to-owner assignment from 33.6h to 0.4h on average; leads assigned to an owner within 1h rose from 9% to 86%',
+              'Measures SLA on business hours only, with alerts and escalation for leads left untouched'
+            ]
+          ],
+          tags: ['Notion', 'AI Agent', 'CRM']
+        },
+        {
+          title: 'DevOps Intern, DevOps Team',
+          company: 'BUZZ & BEYOND',
+          period: '2026.01 ~ 2026.06',
           description: [
             'Built the company GitOps environment with Terraform and Atlantis',
             [
@@ -787,19 +829,20 @@ export const content = {
               'Moved AWS access to least-privilege AssumeRole, removing local developer keys',
               'Atlantis OSS contribution, [PR #6186](https://github.com/runatlantis/atlantis/pull/6186) merged (shipped in v0.41.0)'
             ],
-            'Built the internal AX productivity metric system (DORA adopted as the measure)',
+            'Built company-wide people analytics',
+            [
+              "Reconciled FLEX attendance with Notion task logs to compute each member's workload, corrected for missing logs, over 7, 30, and 90 day windows",
+              'Missing-log and holiday-work detection plus work-type breakdowns gave 3 teams trend tracking and a basis for leader coaching'
+            ],
+            'Built an engineering productivity metric system (DORA metrics)',
             [
               'Auto-classifies 200+ tasks per day',
               'Agreed and documented per-team deploy criteria as the fixed basis for the metrics'
             ],
-            'Built an SLA system for inbound leads',
-            [
-              'Cut lead intake-to-owner assignment from 33.6h to 0.4h on average; leads assigned to an owner within 1h rose from 9% to 86%',
-              'Measures SLA on business hours only, with alerts and escalation for leads left untouched'
-            ],
             'Built and ran internal Notion agents',
             [
               'Automated deployment-quality review',
+              'Built an agent that creates meeting notes from Google Calendar events and drafts the agenda in advance; rolled out company-wide and still in use',
               'Per-vendor LLM cost labeling; built the usage monitoring and alerting system'
             ]
           ],
@@ -812,7 +855,8 @@ export const content = {
           period: '2025.07 ~ Present',
           description: [
             'Cloud Club Member 2025.07 ~ 2026.04, Leader since 2026.05',
-            'Ran 16+ events, including hands-on seminars, for students of all majors ([Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past))',
+            'Hosted 18 events for students of all majors, including 14 hands-on seminars ([Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university/events/?type=past))',
+            'Spoke at the DevOps hands-on session (2026.11.05, chaos engineering and on-call response) and published its lab design as an AWS Builder Center article ([AWS Article](https://builder.aws.com/content/3K1n4R6VH3zEXMCT9Wyymj5jXU6))',
             'Earned all 7 AWS SBG badges (Leader, Spark, Ignite, Surge, Strato, Flare, Apex; the top-tier Apex requires 6 hosted events, [AWS SBG Apex Badge](https://www.credly.com/badges/796266ba-affe-4d6c-a811-5d0c33ce1bd4))',
             'Organized Dongguk Dev Conference 2026 (2026.10.02, about 100 developers from UMC, CAPS, GDGoC, Likelion and more, overall satisfaction 4.80/5, [LinkedIn recap](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/))',
             'Run the [AWS Student Builder Group at Dongguk University](https://www.linkedin.com/company/aws-student-builder-group-at-dongguk-university/) LinkedIn page',
@@ -824,7 +868,8 @@ export const content = {
           company: 'Notion',
           period: '2026.08 ~ Present',
           description: [
-            'Official Notion Campus Leader on campus: published the [Student Dev Project Hub](https://www.notion.com/ko/templates/student-dev-project-hub) template on the Notion Marketplace, and shares workplace automation cases'
+            'Official Notion Campus Leader on campus: published the [Student Dev Project Hub](https://www.notion.com/ko/templates/student-dev-project-hub) template on the Notion Marketplace, and shares workplace automation cases',
+            'Ran an intermediate-to-advanced Notion session at Dongguk University on 2026.11.13 (topic: using Notion as a hub for the AI era; about 70 attendees)'
           ],
           tags: ['Notion', 'Community']
         },
@@ -835,7 +880,8 @@ export const content = {
           description: [
             'Conducting research on Network Security and Load Balancing',
             'NLP-based IaC Security Analyzer: modeled Terraform IAM resource relationships as a graph to catch expired accounts, unused accounts, and permissions that do not match a service purpose, which rule-based scanners (TFSec, Checkov) miss',
-            'Empirical WebAssembly vs container study: measured an IoT log pipeline layer by layer on AKS to derive runtime allocation criteria ([paper](https://gosorasora.github.io/assets/wasm-spinkube-iot-layer-allocation.pdf))'
+            'Empirical WebAssembly vs container study: measured an IoT log pipeline layer by layer on AKS to derive runtime allocation criteria ([paper](https://gosorasora.github.io/assets/wasm-spinkube-iot-layer-allocation.pdf))',
+            'First-author poster on this study presented at KIIS Fall Conference 2026 (Proceedings Vol. 36, No. 2), 2026.11.26 ~ 11.28'
           ],
           tags: ['Network Security', 'Load Balancing', 'AWS', 'NLP', 'WebAssembly']
         }
@@ -859,7 +905,7 @@ export const content = {
           title: 'Cloud Club 1st Gen',
           role: '1st Member',
           period: '2022.03 ~ 2023.09',
-          description: ['1st-generation member of a vendor-neutral inter-university cloud community', 'Studied and built across AWS, GCP and other providers without locking into a single vendor']
+          description: ['1st-generation member of a vendor-neutral inter-university cloud community', 'Attended sessions']
         },
         {
           title: 'SoftBank Hackathon',
@@ -970,7 +1016,7 @@ export const content = {
       projects: [
         {
           id: 1,
-          title: 'Productivity Metrics System',
+          title: 'Engineering Productivity Metric System',
           category: 'AX Automation',
           image: "/assets/diagrams/ax-metrics.svg",
           description: "Agreed with each team on what counts as a deployment and fixed it in writing, then computed the four DORA metrics (deployment frequency, lead time for changes, change failure rate, time to restore) daily from Notion release documents. Productivity that had only been described in words can now be shown in numbers, and the metrics serve as a key indicator of our internal AX transition.",
@@ -992,7 +1038,7 @@ export const content = {
         },
         {
           id: 2,
-          title: 'Notion + FLEX: Workload Monitoring System',
+          title: 'People Analytics: Reconciling Attendance with Work Logs',
           category: 'AX Automation',
           image: null,
           description: 'Connected Notion work records with FLEX attendance data to build and run a metric system and monitoring that show, per team, leave taken, actual work logged, and how much it affects productivity. An LLM auto-classifies 200+ tasks a day into 13 task types and 14 meeting types.',
@@ -1000,7 +1046,7 @@ export const content = {
           details: {
             problem: "Work was spread across several Notion databases, so there was no way to total where people's time actually went. Classifying by hand meant each person used a different standard, the same kind of work piled up under different types, and no metric built on top could be trusted.",
             decision: "Asking a single prompt to pick one of 13 types from a title alone was not accurate enough, because the same title can be a different type depending on which roadmap it belongs to. So I split it into two steps: judge the nature of the roadmap first, then classify the task with that result as context. That costs more LLM calls, which I accepted; it is a once-a-day batch, so latency did not matter.\n\nFor the model I chose Gemini 2.5 Flash over a higher-tier model. In a batch that runs 200+ items every day, the model's unit price is the running cost. Classification depends on consistent criteria more than hard reasoning, so investing in the prompts and the two-step structure paid off better than a bigger model.\n\nThe results are split out as an Apollo Federation Subgraph. Kept inside this pipeline, other features would have to redo the same computation, so other internal services query them over GraphQL instead.",
-            result: "More than 200 tasks a day are sorted automatically into 13 task types and 14 meeting types by an Argo CronWorkflow, and the results are joined with FLEX attendance data to show workload per team.",
+            result: "More than 200 tasks a day are sorted automatically into 13 task types and 14 meeting types by an Argo CronWorkflow, and the results are joined with FLEX attendance data to show workload per team. The system compares each member's logged work with hours worked, takes hours worked when logs fall short and logs when they exceed it, and computes actual workload over 7, 30, and 90 day windows. Any shortfall is spread across non-meeting work types, and missing logs and holiday work are flagged to track trends for 3 teams.",
             role: 'DevOps & AX Engineer',
             tech: ['Gemini', 'Argo Workflows', 'Python', 'Apollo Federation', 'GraphQL'],
             features: [
@@ -1049,7 +1095,7 @@ export const content = {
             problem: "Deploy status only existed as logs, so nobody but the developer could tell how far a deploy had gone. And a pipeline reporting success said nothing about whether the deployed service actually responded.",
             decision: "We turned the deploy into a game screen where a character runs through the stages, so anyone can follow it live. A pipeline success is not treated as final: after deploy, the environment health and a real HTTP 200 response are checked again, and the run is flipped to failed if they do not pass. On failure, Bedrock summarizes the cause from the logs and the alert goes straight to Discord and Slack.",
             result: "Everything from GitHub push through build, deploy and health check runs automatically, and the status is drawn on the monitoring screen in real time.",
-            role: "Infra & Backend. I built the Terraform infrastructure and the Lambda API.",
+            role: "Infra. I defined the AWS infrastructure in Terraform (CodePipeline, CodeBuild, Elastic Beanstalk, API Gateway, DynamoDB, IAM, Lambda). Teammates built the backend and the game screen.",
             tech: ['AWS CodePipeline', 'AWS CodeBuild', 'Elastic Beanstalk', 'AWS Lambda', 'Amazon EventBridge', 'DynamoDB', 'Amazon Bedrock', 'AWS Amplify', 'Terraform'],
             features: [
               "Game-style live deploy view: a character runs through the pipeline stages",
@@ -1357,7 +1403,7 @@ export const content = {
       highlights: [
         { label: "DevOps", text: "Terraform と Atlantis で GitOps 基盤を構築、開発者の AWS アクセスキーを回収" },
         { label: "Open Source", text: "CNCF Atlantis のバグを修正、公式リリース v0.41.0 に反映" },
-        { label: "AX", text: "Notion と FLEX（人事労務 SaaS）を連携した全社業務量モニタリングを構築・運用。CS とリード対応エージェントも開発" },
+        { label: "AX", text: "ピープルアナリティクスと開発生産性の指標体系を構築。CS とリード対応エージェントも開発" },
         { label: "Community", text: "AWS Student Builder Group（東国大学）リーダー、Notion Campus Leader" }
       ],
       links: [
@@ -1461,6 +1507,7 @@ export const content = {
     ],
     writing: [
       { kind: "AWS Builder Center", title: "Building a FaaS on EC2 without Lambda and splitting cold start into three layers", url: "https://builder.aws.com/content/3I2Mw8lAM0x9sODvAwmHN8RylXM/building-a-faas-on-ec2-without-lambda-and-splitting-cold-start-into-three-layers" },
+      { kind: "AWS Builder Center", title: "Chaos Engineering a Serverless Pipeline with AWS FIS, and Why Every Alarm Needs Exactly One Job", url: "https://builder.aws.com/content/3K1n4R6VH3zEXMCT9Wyymj5jXU6" },
       { kind: "Open Source", title: "runatlantis/atlantis PR #6186: plan_requirements: mergeable で autoplan が常にブロックされるバグの修正 (v0.41.0)", url: "https://github.com/runatlantis/atlantis/pull/6186" },
       { kind: "Paper", title: "IoTログパイプラインの階層別ランタイム割当（WebAssembly vs コンテナ）", url: "/assets/wasm-spinkube-iot-layer-allocation.pdf" }
     ],
@@ -1469,7 +1516,7 @@ export const content = {
       intro: [
         "こんにちは！**Software Engineer**の**高東見**（コ・ドンヒョン）です。",
         "Terraform・Kubernetesベースのインフラと GitOps デプロイ環境を構築・運用しています。最近は**LLM と Notion エージェントで社内の反復業務を自動化する AX**に注力しており、問題を抱えたチームのそばで直接聞いて直すやり方を取っています。",
-        "**AWS Student Builder Group at Dongguk University の Leader**として、Hands-on Seminar などのイベントを16回以上開催しました（Dongguk Dev Conference 2026 を含む）。"
+        "**AWS Student Builder Group at Dongguk University の Leader**として、Hands-on Seminar 14回を含むイベントを18回開催しました（Dongguk Dev Conference 2026 を含む）。"
       ],
       tabs: {
         experience: "経歴",
@@ -1480,9 +1527,27 @@ export const content = {
       },
       experience: [
         {
-          title: 'Software Engineer / Business Platform チーム（2026.01〜06 DevOps チームインターン）',
+          title: 'Software Engineer / Business Platform チーム',
           company: 'BUZZ & BEYOND',
-          period: '2026.01 ~ 在職中',
+          period: '2026.07 ~ 在職中',
+          description: [
+            'AX エージェントの構築と運用',
+            [
+              '社内リード管理パイプラインと CRM の構築・運用、CS とリード対応エージェントを構築',
+              'マルチモーダルエージェントの構築と管理'
+            ],
+            'インバウンドリードの SLA 体系を構築',
+            [
+              'リード受付から担当者割り当てまでの平均を 33.6 時間から 0.4 時間へ短縮、1 時間以内の担当者割り当て率 9% → 86%',
+              '営業時間基準で SLA を自動計測し、放置リードの通知・エスカレーション体系を構築'
+            ]
+          ],
+          tags: ['Notion', 'AI Agent', 'CRM']
+        },
+        {
+          title: 'DevOps インターン / DevOps チーム',
+          company: 'BUZZ & BEYOND',
+          period: '2026.01 ~ 2026.06',
           description: [
             'Terraform・Atlantisで社内GitOps環境を構築',
             [
@@ -1490,19 +1555,20 @@ export const content = {
               'AWS AssumeRoleの最小権限に移行、開発者ローカルのAccess Keyを回収',
               'Atlantis OSS貢献 [PR #6186](https://github.com/runatlantis/atlantis/pull/6186) マージ（v0.41.0に反映）'
             ],
-            '社内 AX 生産性指標の体系を構築（測定指標として DORA を採用）',
+            '全社ピープルアナリティクスを構築',
+            [
+              'FLEX の勤怠と Notion の業務記録を突合し、メンバー別に記録漏れを補正した実業務量を 7・30・90 日単位で算出',
+              '記録漏れと休日勤務の検知、業務タイプ別の比率で、3 チームの推移とリーダーのコーチング根拠を提供'
+            ],
+            '開発生産性の指標体系を構築（DORA 指標）',
             [
               '1日200件以上の業務を自動分類',
               'チーム別のデプロイ基準を合意・文書化し算出基準として固定'
             ],
-            'インバウンドリードの SLA 体系を構築',
-            [
-              'リード受付から担当者割り当てまでの平均を 33.6 時間から 0.4 時間へ短縮、1 時間以内の担当者割り当て率 9% → 86%',
-              '営業時間基準で SLA を自動計測し、放置リードの通知・エスカレーション体系を構築'
-            ],
             'Notionの社内エージェントを構築・運用',
             [
               'デプロイ品質のレビューを自動化',
+              'Google カレンダーの予定から議事録を自動生成し、アジェンダを事前作成するエージェントを構築、全社展開後に運用中',
               'ベンダー別LLMコストラベリング、使用量モニタリング環境とアラートシステムを構築'
             ]
           ],
@@ -1515,7 +1581,8 @@ export const content = {
           period: '2025.07 ~ 現在',
           description: [
             'Cloud Club Member 2025.07 ~ 2026.04、Leader 2026.05 ~ 現在',
-            '専攻を問わない学生向けに Hands-on Seminar などのイベントを16回以上運営（[Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university-seoul-campus/events/?type=past)）',
+            '専攻を問わない学生向けにイベントを18回開催（Hands-on Seminar 14回を含む、[Meetup](https://www.meetup.com/aws-sbg-at-dongguk-university/events/?type=past)）',
+            'DevOps 実習セッション（2026.11.05、カオスエンジニアリングとオンコール対応）に登壇し、実習設計を AWS Builder Center の記事として公開（[AWS Article](https://builder.aws.com/content/3K1n4R6VH3zEXMCT9Wyymj5jXU6)）',
             'AWS SBG バッジ7種を取得（Leader、Spark、Ignite、Surge、Strato、Flare、Apex。最上位の Apex は6回開催基準、[AWS SBG Apex Badge](https://www.credly.com/badges/796266ba-affe-4d6c-a811-5d0c33ce1bd4)）',
             'Dongguk Dev Conference 2026 を統括（2026.10.02、UMC、CAPS、GDGoC、LIKELION など学内の開発サークルから約100名が参加、総合満足度 4.80/5、[LinkedIn レポート](https://www.linkedin.com/feed/update/urn:li:activity:7512849701973471232/)）',
             'LinkedIn [AWS Student Builder Group at Dongguk University](https://www.linkedin.com/company/aws-student-builder-group-at-dongguk-university/) ページ運営',
@@ -1527,7 +1594,8 @@ export const content = {
           company: 'Notion',
           period: '2026.08 ~ 現在',
           description: [
-            '学内の Notion 公式キャンパスリーダーとして、Notion マーケットプレイスに[大学生開発プロジェクト管理ハブ](https://www.notion.com/ko/templates/student-dev-project-hub)テンプレートを公開、社内業務自動化事例の共有を担当'
+            '学内の Notion 公式キャンパスリーダーとして、Notion マーケットプレイスに[大学生開発プロジェクト管理ハブ](https://www.notion.com/ko/templates/student-dev-project-hub)テンプレートを公開、社内業務自動化事例の共有を担当',
+            '2026.11.13 東国大学校で Notion 中上級セッションを実施（テーマ：AI 時代のハブとして Notion を使う、約70名参加）'
           ],
           tags: ['Notion', 'Community']
         },
@@ -1538,7 +1606,8 @@ export const content = {
           description: [
             'ネットワークセキュリティおよび負荷分散関連研究遂行',
             'NLP基盤IaCセキュリティ分析ツール個別研究。TerraformのIAMリソース関係をグラフ化し、ルールベースのスキャナー（TFSec、Checkov）が見逃す期限切れアカウント、未使用アカウント、サービス目的と権限の不一致を検知',
-            'WebAssembly とコンテナの実環境比較の個別研究。AKS で IoT ログパイプラインを階層別に実測しランタイム割当基準を導出（論文 [PDF](https://gosorasora.github.io/assets/wasm-spinkube-iot-layer-allocation.pdf)）'
+            'WebAssembly とコンテナの実環境比較の個別研究。AKS で IoT ログパイプラインを階層別に実測しランタイム割当基準を導出（論文 [PDF](https://gosorasora.github.io/assets/wasm-spinkube-iot-layer-allocation.pdf)）',
+            'KIIS 秋季学術大会（KIIS Fall Conference 2026, Proceedings Vol. 36, No. 2）で第一著者としてポスター発表（2026.11.26〜28）'
           ],
           tags: ['Network Security', 'Load Balancing', 'AWS', 'NLP', 'WebAssembly']
         }
@@ -1565,7 +1634,7 @@ export const content = {
           title: 'Cloud Club 1期',
           role: '1st Member',
           period: '2022.03 ~ 2023.09',
-          description: ['特定ベンダーに依存しない (vendor-neutral) IT連合サークルの1期メンバー', 'AWS・GCPなどベンダーを問わずクラウドインフラを扱い、学習とプロジェクトを実施']
+          description: ['特定ベンダーに依存しない (vendor-neutral) IT連合サークルの1期メンバー', 'セッションに参加']
         },
         {
           title: 'SoftBank Hackathon',
@@ -1749,12 +1818,12 @@ export const content = {
           category: 'DevOps & Infra',
           image: null,
           description: 'デプロイという行為自体を楽しくしたサーバーレス CI/CD プラットフォーム。ログだけが流れる画面を、キャラクターがパイプラインを走り抜けるゲーム画面に変えてデプロイ状態をリアルタイム共有',
-          how: "CodePipeline の成功応答だけではサービスが実際に応答するか分からないため、デプロイ後に Elastic Beanstalk のヘルスと HTTP 200 を再確認し、通らなければ失敗として扱いました。",
+          how: "CodePipeline の成功応答だけではサービスが実際に応答するか分からないため、デプロイ後に Elastic Beanstalk のヘルスと HTTP 200 を再確認し、通らなければ失敗として扱う仕組みです。",
           details: {
             problem: "デプロイの状態がログとしてしか流れず、開発者でなければ今どこまで進んだのか分かりませんでした。パイプラインが成功を返しても、デプロイしたサービスが実際に応答するかは分かりませんでした。",
-            decision: "デプロイの過程を、キャラクターが各ステージを走り抜けるゲーム画面に変え、誰でもリアルタイムで見られるようにしました。パイプラインの成功応答を最終的な成功とはみなさず、デプロイ後に環境の状態と実際のHTTP 200応答をもう一度確認し、通らなければ失敗に切り替えます。失敗したときはBedrockがログから原因を要約し、DiscordとSlackにすぐ通知します。",
+            decision: "チームでデプロイの過程を、キャラクターが各ステージを走り抜けるゲーム画面に変え、誰でもリアルタイムで見られるようにしました。パイプラインの成功応答を最終的な成功とはみなさず、デプロイ後に環境の状態と実際のHTTP 200応答をもう一度確認し、通らなければ失敗に切り替えます。失敗したときはBedrockがログから原因を要約し、DiscordとSlackにすぐ通知します。",
             result: "GitHub PushからBuild、Deploy、Health Checkまでの全過程が自動でつながり、状態はモニタリング画面にリアルタイムで描かれます。",
-            role: "Infra & Backend。Terraform のインフラと Lambda API の実装を担当しました。",
+            role: "Infra。Terraform で AWS インフラ(CodePipeline・CodeBuild・Elastic Beanstalk・API Gateway・DynamoDB・IAM・Lambda)を定義しました。バックエンドと画面は他のメンバーが担当しました。",
             tech: ['AWS CodePipeline', 'AWS CodeBuild', 'Elastic Beanstalk', 'AWS Lambda', 'Amazon EventBridge', 'DynamoDB', 'Amazon Bedrock', 'AWS Amplify', 'Terraform'],
             features: [
               "キャラクターがパイプラインを走り抜けるゲーム型のリアルタイムデプロイ画面",
@@ -1767,7 +1836,7 @@ export const content = {
         },
         {
           id: 3,
-          title: 'Notion + FLEX: 業務量モニタリングの仕組みの構築・運用',
+          title: 'ピープルアナリティクス：勤怠と業務記録の突合による業務量指標',
           category: 'AX 業務自動化',
           image: null,
           description: 'Notion の業務記録と FLEX の勤怠データをつなぎ、チームごとの休暇、実際の業務記録、生産性への影響度を判断できる指標体系とモニタリングを構築・運用。1日200件以上の業務を LLM で13の業務タイプと14のミーティングタイプに自動分類',
@@ -1775,7 +1844,7 @@ export const content = {
           details: {
             problem: "業務が複数の Notion DB に散らばっていて、メンバーの時間が実際にどこへ使われているのかを集計できませんでした。手作業で分類すると人によって基準が違い、同じ性質の仕事が別のタイプとして積み上がり、その上にどんな指標を載せても信頼できない状態でした。",
             decision: "単一のプロンプトにタイトルだけを渡して 13 タイプから一つを選ばせると、精度が落ちました。同じタイトルでも、どのロードマップに属する仕事かでタイプが変わるからです。そこで先にロードマップの性格を判定し、その結果をコンテキストに入れて業務を分類する二段階に分けました。LLM の呼び出しが増えるコストは受け入れました。1 日 1 回のバッチなので、遅延は問題になりませんでした。\n\nモデルは上位モデルではなく Gemini 2.5 Flash を選びました。1 日 200 件以上を毎日回すバッチでは、モデルの単価がそのまま運用費になります。分類は推論の難しさよりも判断基準の一貫性が大事な作業なので、モデルを上げるよりプロンプトと階層構造に投資する方がよいと判断しました。\n\n分類結果は Apollo Federation の Subgraph として切り出しました。このパイプラインの中だけに置くと他の機能で同じ計算をやり直すことになるため、社内の他サービスが GraphQL で参照できるようにしました。",
-            result: "1 日 200 件以上の業務を、13 の業務タイプと 14 のミーティングタイプに Argo CronWorkflow で毎日自動分類し、その結果を FLEX の勤怠データとつないでチーム別の業務量を見ています。",
+            result: "1 日 200 件以上の業務を、13 の業務タイプと 14 のミーティングタイプに Argo CronWorkflow で毎日自動分類し、その結果を FLEX の勤怠データとつないでチーム別の業務量を見ています。勤務時間と業務記録を比べ、記録が勤務より少なければ勤務時間を、多ければ記録を採用して 7・30・90 日の実業務量を算出します。不足分はミーティング以外の業務タイプに配分して補正し、記録漏れと休日勤務を検知して 3 チームの推移を見ています。",
             role: 'DevOps & AX Engineer',
             tech: ['Gemini', 'Argo Workflows', 'Python', 'Apollo Federation', 'GraphQL'],
             features: [
@@ -1789,7 +1858,7 @@ export const content = {
         },
         {
           id: 4,
-          title: '生産性指標の仕組みづくり',
+          title: '開発生産性の指標体系づくり',
           category: 'AX 業務自動化',
           image: "/assets/diagrams/ax-metrics.svg",
           description: "「何をデプロイと数えるか」をチームごとに合意して文書で固定し、DORA の 4 指標（デプロイ頻度、変更のリードタイム、変更失敗率、復旧時間）を Notion のリリース文書から毎日自動で算出しています。言葉でしか語れなかった生産性を数字で示せるようになり、社内 AX 転換の主要指標として使っています。",
