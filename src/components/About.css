@@ -17,6 +17,13 @@
     font-size: 1.05rem;
 }
 
+.intro-heading {
+    margin: 22px 0 6px;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
 .profile-text strong {
     color: var(--accent-color);
     font-weight: 600;
@@ -190,6 +197,11 @@
     color: var(--text-secondary);
 }
 
+.resume-period-line {
+    display: block;
+    text-align: right;
+}
+
 .resume-company,
 .resume-degree,
 .resume-role,
@@ -238,7 +250,6 @@
     text-underline-offset: 2px;
 }
 
-.profile-text p a::after,
 .resume-description a::after {
     content: " \2197";
     font-size: 0.85em;

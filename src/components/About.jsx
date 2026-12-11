@@ -94,9 +94,16 @@ const About = () => {
               )}
             </div>
             <div className="profile-text">
-              {t.intro.map((paragraph, index) => (
-                <p key={index}>{renderText(paragraph)}</p>
-              ))}
+              {t.intro.map((paragraph, index) =>
+                typeof paragraph === 'string' ? (
+                  <p key={index}>{renderText(paragraph)}</p>
+                ) : (
+                  <div key={index} className="intro-block">
+                    <h4 className="intro-heading">{paragraph.heading}</h4>
+                    <p>{renderText(paragraph.body)}</p>
+                  </div>
+                )
+              )}
               <div className="about-links">
                 <a href="https://github.com/Gosorasora" target="_blank" rel="noopener noreferrer">
                   <FaGithub /> GitHub
@@ -135,7 +142,11 @@ const About = () => {
                   <div key={index} className="resume-item">
                     <div className="resume-header">
                       <h4>{item.title}</h4>
-                      <span className="resume-period">{item.period || item.date}</span>
+                      <span className="resume-period">
+                        {Array.isArray(item.period)
+                          ? item.period.map((line) => <span key={line} className="resume-period-line">{line}</span>)
+                          : item.period || item.date}
+                      </span>
                     </div>
                     {item.company && <p className="resume-company">{item.company}</p>}
                     {item.degree && <p className="resume-degree">{item.degree}</p>}
@@ -152,7 +163,7 @@ const About = () => {
                       </ul>
                     )}
                     
-                    {item.tags && (
+                    {activeTab !== 'experience' && item.tags && (
                       <div className="resume-tags">
                         {item.tags.map(tag => (
                           <span key={tag} className="tag">{tag}</span>
