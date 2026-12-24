@@ -177,7 +177,7 @@ export const content = {
               'LLM 호출 경로별 비용 라벨링, Grafana 모니터링과 Alert 구축'
             ]
           ],
-          tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Python']
+          tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Node.js']
         },
 
         {
@@ -458,7 +458,7 @@ export const content = {
             decision: "단일 프롬프트에 제목만 주고 13개 유형 중 하나를 고르게 하면 정확도가 떨어졌습니다. 같은 제목이라도 어느 로드맵에 속한 일이냐에 따라 유형이 달라지기 때문입니다. 그래서 로드맵의 성격을 먼저 판정하고 그 결과를 컨텍스트로 넣어 업무를 분류하는 2단계로 나눴습니다. LLM 호출이 늘어나는 비용은 감수했습니다. 하루 한 번 도는 배치라 지연은 문제가 되지 않았습니다.\n\n모델은 상위 모델 대신 Gemini 2.5 Flash를 골랐습니다. 2026년 8월 실측 기준 하루 200건 이상을 처리하는 배치에서는 모델 단가가 그대로 운영비가 됩니다. 분류는 추론 난이도보다 판단 기준의 일관성이 중요한 작업이라, 모델을 올리기보다 프롬프트와 계층 구조에 투자하는 편이 낫다고 판단했습니다.\n\n분류 결과는 Apollo Federation Subgraph로 분리했습니다. 파이프라인 안에만 두면 다른 기능에서 같은 계산을 다시 하게 되어, 사내 다른 서비스가 GraphQL로 조회하게 했습니다.",
             result: "Argo CronWorkflow 배치가 업무를 13개 업무유형과 14개 미팅유형으로 자동 분류하고(2026년 8월 실측 하루 200건 이상), 이 결과를 FLEX 근태 데이터와 이어 팀별 업무량을 봅니다. 근무시간과 업무 기록을 비교해, 기록이 근무보다 적으면 근무시간을, 많으면 기록을 채택해 7, 30, 90일 보정 업무량을 산출합니다. 부족분은 미팅을 뺀 업무유형에 나눠 보정하고, 기록 누락과 휴일근무를 감지해 팀별 추세를 봅니다.",
             role: 'AX Engineer',
-            tech: ['Gemini 2.5 Flash', 'Python', 'Argo Workflows', 'Apollo Federation', 'GraphQL', 'Notion API'],
+            tech: ['Gemini 2.5 Flash', 'Node.js', 'Argo Workflows', 'Apollo Federation', 'GraphQL', 'Notion API'],
             features: []
           },
           links: {
@@ -479,7 +479,7 @@ export const content = {
             result: "배포 검수, 릴리스에 연결되지 않은 태스크 찾아 잇기, DORA 점수 리포트 발행이 모두 자동으로 돌고, 배포 검수 에이전트는 전사에 배포했습니다. 합의한 배포 기준으로 DORA 지표를 매일 자동 산출해 사내 AX 전환의 주요 지표로 씁니다.",
             learned: "측정이 별도 작업으로 남아 있으면 바쁠 때 가장 먼저 밀리고, 밀린 데이터로 만든 지표는 신뢰를 잃습니다. 그래서 구현보다 팀마다 배포 기준을 합의하고 문서로 고정하는 데 시간을 더 썼습니다.",
             role: "AX Engineer. 측정 구조 설계와 구현 담당",
-            tech: ['Python', 'Notion API', 'Notion Custom Agent', '프롬프트 엔지니어링', 'Argo Workflows', 'SQLite', 'Grafana'],
+            tech: ['Node.js', 'Notion API', 'Notion Custom Agent', '프롬프트 엔지니어링', 'Argo Workflows', 'SQLite', 'Grafana'],
             features: []
           },
           links: {
@@ -863,7 +863,7 @@ export const content = {
               'Labeled LLM cost by API service, with Grafana monitoring and alerts'
             ]
           ],
-          tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Python']
+          tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Node.js']
         },
 
         {
@@ -1059,7 +1059,7 @@ export const content = {
             result: "The DORA metrics are computed daily on the agreed deploy criteria and serve as a key indicator of our internal AX transition.",
             learned: "When measurement is left as a separate job it is the first thing dropped in a busy week, and metrics built on late data lose trust. So more time went into agreeing deploy criteria with each team and fixing them in writing than into the implementation.",
             role: 'Software Engineer',
-            tech: ['Python', 'SQLite', 'REST API', 'Grafana'],
+            tech: ['Node.js', 'SQLite', 'REST API', 'Grafana'],
             features: [
               "Deployment criteria agreed with each team and fixed in writing",
               "Four DORA metrics (deploy frequency, lead time, change fail rate, MTTR) calculated daily",
@@ -1080,7 +1080,7 @@ export const content = {
             decision: "Asking a single prompt to pick one of 13 types from a title alone was not accurate enough, because the same title can be a different type depending on which roadmap it belongs to. So I split it into two steps: judge the nature of the roadmap first, then classify the task with that result as context. That costs more LLM calls, which I accepted; it is a once-a-day batch, so latency did not matter.\n\nFor the model I chose Gemini 2.5 Flash over a higher-tier model. In a batch that handled 200+ items a day (measured Aug 2026), the model's unit price is the running cost. Classification depends on consistent criteria more than hard reasoning, so investing in the prompts and the two-step structure paid off better than a bigger model.\n\nThe results are split out as an Apollo Federation Subgraph. Kept inside this pipeline, other features would have to redo the same computation, so other internal services query them over GraphQL instead.",
             result: "An Argo CronWorkflow sorts tasks automatically into 13 task types and 14 meeting types (more than 200 a day, measured Aug 2026), and the results are joined with FLEX attendance data to show workload per team. The system compares each member's logged work with hours worked, takes hours worked when logs fall short and logs when they exceed it, and computes actual workload over 7, 30, and 90 day windows. Any shortfall is spread across non-meeting work types, and missing logs and holiday work are flagged to track trends per team.",
             role: 'DevOps & AX Engineer',
-            tech: ['Gemini', 'Argo Workflows', 'Python', 'Apollo Federation', 'GraphQL'],
+            tech: ['Gemini', 'Argo Workflows', 'Node.js', 'Apollo Federation', 'GraphQL'],
             features: [
               "Two-step LLM classification (Gemini 2.5 Flash): roadmap nature first, then the task",
               "Batch classification with Argo CronWorkflow (200+ tasks a day, measured Aug 2026)",
@@ -1609,7 +1609,7 @@ export const content = {
               'LLM の呼び出し先サービス別にコストをラベリングし、Grafana でモニタリングと Alert を構築'
             ]
           ],
-          tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Python']
+          tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Node.js']
         },
 
         {
@@ -1904,7 +1904,7 @@ export const content = {
             decision: "単一のプロンプトにタイトルだけを渡して 13 タイプから一つを選ばせると、精度が落ちました。同じタイトルでも、どのロードマップに属する仕事かでタイプが変わるからです。そこで先にロードマップの性格を判定し、その結果をコンテキストに入れて業務を分類する二段階に分けました。LLM の呼び出しが増えるコストは受け入れました。1 日 1 回のバッチなので、遅延は問題になりませんでした。\n\nモデルは上位モデルではなく Gemini 2.5 Flash を選びました。2026年8月実測で1日200件以上を処理するバッチでは、モデルの単価がそのまま運用費になります。分類は推論の難しさよりも判断基準の一貫性が大事な作業なので、モデルを上げるよりプロンプトと階層構造に投資する方がよいと判断しました。\n\n分類結果は Apollo Federation の Subgraph として切り出しました。このパイプラインの中だけに置くと他の機能で同じ計算をやり直すことになるため、社内の他サービスが GraphQL で参照できるようにしました。",
             result: "Argo CronWorkflow のバッチで業務を 13 の業務タイプと 14 のミーティングタイプに自動分類し（2026年8月実測で1日200件以上）、その結果を FLEX の勤怠データとつないでチーム別の業務量を見ています。勤務時間と業務記録を比べ、記録が勤務より少なければ勤務時間を、多ければ記録を採用して 7・30・90 日の実業務量を算出します。不足分はミーティング以外の業務タイプに配分して補正し、記録漏れと休日勤務を検知してチーム別の推移を見ています。",
             role: 'DevOps & AX Engineer',
-            tech: ['Gemini', 'Argo Workflows', 'Python', 'Apollo Federation', 'GraphQL'],
+            tech: ['Gemini', 'Argo Workflows', 'Node.js', 'Apollo Federation', 'GraphQL'],
             features: [
               "ロードマップの性格を判定してから業務を分類する二段階の LLM 分類（Gemini 2.5 Flash）",
               "Argo CronWorkflow によるバッチ分類（2026年8月実測で1日200件以上）",
@@ -1927,7 +1927,7 @@ export const content = {
             result: "言葉でしか語れなかった生産性を数字で示せるようになり、社内AX転換の主要指標として使っています。",
             learned: "計測が別の作業として残っていると、忙しいときに真っ先に後回しにされ、遅れたデータで作った指標は信頼を失います。そのため、実装よりもチームごとにデプロイ基準を合意して文書で固定することに時間をかけました。",
             role: 'Software Engineer',
-            tech: ['Python', 'SQLite', 'REST API', 'Grafana'],
+            tech: ['Node.js', 'SQLite', 'REST API', 'Grafana'],
             features: [
               "チームごとのデプロイ基準を各チームと合意し、文書で固定",
               "DORAの4指標（デプロイ頻度、リードタイム、失敗率、復旧時間）を毎日自動算出",
