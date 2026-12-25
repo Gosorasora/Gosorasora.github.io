@@ -10,7 +10,7 @@ export const content = {
       highlights: [
         { label: "DevOps", text: "Terraform GitOps 환경 구축 (Atlantis), 개발자 로컬 Access Key 회수, 제공사마다 다르던 LLM 모니터링을 Grafana로 통합" },
         { label: "Open Source", text: "오픈소스 기여 (Bug Fix): CNCF Atlantis 공식 릴리스 v0.41.0 반영" },
-        { label: "AX", text: "인바운드 Lead 응대 자동화 워크플로우 구축, 배포 전후 첫 대응 시간 평균 61% 단축(영업시간 기준), People Analytics와 개발 생산성 측정 자동화" },
+        { label: "AX", text: "인바운드 Lead 응대 자동화 워크플로우 구축, 첫 대응 시간 평균 61% 단축(영업시간 기준), People Analytics와 개발 생산성 측정 자동화" },
         { label: "Community", text: "AWS SBG at DGU Leader (최고 레벨 Apex 배지), Notion Campus Leader" }
       ],
       links: [
@@ -75,10 +75,10 @@ export const content = {
         projectId: 7,
         diagram: "/assets/diagrams/nanogrid.svg",
         diagramAlt: "NanoGrid 구성도. 요청은 AWS WAF와 ALB를 거쳐 퍼블릭 서브넷의 Controller EC2로 들어가고, SQS를 통해 프라이빗 서브넷의 Worker ASG로 전달됩니다. 결과는 ElastiCache Redis로 돌아오며, Worker는 Gateway VPC Endpoint로 S3와 DynamoDB에 접근하고 AI 노드를 호출합니다.",
-        summary: "API Gateway의 29초 통합 타임아웃와 관리형 FaaS의 데이터 반출 제약을 EC2 위에서 걷어냈습니다. 요청은 Control Plane이 받아 SQS 큐에 넣고, Data Plane 워커가 꺼내 실행하며, LLM 호출은 프라이빗 서브넷의 AI Node가 처리합니다. 이 인프라를 Terraform으로 작성했습니다.",
+        summary: "API Gateway의 통합 제한 시간과 관리형 FaaS의 데이터 반출 제약을 EC2 위에서 걷어냈습니다. 요청은 Control Plane이 받아 SQS 큐에 넣고, Data Plane 워커가 꺼내 실행하며, LLM 호출은 프라이빗 서브넷의 AI Node가 처리합니다. 이 인프라를 Terraform으로 작성했습니다.",
         outcome: "팀 워커의 실행 시작 시간 3초에서 0.2초(컨테이너 풀 재사용), 워커의 SQS 권한을 큐 하나의 3개 액션으로 축소",
-        problem: "과제는 HTTP 요청 처리를 EC2 위에서 해야 한다는 제약이었습니다. Lambda가 대신 해 주던 함수 업로드와 HTTP 호출, 즉시 실행을 관리형 FaaS 없이 직접 만들어야 했습니다. 요청이 몰릴 때 워커를 늘리는 확장성도 스스로 책임져야 했습니다. 팀은 여기에 목표를 하나 더 얹어, 직접 호스팅한다면 관리형 FaaS의 제약(당시 구성한 API Gateway의 29초 통합 타임아웃, 런타임 제약, 추론 데이터의 외부 반출)도 함께 풀기로 했습니다.",
-        decision: "익숙한 API Gateway와 Dispatcher Lambda로 6시간 만에 프로토타입을 띄웠지만 요청 경로에 API Gateway가 남아 29초 통합 타임아웃가 그대로였습니다. 202를 먼저 돌려주고 결과를 나중에 알리는 우회는 제약을 옮길 뿐이라 택하지 않고, ALB와 EC2 Controller로 바꿨습니다. 구조는 요청을 받는 Control Plane, 작업을 실행하는 Data Plane 워커, LLM 추론을 맡는 AI Node로 나눴습니다. 워커는 요청마다 컨테이너를 만들지 않고 런타임별(Python, Node.js, C++, Go) 풀에서 빌려 쓰고 반납합니다. 워커 수 조정은 CPU 대신 SQS 큐 깊이를 기준으로 삼았습니다. 큐 길이는 처리를 기다리는 작업 수를 직접 보여 주고, 부하가 워커에 닿기 전에 올라가기 때문입니다. 작업 투입은 유실되면 안 되므로 SQS에, 결과 전달은 호출자가 기다리고 있으므로 지연이 낮은 Redis Pub/Sub에 맡겼습니다. 임의의 사용자 코드를 실행하는 플랫폼이라 워커의 SQS 권한을 AmazonSQSFullAccess에서 지정한 큐 하나의 3개 액션으로 줄였습니다.",
+        problem: "과제는 HTTP 요청 처리를 EC2 위에서 해야 한다는 제약이었습니다. Lambda가 대신 해 주던 함수 업로드와 HTTP 호출, 즉시 실행을 관리형 FaaS 없이 직접 만들어야 했습니다. 요청이 몰릴 때 워커를 늘리는 확장성도 스스로 책임져야 했습니다. 팀은 여기에 목표를 하나 더 얹어, 직접 호스팅한다면 관리형 FaaS의 제약(당시 구성한 API Gateway의 통합 제한 시간, 런타임 제약, 추론 데이터의 외부 반출)도 함께 풀기로 했습니다.",
+        decision: "익숙한 API Gateway와 Dispatcher Lambda로 6시간 만에 프로토타입을 띄웠지만 요청 경로에 API Gateway가 남아 통합 제한 시간이 그대로였습니다. 202를 먼저 돌려주고 결과를 나중에 알리는 우회는 제약을 옮길 뿐이라 택하지 않고, ALB와 EC2 Controller로 바꿨습니다. 구조는 요청을 받는 Control Plane, 작업을 실행하는 Data Plane 워커, LLM 추론을 맡는 AI Node로 나눴습니다. 워커는 요청마다 컨테이너를 만들지 않고 런타임별(Python, Node.js, C++, Go) 풀에서 빌려 쓰고 반납합니다. 워커 수 조정은 CPU 대신 SQS 큐 깊이를 기준으로 삼았습니다. 큐 길이는 처리를 기다리는 작업 수를 직접 보여 주고, 부하가 워커에 닿기 전에 올라가기 때문입니다. 작업 투입은 유실되면 안 되므로 SQS에, 결과 전달은 호출자가 기다리고 있으므로 지연이 낮은 Redis Pub/Sub에 맡겼습니다. 임의의 사용자 코드를 실행하는 플랫폼이라 워커의 SQS 권한을 AmazonSQSFullAccess에서 지정한 큐 하나의 3개 액션으로 줄였습니다.",
         result: "팀이 만든 Data Plane 워커에서 컨테이너 풀을 재사용한 뒤 실행 시작 시간이 3초에서 0.2초로 줄었습니다. 워커가 다룰 수 있는 SQS 큐는 계정의 모든 큐에서 지정한 큐 하나로 줄었습니다. 추론 노드(Ollama)는 인터넷 경로와 퍼블릭 주소가 없는 프라이빗 서브넷에 두고, 워커 보안 그룹에서만 닿게 했습니다. SoftBank Hackathon 본선 진출작입니다.",
         learned: "컨테이너 풀도 큐 깊이 스케일링도 「어떻게 더 빨리 준비할까」라는 같은 질문이었습니다. 끝나고 나서야 「애초에 켤 것을 얼마나 작게 만들 수 있을까」라는 다른 축의 질문이 있다는 것을 알았고, 이것이 WebAssembly 런타임 연구로 이어졌습니다.",
         constraints: [
@@ -142,7 +142,7 @@ export const content = {
             '인바운드 Lead 응대 자동화 워크플로우 구축',
             [
               '문의 접수부터 광고주 조사, 적합도 판정, 첫 메일 초안까지 자동 처리하고 담당자는 검토와 승인에 집중하도록 전환',
-              '배포 전후 접수에서 첫 대응까지 걸리는 시간 평균 61% 단축(영업시간 기준), 에이전시 월 처리 Lead 수 86% 증가',
+              '접수에서 첫 대응까지 걸리는 시간 평균 61% 단축(영업시간 기준), 에이전시 월 처리 Lead 수 86% 증가',
               '응대 시간 자동 측정, 방치 Lead 알림과 Escalation 구축'
             ],
             'Lead 관리와 영상 검수 자동화',
@@ -170,13 +170,13 @@ export const content = {
             ],
             'LLM 모니터링 통합과 비용 라벨링',
             [
-              '여러 파드의 LLM 호출 로그를 분석해 Vertex AI, AI Studio, Amazon Bedrock(Claude), OpenAI마다 다르던 모니터링을 Grafana로 통합',
+              '여러 파드의 LLM 호출 로그를 분석해 Vertex AI, AI Studio, Amazon Bedrock(Claude), OpenAI 4곳마다 다르던 LLM 모니터링을 Grafana로 통합',
               '호출 경로와 용도별 비용 라벨링, 임계치 알림 구축'
             ],
             '개발 생산성 측정 자동화',
             [
               '배포 건을 생산성의 최소 지표로 지정하고 배포 기준 문서화, 2026.02부터 DORA 지표 매일 자동 산출',
-              '배포 시 에이전트가 생산성 기준에 맞는 배포인지 확인하는 배포 검수 자동화'
+              '배포 시 에이전트가 생산성 기준에 맞는 배포인지 확인하는 배포 검수 자동화, 관련 반복 업무 시간 71% 감소(사내 설문 응답 9명 기준)'
             ],
             'Notion 사내 에이전트 운영',
             [
@@ -344,7 +344,7 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 4: "DORA 4지표 매일 자동 산출, 검수 에이전트 전사 배포", 3: "일 200건+ 업무 자동 분류 (2026.08 실측)", 15: "첫 대응까지 평균 61% 단축, 월 처리 Lead 86% 증가", 6: "AKS 1.34 실측", 5: "PR #124 머지", 8: "학기 초에만 늘어나는 서버리스 구성", 11: "2022년 자발적 이전", 12: "제공사마다 다르던 LLM 모니터링을 한 곳으로 통합", 14: "전사 배포" },
+      metrics: { 4: "DORA 4지표 매일 자동 산출, 반복 업무 시간 71% 감소(설문 9명)", 3: "일 200건+ 업무 자동 분류 (2026.08 실측)", 15: "첫 대응까지 평균 61% 단축, 월 처리 Lead 86% 증가", 6: "AKS 1.34 실측", 5: "PR #124 머지", 8: "학기 초에만 늘어나는 서버리스 구성", 11: "2022년 자발적 이전", 12: "LLM 서비스 4곳의 모니터링을 한 곳으로 통합", 14: "전사 배포" },
       order: [15, 3, 12, 4, 8, 14, 5, 10, 9, 11],
       showMore: "더 보기",
       showLess: "접기",
@@ -407,11 +407,11 @@ export const content = {
           title: 'NanoGrid: 관리형 FaaS의 제약을 걷어낸 함수 실행 플랫폼',
           category: 'DevOps & Infra',
           image: null,
-          description: "API Gateway의 29초 통합 타임아웃와 관리형 FaaS(AWS Lambda)의 런타임 제약, 추론 데이터의 외부 반출을 EC2 위에서 걷어낸 함수 실행 플랫폼입니다. 요청을 받는 Control Plane, SQS로 작업을 받아 실행하는 Data Plane 워커, LLM 추론을 맡는 AI Node로 나눴고, 인프라 전체를 Terraform으로 작성했습니다. 팀의 Data Plane 워커는 요청마다 컨테이너를 새로 만들 때 3초 걸리던 실행 시작을 미리 띄운 컨테이너 재사용으로 0.2초로 줄였습니다. SoftBank Hackathon 본선 진출작입니다.",
+          description: "API Gateway의 통합 제한 시간과 관리형 FaaS(AWS Lambda)의 런타임 제약, 추론 데이터의 외부 반출을 EC2 위에서 걷어낸 함수 실행 플랫폼입니다. 요청을 받는 Control Plane, SQS로 작업을 받아 실행하는 Data Plane 워커, LLM 추론을 맡는 AI Node로 나눴고, 인프라 전체를 Terraform으로 작성했습니다. 팀의 Data Plane 워커는 요청마다 컨테이너를 새로 만들 때 3초 걸리던 실행 시작을 미리 띄운 컨테이너 재사용으로 0.2초로 줄였습니다. SoftBank Hackathon 본선 진출작입니다.",
           how: "처리를 기다리는 작업 수를 직접 보려고 SQS 큐 깊이로 워커를 늘리고, 요청마다 만들던 Docker 컨테이너는 런타임별 풀에서 빌려 쓰게 바꿨습니다.",
           details: {
             problem: "HTTP 요청 처리를 EC2 위에서 해야 한다는 제약 아래, Lambda가 대신 해 주던 함수 업로드와 호출, 실행을 직접 만들어야 했습니다. 요청이 몰릴 때 서버를 늘리는 일도 스스로 책임져야 했습니다.",
-            decision: "익숙한 API Gateway와 Lambda로 먼저 프로토타입을 띄웠지만 API Gateway의 29초 통합 타임아웃가 그대로 남아, 걷어내고 ALB와 EC2 Controller로 바꿨습니다. 요청마다 컨테이너를 새로 만들지 않고 런타임별로 미리 띄워 둔 것을 빌려 쓰게 했고, 서버를 늘릴지는 CPU가 아니라 SQS에 쌓인 요청 수로 판단했습니다. 큐 길이는 처리를 기다리는 작업 수를 직접 보여 주기 때문입니다.",
+            decision: "익숙한 API Gateway와 Lambda로 먼저 프로토타입을 띄웠지만 API Gateway의 통합 제한 시간이 그대로 남아, 걷어내고 ALB와 EC2 Controller로 바꿨습니다. 요청마다 컨테이너를 새로 만들지 않고 런타임별로 미리 띄워 둔 것을 빌려 쓰게 했고, 서버를 늘릴지는 CPU가 아니라 SQS에 쌓인 요청 수로 판단했습니다. 큐 길이는 처리를 기다리는 작업 수를 직접 보여 주기 때문입니다.",
             result: "팀이 만든 워커에서 컨테이너 풀을 재사용한 뒤 실행 시작 시간이 3초에서 0.2초로 줄었습니다. SoftBank Hackathon 본선 진출작입니다.",
             role: "Infrastructure & Security. 팀에서 인프라와 보안을 맡았습니다.",
             tech: ['AWS EC2', 'ALB', 'AWS SQS', 'AWS S3', 'DynamoDB', 'ElastiCache Redis', 'AWS WAF', 'Terraform', 'Docker', 'Prometheus', 'Ollama', 'GCP Cloud Storage'],
@@ -482,7 +482,7 @@ export const content = {
           details: {
             problem: "모두가 AI로 생산성이 올랐다고 말하지만 얼마나 올랐는지 답할 방법이 없었습니다. 업무는 Notion 태스크에, 배포는 릴리스 문서에, 장애는 또 다른 DB에 남아 하나의 기준으로 이어지지 않았습니다. 배포 검수는 담당자가 릴리스 문서를 직접 확인하는 방식이라 기준이 사람에 따라 달랐고, 릴리스와 태스크를 잇는 일도 손으로 하고 있었습니다.",
             decision: "커밋 수는 코드를 많이 바꿨다는 뜻일 뿐이고 토큰 사용량은 개인이 부풀리기 쉬워, 의미 있는 배포로 이어진 것만 생산성으로 인정했습니다. 무엇을 배포로 셀지는 팀마다 따로 이야기해 합의하고 문서로 고정했는데, 기준을 한쪽에서 정하면 팀이 지표를 믿지 않기 때문입니다. 지표는 모두가 매일 쓰는 Notion 릴리스 문서에서 뽑아 배포가 끝나면 측정도 함께 끝나게 했습니다.\n\n사람이 하는 검수는 처음에는 정확하지만 반복되면 형식만 남고 기준이 흔들린다고 봤습니다. 그래서 판정을 Notion Custom Agent에 옮겨, 릴리스 문서를 입력으로 받아 팀별 배포 기준 문서를 옮긴 프롬프트에 비춰 판정하게 했습니다. 판단 하나하나의 정확도가 사람보다 낮을 수 있다는 점은 감수했습니다. 릴리스에 연결되지 않은 태스크를 찾아 잇는 일도 에이전트에 맡겨, 배포 기록과 업무 기록이 어긋나지 않게 했습니다.",
-            result: "배포 검수, 릴리스에 연결되지 않은 태스크 찾아 잇기, DORA 점수 리포트 발행이 모두 자동으로 돌고, 배포 검수 에이전트는 전사에 배포했습니다. 합의한 배포 기준으로 DORA 지표를 매일 자동 산출해 사내 AX 전환의 주요 지표로 씁니다.",
+            result: "배포 검수, 릴리스에 연결되지 않은 태스크 찾아 잇기, DORA 점수 리포트 발행이 모두 자동으로 돌고, 배포 검수 에이전트는 전사에 배포했습니다. 합의한 배포 기준으로 DORA 지표를 매일 자동 산출해 사내 AX 전환의 주요 지표로 씁니다. 배포 검수와 DORA 리포트에 드는 반복 업무 시간은 2026년 6월 사내 설문에 답한 9명 기준으로 71% 줄었습니다.",
             learned: "측정이 별도 작업으로 남아 있으면 바쁠 때 가장 먼저 밀리고, 밀린 데이터로 만든 지표는 신뢰를 잃습니다. 그래서 구현보다 팀마다 배포 기준을 합의하고 문서로 고정하는 데 시간을 더 썼습니다.",
             role: "AX Engineer. 측정 구조 설계와 구현 담당",
             tech: ['Node.js', 'Notion API', 'Notion Custom Agent', '프롬프트 엔지니어링', 'Argo Workflows', 'SQLite', 'Grafana'],
@@ -550,11 +550,11 @@ export const content = {
           category: 'DevOps & Infra',
           image: null,
           description: '시즌별 기숙사 매칭 서비스. AWS 풀 서버리스 아키텍처 + Terraform IaC (Lambda 9개, Step Functions, DynamoDB)',
-          how: "전체 인프라를 Terraform으로 남겨 시즌마다 다시 세울 수 있습니다.",
+          how: "Lambda, DynamoDB, Step Functions, HTTP API 등 핵심 인프라를 Terraform으로 정의했습니다.",
           details: {
             problem: "기숙사 매칭은 시즌에만 쓰여, 서버를 계속 켜 두면 쓰지 않는 기간에도 비용이 나갑니다. 설문 수집, 매칭 연산, 결과 통보로 이어지는 흐름도 길어 어디서 끊겼는지 보여야 했습니다.",
             decision: "쓴 만큼만 내는 Lambda와 DynamoDB 온디맨드를 중심으로 구성했습니다. 매칭 흐름은 Step Functions에 두어 실행 이력을 콘솔에서 확인하게 했고, 사용량 계획과 요청 검증이 필요 없어 REST API 대신 비용과 지연이 낮은 HTTP API v2를 골랐습니다.",
-            result: "쓰지 않는 기간에는 실행 비용이 들지 않는 구조이고, 전체 인프라를 Terraform으로 남겨 시즌마다 다시 세울 수 있습니다.",
+            result: "쓰지 않는 기간에는 실행 비용이 들지 않는 구조이고, Lambda, DynamoDB, Step Functions, HTTP API 등 핵심 인프라를 Terraform으로 정의했습니다.",
             role: "Cloud Architect. 아키텍처 설계와 Terraform IaC 전체를 맡았습니다.",
             tech: ['Terraform', 'AWS Lambda', 'AWS Step Functions', 'DynamoDB', 'API Gateway', 'Cognito'],
             features: [
@@ -702,7 +702,7 @@ export const content = {
       highlights: [
         { label: "DevOps", text: "Built a Terraform GitOps environment (Atlantis); revoked developer local access keys; unified per-provider LLM monitoring in Grafana" },
         { label: "Open Source", text: "Open source contribution (Bug Fix): shipped in CNCF Atlantis official release v0.41.0" },
-        { label: "AI Automation", text: "Built an automated inbound lead response workflow; average time to first response down 61% after launch (business hours); automated People Analytics and engineering productivity measurement" },
+        { label: "AI Automation", text: "Built an automated inbound lead response workflow; average time to first response down 61% (business hours); automated People Analytics and engineering productivity measurement" },
         { label: "Community", text: "Leader, AWS Student Builder Group at Dongguk University (top-level Apex badge); Notion Campus Leader" }
       ],
       links: [
@@ -770,8 +770,8 @@ export const content = {
         diagramAlt: "NanoGrid diagram. Requests pass AWS WAF and the ALB to Controller EC2 instances in public subnets, then go through SQS to the Worker ASG in private subnets. Results return through ElastiCache Redis, and workers reach S3 and DynamoDB through Gateway VPC Endpoints and call the AI node.",
         summary: "Shed managed FaaS limits on execution time and data egress by running on EC2. A Control Plane takes requests and queues them on SQS, Data Plane workers pick them up and run them, and a private AI Node serves LLM calls. I wrote the infrastructure in Terraform.",
         outcome: "Execution-unit cold start on the team's workers from 3s to 0.2s; worker SQS permissions narrowed to three actions on a single queue",
-        problem: "The brief required HTTP request handling to run on EC2. Function upload, HTTP invocation and immediate execution, which Lambda normally provides, had to be built without a managed FaaS. Scaling workers when requests pile up was ours to handle too. The team added one more goal: if we host it ourselves, also remove the limits of managed FaaS (the 29-second integration timeout of the API Gateway setup we used then, runtime constraints, inference data leaving the network). On the team, I owned infrastructure and security.",
-        decision: "A prototype on the familiar API Gateway plus a Dispatcher Lambda was up in six hours, but API Gateway stayed on the request path and so did its 29-second integration timeout. Returning 202 and reporting the result later would only have moved the constraint, so we replaced it with an ALB and an EC2 Controller. We split the platform into a Control Plane that takes requests, Data Plane workers that run jobs, and an AI Node that serves LLM inference. Workers no longer create a container per request; they borrow from and return to per-runtime pools (Python, Node.js, C++, Go). To scale workers we used SQS queue depth instead of CPU. Queue length shows directly how many jobs are waiting and rises before the load reaches the workers. Job intake must not be lost, so it goes through SQS; result delivery has a caller waiting, so it goes through low-latency Redis Pub/Sub. Because the platform runs arbitrary user code, the worker's SQS permissions were cut from AmazonSQSFullAccess to three actions on one designated queue.",
+        problem: "The brief required HTTP request handling to run on EC2. Function upload, HTTP invocation and immediate execution, which Lambda normally provides, had to be built without a managed FaaS. Scaling workers when requests pile up was ours to handle too. The team added one more goal: if we host it ourselves, also remove the limits of managed FaaS (the integration timeout of the API Gateway setup we used then, runtime constraints, inference data leaving the network). On the team, I owned infrastructure and security.",
+        decision: "A prototype on the familiar API Gateway plus a Dispatcher Lambda was up in six hours, but API Gateway stayed on the request path and so did its integration timeout. Returning 202 and reporting the result later would only have moved the constraint, so we replaced it with an ALB and an EC2 Controller. We split the platform into a Control Plane that takes requests, Data Plane workers that run jobs, and an AI Node that serves LLM inference. Workers no longer create a container per request; they borrow from and return to per-runtime pools (Python, Node.js, C++, Go). To scale workers we used SQS queue depth instead of CPU. Queue length shows directly how many jobs are waiting and rises before the load reaches the workers. Job intake must not be lost, so it goes through SQS; result delivery has a caller waiting, so it goes through low-latency Redis Pub/Sub. Because the platform runs arbitrary user code, the worker's SQS permissions were cut from AmazonSQSFullAccess to three actions on one designated queue.",
         result: "On the Data Plane workers the team built, time to start an execution fell from 3s, when a container was created per request, to 0.2s with pre-started containers. The SQS queues a worker can touch went from every queue in the account to one designated queue. The inference node (Ollama) sits in a private subnet with no internet route or public address, reachable only from the worker security group. The project reached the SoftBank Hackathon finals.",
         learned: "The container pool and queue-depth scaling both asked the same question: how do we get ready faster. Only afterwards did I see there was a question on another axis: how small can we make the thing we start in the first place. That led to my WebAssembly runtime research.",
         constraints: [
@@ -835,7 +835,7 @@ export const content = {
             'Built an automated inbound lead response workflow',
             [
               'From intake, advertiser research, qualification and the first email draft run automatically, so owners focus on review and approval',
-              'After launch, average time from intake to first response down 61% (business hours) and leads processed per month by the agency team up 86%',
+              'Average time from intake to first response down 61% (business hours) and leads processed per month by the agency team up 86%',
               'Automated response-time measurement, with alerts and escalation for untouched leads'
             ],
             'Automated lead management and video review',
@@ -863,13 +863,13 @@ export const content = {
             ],
             'Unified LLM monitoring and cost labeling',
             [
-              'Analyzed LLM call logs from multiple pods and unified monitoring that differed across Vertex AI, AI Studio, Amazon Bedrock (Claude) and OpenAI in Grafana',
+              'Analyzed LLM call logs from multiple pods and unified monitoring that differed across four LLM services (Vertex AI, AI Studio, Amazon Bedrock with Claude, OpenAI) in Grafana',
               'Built cost labels by API service and purpose, with threshold alerts'
             ],
             'Automated engineering productivity measurement',
             [
               'Set deployments as the minimum productivity metric and documented deployment criteria; DORA metrics computed daily since Feb 2026',
-              'Automated deployment review: an agent checks each deployment against the productivity criteria'
+              'Automated deployment review: an agent checks each deployment against the productivity criteria; related repetitive work down 71% (internal survey, 9 respondents)'
             ],
             'Operated internal Notion agents',
             [
@@ -1029,7 +1029,7 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 1: "Four DORA metrics computed daily", 4: "PR #6186 merged, in v0.41.0", 2: "200+ tasks auto-classified/day (Aug 2026)", 15: "First response 61% faster, leads processed per month up 86%", 6: "Measured on AKS 1.34", 5: "PR #124 merged", 8: "Serverless, scales to zero off-season", 11: "Self-initiated move to AWS, 2022", 12: "Per-provider LLM monitoring unified in one place", 13: "Release review and task linking automated", 14: "Rolled out company-wide" },
+      metrics: { 1: "Four DORA metrics computed daily", 4: "PR #6186 merged, in v0.41.0", 2: "200+ tasks auto-classified/day (Aug 2026)", 15: "First response 61% faster, leads processed per month up 86%", 6: "Measured on AKS 1.34", 5: "PR #124 merged", 8: "Serverless, scales to zero off-season", 11: "Self-initiated move to AWS, 2022", 12: "Four LLM services monitored in one place", 13: "Repetitive work down 71% (survey of 9)", 14: "Rolled out company-wide" },
       order: [15, 2, 12, 4, 1, 13, 8, 14, 5, 10, 9, 11],
       showMore: "Show more",
       showLess: "Show less",
@@ -1108,11 +1108,11 @@ export const content = {
           title: 'NanoGrid: A Function Platform Beyond Managed FaaS Limits',
           category: 'DevOps & Infra',
           image: null,
-          description: "A function execution platform on EC2 that sheds what managed FaaS fixes for you: API Gateway's 29-second integration timeout, Lambda's runtime constraints, and inference data leaving your network. A Control Plane takes requests, Data Plane workers run them through SQS, and a private AI Node serves LLM inference, with the infrastructure written in Terraform. The team's Data Plane workers reuse pooled containers, which cut the time to start an execution from 3s (new container per request) to 0.2s. SoftBank Hackathon finalist.",
+          description: "A function execution platform on EC2 that sheds what managed FaaS fixes for you: API Gateway's integration timeout, Lambda's runtime constraints, and inference data leaving your network. A Control Plane takes requests, Data Plane workers run them through SQS, and a private AI Node serves LLM inference, with the infrastructure written in Terraform. The team's Data Plane workers reuse pooled containers, which cut the time to start an execution from 3s (new container per request) to 0.2s. SoftBank Hackathon finalist.",
           how: "Workers scale on SQS queue depth, which shows directly how many jobs are waiting, and Docker containers once created per request are borrowed from a per-runtime pool.",
           details: {
             problem: "HTTP request handling had to run on EC2, so we had to build what Lambda normally does for you: function upload, invocation and execution. Adding servers when requests piled up was ours to handle too.",
-            decision: "We first got a prototype running on the familiar API Gateway and Lambda, but API Gateway's 29-second integration timeout stayed, so we dropped it for an ALB and an EC2 Controller. Instead of creating a container per request, we keep containers started per runtime and reuse them, and we decide whether to add servers from the number of requests waiting in SQS rather than CPU. Queue length shows directly how many jobs are waiting.",
+            decision: "We first got a prototype running on the familiar API Gateway and Lambda, but API Gateway's integration timeout stayed, so we dropped it for an ALB and an EC2 Controller. Instead of creating a container per request, we keep containers started per runtime and reuse them, and we decide whether to add servers from the number of requests waiting in SQS rather than CPU. Queue length shows directly how many jobs are waiting.",
             result: "On the workers the team built, reusing a container pool cut the time to start an execution from 3 seconds to 0.2 seconds. The project was a SoftBank Hackathon finalist.",
             role: "Infrastructure & Security. On the team, I owned infrastructure and security.",
             tech: ['AWS EC2', 'ALB', 'AWS SQS', 'AWS S3', 'DynamoDB', 'ElastiCache Redis', 'AWS WAF', 'Terraform', 'Docker', 'Prometheus', 'Ollama', 'GCP Cloud Storage'],
@@ -1271,14 +1271,14 @@ export const content = {
           details: {
             problem: "Dormitory matching is only used in season, so servers left running cost money in the months nobody uses them. The flow from survey collection through matching to result notification is also long, so we needed to see where it stopped.",
             decision: "We built it mainly on Lambda and on-demand DynamoDB, which charge for what is used. The matching flow lives in Step Functions so its execution history can be checked in the console, and since we needed neither usage plans nor request validation, we chose HTTP API v2 over REST API for its lower cost and latency.",
-            result: "Built mainly on Lambda and on-demand DynamoDB, which bill per request, the design incurs no execution cost in the months it is not used, and the whole infrastructure is kept in Terraform so it can be stood up again each season.",
+            result: "Built mainly on Lambda and on-demand DynamoDB, which bill per request, the design incurs no execution cost in the months it is not used, and the core infrastructure (Lambda, DynamoDB, Step Functions and HTTP API) is defined in Terraform.",
             role: "Cloud Architect. I owned the architecture design and all of the Terraform IaC.",
             tech: ['Terraform', 'AWS Lambda', 'AWS Step Functions', 'DynamoDB', 'API Gateway', 'Cognito'],
             features: [
               "9 Lambda functions + Step Functions matching workflow",
               "4 DynamoDB tables (Forms, FormResponses, Results, Students)",
               "Cognito OAuth 2.0 auth + API Gateway HTTP API v2",
-              "Entire infrastructure, through SES email, codified in Terraform"
+              "Core infrastructure (Lambda, DynamoDB, Step Functions, HTTP API) defined in Terraform"
             ]
           },
           links: {
@@ -1396,7 +1396,7 @@ export const content = {
           details: {
             problem: "Deployment review meant a person opening each release document and checking it. Criteria varied by person, so things were missed or inconsistent, and linking releases to tasks was done by hand as well.",
             decision: "Human review is accurate at first, but with repetition it becomes a formality and the criteria drift. So I moved the judgment to a Notion Custom Agent working from the same criteria documents and prompts, accepting that any single judgment may be less accurate than a person's.\n\nThe agent takes a release document as input and judges whether it meets the criteria, using prompts built from each team's deploy criteria documents. Finding tasks not linked to a release and connecting them also went to the agent, so release records and work records do not drift apart.",
-            result: "Deployment review, finding and linking tasks not tied to a release, and publishing the DORA score report all run automatically, and the review agent was rolled out company-wide.",
+            result: "Deployment review, finding and linking tasks not tied to a release, and publishing the DORA score report all run automatically, and the review agent was rolled out company-wide. Repetitive work around release review and DORA reports fell 71%, based on nine respondents to an internal survey in June 2026.",
             role: 'AX Engineer',
             tech: ['Notion Custom Agent', 'Prompt Engineering', 'Notion API'],
             features: [
@@ -1455,7 +1455,7 @@ export const content = {
       highlights: [
         { label: "DevOps", text: "Terraform GitOps 環境を構築（Atlantis）、開発者ローカルの Access Key を回収、プロバイダーごとに異なる LLM モニタリングを Grafana に統合" },
         { label: "Open Source", text: "オープンソース貢献（Bug Fix）：CNCF Atlantis 公式リリース v0.41.0 に反映" },
-        { label: "AX", text: "インバウンドリード対応の自動化ワークフローを構築し、導入前後で初回対応までの時間を平均 61% 短縮（営業時間基準）。ピープルアナリティクスと開発生産性の測定を自動化" },
+        { label: "AX", text: "インバウンドリード対応の自動化ワークフローを構築し、初回対応までの時間を平均 61% 短縮（営業時間基準）。ピープルアナリティクスと開発生産性の測定を自動化" },
         { label: "Community", text: "AWS Student Builder Group（東国大学）リーダー（最高レベル Apex バッジ）、Notion Campus Leader" }
       ],
       links: [
@@ -1523,8 +1523,8 @@ export const content = {
         diagramAlt: "NanoGrid構成図。リクエストはAWS WAFとALBを通ってパブリックサブネットのController EC2に入り、SQSを介してプライベートサブネットのWorker ASGに渡されます。結果はElastiCache Redisで戻り、WorkerはGateway VPC EndpointでS3とDynamoDBにアクセスし、AIノードを呼び出します。",
         summary: "マネージド FaaS の実行時間上限とデータ流出の制約を EC2 上で取り払いました。リクエストは Control Plane が受けて SQS に入れ、Data Plane ワーカーが取り出して実行し、LLM 呼び出しはプライベートサブネットの AI Node が処理します。このインフラを Terraform で記述しました。",
         outcome: "チームのワーカーで実行開始までの時間を 3秒から 0.2秒へ（コンテナプールの再利用）、ワーカーの IAM を単一キューの 3アクションに縮小",
-        problem: "課題は、HTTP リクエストの処理を EC2 上で行うという制約でした。Lambda が代わりにやってくれていた関数のアップロード、HTTP 呼び出し、即時実行を、マネージド FaaS なしで自作する必要がありました。リクエストが集中したときにワーカーを増やす拡張性も、自分たちで担うことになりました。チームはここに目標をもう一つ足し、自前でホストするならマネージド FaaS の制約（当時の API Gateway 構成の 29 秒の統合タイムアウト、ランタイム制約、推論データの外部流出）も一緒に解くことにしました。チームでは私がインフラとセキュリティを担当しました。",
-        decision: "慣れている API Gateway と Dispatcher Lambda で 6 時間でプロトタイプを動かしましたが、リクエスト経路に API Gateway が残り、29秒の統合タイムアウトもそのままでした。202 を先に返して結果を後で知らせる迂回は制約を移すだけなので選ばず、ALB と EC2 Controller に切り替えました。構成は、リクエストを受ける Control Plane、ジョブを実行する Data Plane ワーカー、LLM 推論を担う AI Node に分けました。ワーカーはリクエストごとにコンテナを作らず、ランタイム別（Python、Node.js、C++、Go）のプールから借りて返します。ワーカー数の調整は CPU ではなく SQS のキュー長を基準にしました。キュー長は処理を待つジョブの数を直接示し、負荷がワーカーに届く前に上がるからです。ジョブの投入は失われてはならないので SQS に、結果の受け渡しは呼び出し側が待っているので遅延の小さい Redis Pub/Sub に任せました。任意のユーザーコードを実行するプラットフォームなので、ワーカーの IAM を SQS FullAccess から単一キューの 3 アクションに減らしました。",
+        problem: "課題は、HTTP リクエストの処理を EC2 上で行うという制約でした。Lambda が代わりにやってくれていた関数のアップロード、HTTP 呼び出し、即時実行を、マネージド FaaS なしで自作する必要がありました。リクエストが集中したときにワーカーを増やす拡張性も、自分たちで担うことになりました。チームはここに目標をもう一つ足し、自前でホストするならマネージド FaaS の制約（当時の API Gateway 構成の 統合タイムアウト、ランタイム制約、推論データの外部流出）も一緒に解くことにしました。チームでは私がインフラとセキュリティを担当しました。",
+        decision: "慣れている API Gateway と Dispatcher Lambda で 6 時間でプロトタイプを動かしましたが、リクエスト経路に API Gateway が残り、統合タイムアウトもそのままでした。202 を先に返して結果を後で知らせる迂回は制約を移すだけなので選ばず、ALB と EC2 Controller に切り替えました。構成は、リクエストを受ける Control Plane、ジョブを実行する Data Plane ワーカー、LLM 推論を担う AI Node に分けました。ワーカーはリクエストごとにコンテナを作らず、ランタイム別（Python、Node.js、C++、Go）のプールから借りて返します。ワーカー数の調整は CPU ではなく SQS のキュー長を基準にしました。キュー長は処理を待つジョブの数を直接示し、負荷がワーカーに届く前に上がるからです。ジョブの投入は失われてはならないので SQS に、結果の受け渡しは呼び出し側が待っているので遅延の小さい Redis Pub/Sub に任せました。任意のユーザーコードを実行するプラットフォームなので、ワーカーの IAM を SQS FullAccess から単一キューの 3 アクションに減らしました。",
         result: "チームが作った Data Plane ワーカーで、リクエストごとにコンテナを作ると 3 秒かかっていた実行開始が、事前起動したコンテナの再利用で 0.2 秒に縮まりました。ワーカーが扱える SQS キューは、アカウント内のすべてのキューから指定した一つのキューに絞られました。推論ノード（Ollama）はインターネット経路もパブリックアドレスもないプライベートサブネットに置き、ワーカーのセキュリティグループからのみ届くようにしました。SoftBank Hackathon の本選に進みました。",
         learned: "コンテナプールもキュー長によるスケーリングも、「どうすればもっと早く準備できるか」という同じ問いでした。終わってから、「そもそも起動するものをどこまで小さくできるか」という別の軸の問いがあることに気づき、これが WebAssembly ランタイムの研究につながりました。",
         constraints: [
@@ -1588,7 +1588,7 @@ export const content = {
             'インバウンドリード対応の自動化ワークフローを構築',
             [
               '問い合わせの受付と同時に、広告主の調査、適合度の判定、初回メールの下書きまで自動処理し、担当者は確認と承認に集中できるように構築',
-              '本番導入の前後で、受付から初回対応までの時間を平均 61% 短縮（営業時間基準）、エージェンシーチームの月間リード処理数は 86% 増加',
+              '受付から初回対応までの時間を平均 61% 短縮（営業時間基準）、エージェンシーチームの月間リード処理数は 86% 増加',
               '対応時間を自動計測し、放置リードの通知とエスカレーションを構築'
             ],
             'リード管理と動画検収の自動化',
@@ -1616,13 +1616,13 @@ export const content = {
             ],
             'LLM モニタリングの統合とコストラベリング',
             [
-              '複数の Pod からの LLM 呼び出しログを分析し、Vertex AI、AI Studio、Amazon Bedrock（Claude）、OpenAI ごとに異なっていたモニタリングを Grafana に統合',
+              '複数の Pod からの LLM 呼び出しログを分析し、Vertex AI、AI Studio、Amazon Bedrock（Claude）、OpenAI の 4 サービスごとに異なっていたモニタリングを Grafana に統合',
               '呼び出し先サービス別、用途別のコストラベリングと、しきい値超過の通知を構築'
             ],
             '開発生産性の測定自動化',
             [
               'デプロイ件数を生産性の最小指標に定め、デプロイ基準を文書化、2026.02 から DORA 指標を毎日自動算出',
-              'デプロイ時にエージェントが生産性基準に合うデプロイかを確認する、デプロイ検収を自動化'
+              'デプロイ時にエージェントが生産性基準に合うデプロイかを確認する、デプロイ検収を自動化、関連する反復作業時間を 71% 削減（社内アンケート回答 9 名基準）'
             ],
             '社内 Notion エージェントの運用',
             [
@@ -1787,7 +1787,7 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 4: "DORA 4指標を毎日自動算出", 2: "PR #6186 マージ、v0.41.0 に収録", 3: "日次 200件+ 自動分類（2026.08 実測）", 15: "初回対応まで平均 61% 短縮、月間リード処理数 86% 増加", 6: "AKS 1.34 実測", 5: "PR #124 マージ", 8: "学期初めだけ伸びるサーバーレス構成", 11: "2022年に自主的に移行", 12: "プロバイダー別の LLM モニタリングを一か所に統合", 13: "リリースレビューとタスク紐付けを自動化", 14: "全社展開" },
+      metrics: { 4: "DORA 4指標を毎日自動算出", 2: "PR #6186 マージ、v0.41.0 に収録", 3: "日次 200件+ 自動分類（2026.08 実測）", 15: "初回対応まで平均 61% 短縮、月間リード処理数 86% 増加", 6: "AKS 1.34 実測", 5: "PR #124 マージ", 8: "学期初めだけ伸びるサーバーレス構成", 11: "2022年に自主的に移行", 12: "LLM 4 サービスのモニタリングを一か所に統合", 13: "反復作業時間 71% 減（アンケート回答 9 名）", 14: "全社展開" },
       order: [15, 3, 12, 2, 4, 13, 8, 14, 5, 10, 9, 11],
       showMore: "もっと見る",
       showLess: "閉じる",
@@ -1870,11 +1870,11 @@ export const content = {
           title: 'NanoGrid: マネージド FaaS の制約を取り払った関数実行プラットフォーム',
           category: 'DevOps & Infra',
           image: null,
-          description: "API Gateway の29秒の統合タイムアウト、マネージド FaaS（AWS Lambda）のランタイム制約、推論データの外部流出を EC2 上で取り払った関数実行プラットフォームです。リクエストを受ける Control Plane、SQS 経由でジョブを実行する Data Plane ワーカー、LLM 推論を担う AI Node に分け、インフラ全体を Terraform で記述しました。チームの Data Plane ワーカーはコンテナプールの再利用で、実行開始までの時間を 3 秒（リクエストごとにコンテナを作成）から 0.2 秒に縮めました。SoftBank Hackathon 本選進出。",
+          description: "API Gateway の統合タイムアウト、マネージド FaaS（AWS Lambda）のランタイム制約、推論データの外部流出を EC2 上で取り払った関数実行プラットフォームです。リクエストを受ける Control Plane、SQS 経由でジョブを実行する Data Plane ワーカー、LLM 推論を担う AI Node に分け、インフラ全体を Terraform で記述しました。チームの Data Plane ワーカーはコンテナプールの再利用で、実行開始までの時間を 3 秒（リクエストごとにコンテナを作成）から 0.2 秒に縮めました。SoftBank Hackathon 本選進出。",
           how: "処理を待つジョブの数を直接見るため SQS のキュー長でワーカーを増やし、リクエストごとに作っていた Docker コンテナはランタイム別のプールから借りる方式に変えました。",
           details: {
             problem: "HTTPリクエストの処理をEC2上で行うという制約のもと、Lambdaが代わりにやってくれていた関数のアップロード、呼び出し、実行を自分たちで作る必要がありました。リクエストが集中したときにサーバーを増やす仕事も、自分たちで担うことになりました。",
-            decision: "まず慣れているAPI GatewayとLambdaでプロトタイプを動かしましたが、API Gateway の29秒の統合タイムアウトがそのまま残るため取り外し、ALBとEC2 Controllerに切り替えました。リクエストごとにコンテナを作らず、ランタイム別にあらかじめ起動しておいたものを借りて使うようにし、サーバーを増やすかどうかはCPUではなくSQSに溜まったリクエスト数で判断しました。キュー長は処理を待つジョブの数を直接示すからです。",
+            decision: "まず慣れているAPI GatewayとLambdaでプロトタイプを動かしましたが、API Gateway の統合タイムアウトがそのまま残るため取り外し、ALBとEC2 Controllerに切り替えました。リクエストごとにコンテナを作らず、ランタイム別にあらかじめ起動しておいたものを借りて使うようにし、サーバーを増やすかどうかはCPUではなくSQSに溜まったリクエスト数で判断しました。キュー長は処理を待つジョブの数を直接示すからです。",
             result: "チームが作ったワーカーでコンテナプールを再利用し、実行を始めるまでの時間が3秒から0.2秒に縮まりました。SoftBank Hackathon の本選進出作です。",
             role: "Infrastructure & Security。チームではインフラとセキュリティを担当しました。",
             tech: ['AWS EC2', 'ALB', 'AWS SQS', 'AWS S3', 'DynamoDB', 'ElastiCache Redis', 'AWS WAF', 'Terraform', 'Docker', 'Prometheus', 'Ollama', 'GCP Cloud Storage'],
@@ -2016,14 +2016,14 @@ export const content = {
           details: {
             problem: "寮のマッチングはシーズンにしか使われないため、サーバーを動かし続けると使わない期間にも費用がかかります。アンケート収集、マッチング演算、結果通知と続く流れも長く、どこで止まったかが見える必要がありました。",
             decision: "使った分だけ支払うLambdaとDynamoDBオンデマンドを中心に構成しました。マッチングの流れはStep Functionsに置いて実行履歴をコンソールで確認できるようにし、使用量プランやリクエスト検証が不要だったため、REST APIではなくコストと遅延の低いHTTP API v2を選びました。",
-            result: "リクエストがなければ実行課金のないLambdaとDynamoDBオンデマンドを中心に構成したため、使わない期間は実行費用がかからない設計で、インフラ全体をTerraformに残してあるためシーズンごとに立て直せます。",
+            result: "リクエストがなければ実行課金のないLambdaとDynamoDBオンデマンドを中心に構成したため、使わない期間は実行費用がかからない設計で、Lambda、DynamoDB、Step Functions、HTTP API などの中核インフラは Terraform で定義しました。",
             role: "Cloud Architect。アーキテクチャ設計と Terraform IaC の全体を担当しました。",
             tech: ['Terraform', 'AWS Lambda', 'AWS Step Functions', 'DynamoDB', 'API Gateway', 'Cognito'],
             features: [
               "Lambda関数9個 + Step Functionsのマッチングワークフロー",
               "DynamoDB 4テーブル（Forms、FormResponses、Results、Students）",
               "Cognito OAuth 2.0認証 + API Gateway HTTP API v2",
-              "SESのメール送信まで、インフラ全体をTerraformでコード化"
+              "Lambda、DynamoDB、Step Functions、HTTP API などの中核インフラを Terraform で定義"
             ]
           },
           links: { demo: null, github: 'https://github.com/Roomeya' }
@@ -2129,7 +2129,7 @@ export const content = {
           details: {
             problem: "デプロイのレビューは、担当者がリリース文書を直接確認する方式でした。基準が人によって異なるため漏れやずれが生じ、リリースとタスクをつなぐ仕事も手作業でした。",
             decision: "人によるレビューは初めは正確でも、繰り返すうちに形だけになり基準がぶれると考えました。そこで判定を Notion Custom Agent に移し、同じ基準文書とプロンプトで判定させました。一つひとつの判断の正確さが人に劣りうる点は受け入れました。\n\nエージェントはリリース文書を入力として受け取り、チーム別のデプロイ基準文書を組み込んだプロンプトに照らして基準を満たしているかを判定します。リリースに紐付いていないタスクを見つけてつなぐ仕事もエージェントに任せ、リリース記録と業務記録がずれないようにしました。",
-            result: "デプロイのレビュー、リリースに紐付いていないタスクの発見と紐付け、DORA スコアレポートの発行がすべて自動で動いており、レビューエージェントは全社に展開しました。",
+            result: "デプロイのレビュー、リリースに紐付いていないタスクの発見と紐付け、DORA スコアレポートの発行がすべて自動で動いており、レビューエージェントは全社に展開しました。デプロイのレビューと DORA レポートにかかる反復作業の時間は、2026 年 6 月の社内アンケートに回答した 9 名の基準で 71% 減りました。",
             role: 'AX Engineer',
             tech: ['Notion Custom Agent', 'プロンプトエンジニアリング', 'Notion API'],
             features: [
