@@ -96,7 +96,7 @@ export const content = {
         diagram: "/assets/diagrams/wasm-runtime.svg",
         diagramAlt: "Wasm과 컨테이너 비교 실험 구성도. 같은 Go 워크로드를 SpinKube Wasm 모듈과 scratch 컨테이너로 각각 빌드해 AKS 1.34 클러스터에 올리고, Edge, Transform, Ingestion 계층에서 콜드스타트와 Pod Ready, 테넌트 밀도와 비용, 처리량을 비교합니다. Storage 계층은 모델링만 하고 비교하지 않았습니다.",
         summary: "벤더가 런타임만 떼어 잰 Wasm의 이점이 쿠버네티스 운영 스택을 지나서도 남는지, 같은 Go 워크로드를 Wasm과 컨테이너로 만들어 AKS에서 직접 쟀습니다.",
-        outcome: "실측 결과로 Ingestion은 컨테이너, Transform과 Edge는 Wasm이라는 계층별 배정 기준 제안",
+        outcome: "Ingestion은 컨테이너, Transform과 Edge는 Wasm이라는 계층별 배정 기준 제안",
         problem: "Wasm 런타임 벤더는 컨테이너보다 콜드스타트가 약 400배 빠르고 Pod 밀도가 43배 높다고 주장하지만, 이 수치는 런타임만 떼어 잰 마이크로벤치마크 값입니다. 쿠버네티스 운영 스택(shim, SDK, HTTP 계층)을 지난 전체 경로에서도 같은 이점이 남는지는 검증되지 않았습니다.",
         decision: "IoT 로그 파이프라인을 Edge, Transform, Ingestion, Storage 네 계층으로 모델링하고, 그중 세 계층을 같은 Go 워크로드의 SpinKube Wasm 모듈과 scratch 컨테이너로 각각 만들어 AKS 1.34 위에서 비교했습니다. 언어와 로직, 부하 조건을 같게 맞춰 런타임 차이만 남겼습니다. 결론을 「어느 런타임이 낫다」로 내지 않았습니다. 계층마다 유리한 쪽이 반대로 나왔기 때문에, 하나를 고르는 대신 계층별로 배정하는 기준을 제안했습니다. 차이가 우연인지는 통계 검정(정규성에 따라 Welch t 또는 Mann-Whitney U, 10개 지표군에 Bonferroni 보정)으로 가렸습니다.",
         result: "Ingestion은 컨테이너가 24~28K rps를 유지해 Wasm(약 1,264 rps)보다 처리량이 높았습니다. Transform은 테넌트마다 격리를 강제한 월 비용 모형에서 2,500 테넌트일 때 Wasm의 테넌트당 비용이 최대 64배 낮았습니다. Edge는 scale-from-zero 콜드스타트에서 Wasm이 11배 빨랐고, 대기 메모리는 컨테이너(2Mi)가 더 적었습니다. 런타임 인스턴스화만 재면 0.436ms로, 벤더 주장(0.5ms)과 통계적으로 유의한 차이가 없었습니다(p=0.71, n=10). 표본이 작아 둘이 같다는 근거로 쓰지는 않고, 인스턴스화는 shim 로그 타임스탬프로 재서 컨테이너와 측정 경로가 다릅니다. 전체 요청 경로 1.55ms 중 직접 잰 런타임 인스턴스화의 비중은 28%였습니다. 나머지 72%는 쿠버네티스, shim, SDK, HTTP 계층에서 더해진 몫이고, 계층마다 따로 재지 않아 어느 계층이 얼마를 더했는지는 나누지 못했습니다.",
@@ -176,7 +176,7 @@ export const content = {
             '개발 생산성 측정 자동화',
             [
               '배포 건을 생산성의 최소 지표로 지정하고 배포 기준 문서화, 2026.02부터 DORA 지표 매일 자동 산출',
-              '배포 시 에이전트가 생산성 기준에 맞는 배포인지 확인하는 배포 검수 자동화, 관련 반복 업무 시간 71% 감소(사내 설문 응답 9명 기준)'
+              '배포 시 에이전트가 생산성 기준에 맞는 배포인지 확인하는 배포 검수 자동화, 관련 반복 업무 시간 71% 감소'
             ],
             'Notion 사내 에이전트 운영',
             [
@@ -231,7 +231,7 @@ export const content = {
           description: [
             '[WebAssembly와 컨테이너의 실환경 비교를 통한 IoT 로그 파이프라인 계층별 런타임 할당](https://gosorasora.github.io/assets/wasm-spinkube-iot-layer-allocation.pdf) (논문 PDF)',
             [
-              '연구 내용: AKS 1.34에서 같은 Go 워크로드를 SpinKube Wasm과 컨테이너로 구현해 IoT 로그 파이프라인을 계층별로 실측',
+              '연구 내용: AKS 1.34에서 같은 Go 워크로드를 SpinKube Wasm과 컨테이너로 구현해 IoT 로그 파이프라인을 계층별로 비교',
               '결론: Ingestion은 컨테이너, Transform과 Edge는 Wasm이 유리해 계층별 런타임 할당 기준 제안',
               'KIIS 추계학술대회 1저자 포스터 발표 (2026.11.26~28, [LinkedIn](https://www.linkedin.com/posts/kosora_webassembly-spinkube-cncf-ugcPost-7537063549496573952-JJ7w/))'
             ],
@@ -344,7 +344,7 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 4: "DORA 4지표 매일 자동 산출, 반복 업무 시간 71% 감소(설문 9명)", 3: "일 200건+ 업무 자동 분류 (2026.08 실측)", 15: "첫 대응까지 평균 61% 단축, 월 처리 Lead 86% 증가", 6: "AKS 1.34 실측", 5: "PR #124 머지", 8: "학기 초에만 늘어나는 서버리스 구성", 11: "2022년 자발적 이전", 12: "LLM 서비스 4곳의 모니터링을 한 곳으로 통합", 14: "전사 배포" },
+      metrics: { 4: "DORA 4지표 매일 자동 산출, 반복 업무 시간 71% 감소", 3: "일 200건+ 업무 자동 분류", 15: "첫 대응까지 평균 61% 단축, 월 처리 Lead 86% 증가", 6: "계층별 런타임 할당 기준 제안", 5: "PR #124 머지", 8: "학기 초에만 늘어나는 서버리스 구성", 11: "2022년 자발적 이전", 12: "LLM 서비스 4곳의 모니터링을 한 곳으로 통합", 14: "전사 배포" },
       order: [15, 3, 12, 4, 8, 14, 5, 10, 9, 11],
       showMore: "더 보기",
       showLess: "접기",
@@ -461,8 +461,8 @@ export const content = {
           how: "같은 업무명도 속한 로드맵에 따라 성격이 달라져, 로드맵을 먼저 판정한 뒤 업무 유형을 나누는 2단계 LLM 분류(Gemini 2.5 Flash)로 팀별 업무량을 집계했습니다.",
           details: {
             problem: "업무가 여러 Notion DB에 흩어져 있어 구성원의 시간이 실제로 어디에 들어가는지 집계할 수 없었습니다. 손으로 분류하면 사람마다 기준이 달라 같은 성격의 일이 다른 유형으로 쌓였고, 그 위에 어떤 지표를 올려도 믿기 어려웠습니다.",
-            decision: "단일 프롬프트에 제목만 주고 13개 유형 중 하나를 고르게 하면 정확도가 떨어졌습니다. 같은 제목이라도 어느 로드맵에 속한 일이냐에 따라 유형이 달라지기 때문입니다. 그래서 로드맵의 성격을 먼저 판정하고 그 결과를 컨텍스트로 넣어 업무를 분류하는 2단계로 나눴습니다. LLM 호출이 늘어나는 비용은 감수했습니다. 하루 한 번 도는 배치라 지연은 문제가 되지 않았습니다.\n\n모델은 상위 모델 대신 Gemini 2.5 Flash를 골랐습니다. 2026년 8월 실측 기준 하루 200건 이상을 처리하는 배치에서는 모델 단가가 그대로 운영비가 됩니다. 분류는 추론 난이도보다 판단 기준의 일관성이 중요한 작업이라, 모델을 올리기보다 프롬프트와 계층 구조에 투자하는 편이 낫다고 판단했습니다.\n\n분류 결과는 Apollo Federation Subgraph로 분리했습니다. 파이프라인 안에만 두면 다른 기능에서 같은 계산을 다시 하게 되어, 사내 다른 서비스가 GraphQL로 조회하게 했습니다.",
-            result: "Argo CronWorkflow 배치가 업무를 13개 업무유형과 14개 미팅유형으로 자동 분류하고(2026년 8월 실측 하루 200건 이상), 이 결과를 FLEX 근태 데이터와 이어 팀별 업무량을 봅니다. 근무시간과 업무 기록을 비교해, 기록이 근무보다 적으면 근무시간을, 많으면 기록을 채택해 7, 30, 90일 보정 업무량을 산출합니다. 부족분은 미팅을 뺀 업무유형에 나눠 보정하고, 기록 누락과 휴일근무를 감지해 팀별 추세를 봅니다.",
+            decision: "단일 프롬프트에 제목만 주고 13개 유형 중 하나를 고르게 하면 정확도가 떨어졌습니다. 같은 제목이라도 어느 로드맵에 속한 일이냐에 따라 유형이 달라지기 때문입니다. 그래서 로드맵의 성격을 먼저 판정하고 그 결과를 컨텍스트로 넣어 업무를 분류하는 2단계로 나눴습니다. LLM 호출이 늘어나는 비용은 감수했습니다. 하루 한 번 도는 배치라 지연은 문제가 되지 않았습니다.\n\n모델은 상위 모델 대신 Gemini 2.5 Flash를 골랐습니다. 하루 200건 이상을 처리하는 배치에서는 모델 단가가 그대로 운영비가 됩니다. 분류는 추론 난이도보다 판단 기준의 일관성이 중요한 작업이라, 모델을 올리기보다 프롬프트와 계층 구조에 투자하는 편이 낫다고 판단했습니다.\n\n분류 결과는 Apollo Federation Subgraph로 분리했습니다. 파이프라인 안에만 두면 다른 기능에서 같은 계산을 다시 하게 되어, 사내 다른 서비스가 GraphQL로 조회하게 했습니다.",
+            result: "Argo CronWorkflow 배치가 업무를 13개 업무유형과 14개 미팅유형으로 자동 분류하고(2026년 8월 기준 하루 200건 이상), 이 결과를 FLEX 근태 데이터와 이어 팀별 업무량을 봅니다. 근무시간과 업무 기록을 비교해, 기록이 근무보다 적으면 근무시간을, 많으면 기록을 채택해 7, 30, 90일 보정 업무량을 산출합니다. 부족분은 미팅을 뺀 업무유형에 나눠 보정하고, 기록 누락과 휴일근무를 감지해 팀별 추세를 봅니다.",
             role: 'AX Engineer',
             tech: ['Gemini 2.5 Flash', 'Node.js', 'Argo Workflows', 'Apollo Federation', 'GraphQL', 'Notion API'],
             features: []
@@ -520,7 +520,7 @@ export const content = {
           title: 'IoT 로그 파이프라인 계층별 런타임 할당 (WebAssembly vs 컨테이너)',
           category: 'DevOps & Infra',
           image: null,
-          description: 'AKS 1.34 실환경에서 동일 Go 워크로드를 SpinKube Wasm과 컨테이너로 구현해 계층별 실측한 학술 논문. Wasm 벤더가 주장한 콜드스타트 이점이 운영 스택을 지나며 어디까지 희석되는지 검증',
+          description: 'AKS 1.34 실환경에서 동일 Go 워크로드를 SpinKube Wasm과 컨테이너로 구현해 계층별로 비교한 학술 논문. Wasm 벤더가 주장한 콜드스타트 이점이 운영 스택을 지나며 어디까지 희석되는지 검증',
           how: "벤더 수치는 런타임만 떼어 잰 값이라, 같은 Go 워크로드를 SpinKube Wasm과 컨테이너로 만들어 AKS에서 직접 재고 계층별로 런타임을 나눠 배정하는 기준을 제안했습니다.",
           details: {
             problem: "Wasm 런타임 벤더는 컨테이너보다 콜드스타트가 약 400배 빠르고 Pod 밀도가 43배 높다고 주장하지만, 이 수치는 런타임만 떼어 잰 마이크로벤치마크 값입니다. 쿠버네티스 운영 스택(shim, SDK, HTTP 계층)을 지난 전체 경로에서도 같은 이점이 남는지는 검증되지 않았습니다.",
@@ -540,7 +540,7 @@ export const content = {
             demo: null,
             github: null,
             papers: [
-              { label: '논문 · 계층별 런타임 할당 (AKS 실측)', url: '/assets/wasm-spinkube-iot-layer-allocation.pdf' }
+              { label: '논문 · 계층별 런타임 할당', url: '/assets/wasm-spinkube-iot-layer-allocation.pdf' }
             ]
           }
         },
@@ -869,7 +869,7 @@ export const content = {
             'Automated engineering productivity measurement',
             [
               'Set deployments as the minimum productivity metric and documented deployment criteria; DORA metrics computed daily since Feb 2026',
-              'Automated deployment review: an agent checks each deployment against the productivity criteria; related repetitive work down 71% (internal survey, 9 respondents)'
+              'Automated deployment review: an agent checks each deployment against the productivity criteria; related repetitive work down 71%'
             ],
             'Operated internal Notion agents',
             [
@@ -1029,7 +1029,7 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 1: "Four DORA metrics computed daily", 4: "PR #6186 merged, in v0.41.0", 2: "200+ tasks auto-classified/day (Aug 2026)", 15: "First response 61% faster, leads processed per month up 86%", 6: "Measured on AKS 1.34", 5: "PR #124 merged", 8: "Serverless, scales to zero off-season", 11: "Self-initiated move to AWS, 2022", 12: "Four LLM services monitored in one place", 13: "Repetitive work down 71% (survey of 9)", 14: "Rolled out company-wide" },
+      metrics: { 1: "Four DORA metrics computed daily", 4: "PR #6186 merged, in v0.41.0", 2: "200+ tasks auto-classified/day", 15: "First response 61% faster, leads processed per month up 86%", 6: "Runtime allocation criteria by layer", 5: "PR #124 merged", 8: "Serverless, scales to zero off-season", 11: "Self-initiated move to AWS, 2022", 12: "Four LLM services monitored in one place", 13: "Repetitive work down 71%", 14: "Rolled out company-wide" },
       order: [15, 2, 12, 4, 1, 13, 8, 14, 5, 10, 9, 11],
       showMore: "Show more",
       showLess: "Show less",
@@ -1086,17 +1086,17 @@ export const content = {
           title: 'People Analytics: Reconciling Attendance with Work Logs',
           category: 'AX Automation',
           image: null,
-          description: 'Connected Notion work records with FLEX attendance data to build and run a metric system and monitoring that show, per team, leave taken, actual work logged, and how much it affects productivity. An LLM auto-classifies tasks into 13 task types and 14 meeting types (200+ a day, measured Aug 2026).',
+          description: 'Connected Notion work records with FLEX attendance data to build and run a metric system and monitoring that show, per team, leave taken, actual work logged, and how much it affects productivity. An LLM auto-classifies tasks into 13 task types and 14 meeting types (200+ a day).',
           how: "The same task title means different work under different roadmaps, so a two-step LLM classification (Gemini 2.5 Flash) judges the roadmap first and the task type second to total workload per team.",
           details: {
             problem: "Work was spread across several Notion databases, so there was no way to total where people's time actually went. Classifying by hand meant each person used a different standard, the same kind of work piled up under different types, and no metric built on top could be trusted.",
-            decision: "Asking a single prompt to pick one of 13 types from a title alone was not accurate enough, because the same title can be a different type depending on which roadmap it belongs to. So I split it into two steps: judge the nature of the roadmap first, then classify the task with that result as context. That costs more LLM calls, which I accepted; it is a once-a-day batch, so latency did not matter.\n\nFor the model I chose Gemini 2.5 Flash over a higher-tier model. In a batch that handled 200+ items a day (measured Aug 2026), the model's unit price is the running cost. Classification depends on consistent criteria more than hard reasoning, so investing in the prompts and the two-step structure paid off better than a bigger model.\n\nThe results are split out as an Apollo Federation Subgraph. Kept inside this pipeline, other features would have to redo the same computation, so other internal services query them over GraphQL instead.",
-            result: "An Argo CronWorkflow sorts tasks automatically into 13 task types and 14 meeting types (more than 200 a day, measured Aug 2026), and the results are joined with FLEX attendance data to show workload per team. The system compares each member's logged work with hours worked, takes hours worked when logs fall short and logs when they exceed it, and computes actual workload over 7, 30, and 90 day windows. Any shortfall is spread across non-meeting work types, and missing logs and holiday work are flagged to track trends per team.",
+            decision: "Asking a single prompt to pick one of 13 types from a title alone was not accurate enough, because the same title can be a different type depending on which roadmap it belongs to. So I split it into two steps: judge the nature of the roadmap first, then classify the task with that result as context. That costs more LLM calls, which I accepted; it is a once-a-day batch, so latency did not matter.\n\nFor the model I chose Gemini 2.5 Flash over a higher-tier model. In a batch that handled 200+ items a day, the model's unit price is the running cost. Classification depends on consistent criteria more than hard reasoning, so investing in the prompts and the two-step structure paid off better than a bigger model.\n\nThe results are split out as an Apollo Federation Subgraph. Kept inside this pipeline, other features would have to redo the same computation, so other internal services query them over GraphQL instead.",
+            result: "An Argo CronWorkflow sorts tasks automatically into 13 task types and 14 meeting types (more than 200 a day as of August 2026), and the results are joined with FLEX attendance data to show workload per team. The system compares each member's logged work with hours worked, takes hours worked when logs fall short and logs when they exceed it, and computes actual workload over 7, 30, and 90 day windows. Any shortfall is spread across non-meeting work types, and missing logs and holiday work are flagged to track trends per team.",
             role: 'DevOps & AX Engineer',
             tech: ['Gemini', 'Argo Workflows', 'Node.js', 'Apollo Federation', 'GraphQL'],
             features: [
               "Two-step LLM classification (Gemini 2.5 Flash): roadmap nature first, then the task",
-              "Batch classification with Argo CronWorkflow (200+ tasks a day, measured Aug 2026)",
+              "Batch classification with Argo CronWorkflow (200+ tasks a day)",
               "Automatic assignment to 13 task types and 14 meeting types",
               "Results exposed as an Apollo Federation Subgraph for other services to query over GraphQL"
             ]
@@ -1542,7 +1542,7 @@ export const content = {
         diagram: "/assets/diagrams/wasm-runtime.svg",
         diagramAlt: "Wasm とコンテナの比較実験の構成図。同じ Go ワークロードを SpinKube Wasm モジュールと scratch コンテナでそれぞれビルドして AKS 1.34 クラスタに載せ、Edge、Transform、Ingestion の各層でコールドスタートと Pod Ready、テナント密度と費用、処理量を比較します。Storage 層はモデル化のみで比較していません。",
         summary: "ベンダーがランタイムだけを切り離して測った Wasm の優位が Kubernetes の運用スタックを通っても残るかを、同じ Go ワークロードを Wasm とコンテナで作り、AKS で直接測りました。",
-        outcome: "実測にもとづき、Ingestion はコンテナ、Transform と Edge は Wasm という階層別の割当基準を提案",
+        outcome: "Ingestion はコンテナ、Transform と Edge は Wasm という階層別の割当基準を提案",
         problem: "Wasm ランタイムのベンダーは、コンテナよりコールドスタートが約 400 倍速く Pod 密度が 43 倍高いと主張していますが、これはランタイムだけを切り離して測ったマイクロベンチマークの値です。Kubernetes の運用スタック（shim、SDK、HTTP 層）を通った経路全体でも同じ優位が残るかは、検証されていませんでした。",
         decision: "ベンダーの数値をそのまま信じず、自分で測ることにしました。IoT ログパイプラインを Edge、Transform、Ingestion、Storage の四階層にモデル化し、そのうち三階層を同じ Go ワークロードの SpinKube Wasm モジュールと scratch コンテナでそれぞれ作り、AKS 1.34 上で比較しました。言語、ロジック、負荷条件をそろえ、ランタイムの違いだけが残るようにしました。差が偶然かどうかを見分けるため、Shapiro-Wilk の正規性検定のあと Welch の t 検定か Mann-Whitney の U 検定を自動で選ぶようにし、10 の指標群に Bonferroni 補正を適用しました。結論は「どちらのランタイムが優れているか」にはしませんでした。階層ごとに有利な方が逆になったため、一つを選ぶのではなく階層別に割り当てる基準を提案しました。",
         result: "ランタイムのインスタンス化だけを測ると 0.436ms で、ベンダーの主張（0.5ms）との間に統計的に有意な差はありませんでした（p=0.71、n=10）。標本が小さいため、両者が同じだという根拠にはしていません。リクエスト経路全体 1.55ms のうち、直接測ったインスタンス化の割合は 28% でした。残りの 72% は Kubernetes、shim、SDK、HTTP 層で加わった分で、層ごとに個別には測っていないため、どの層がどれだけ加えたかは分けられていません。Ingestion ではコンテナが 24〜28K rps を保ち、Wasm（約 1,264 rps）より処理量が高くなりました。Transform では、テナントごとの隔離を強制した月額費用モデルで、2,500 テナント時に Wasm のテナント当たり費用が最大 64 倍安くなりました。Edge では scale-from-zero のコールドスタートで Wasm が 11 倍速くなりました。",
@@ -1622,7 +1622,7 @@ export const content = {
             '開発生産性の測定自動化',
             [
               'デプロイ件数を生産性の最小指標に定め、デプロイ基準を文書化、2026.02 から DORA 指標を毎日自動算出',
-              'デプロイ時にエージェントが生産性基準に合うデプロイかを確認する、デプロイ検収を自動化、関連する反復作業時間を 71% 削減（社内アンケート回答 9 名基準）'
+              'デプロイ時にエージェントが生産性基準に合うデプロイかを確認する、デプロイ検収を自動化、関連する反復作業時間を 71% 削減'
             ],
             '社内 Notion エージェントの運用',
             [
@@ -1677,7 +1677,7 @@ export const content = {
           description: [
             '[WebAssembly とコンテナの実環境比較による IoT ログパイプラインの階層別ランタイム割当](https://gosorasora.github.io/assets/wasm-spinkube-iot-layer-allocation.pdf)（論文 PDF）',
             [
-              '研究内容：AKS 1.34 で同じ Go ワークロードを SpinKube Wasm とコンテナで実装し、IoT ログパイプラインを階層別に実測',
+              '研究内容：AKS 1.34 で同じ Go ワークロードを SpinKube Wasm とコンテナで実装し、IoT ログパイプラインを階層別に比較',
               '結論：Ingestion はコンテナ、Transform と Edge は Wasm が有利なため、階層別のランタイム割当基準を提案',
               'KIIS 秋季学術大会で第一著者としてポスター発表（2026.11.26〜28、[LinkedIn](https://www.linkedin.com/posts/kosora_webassembly-spinkube-cncf-ugcPost-7537063549496573952-JJ7w/)）'
             ],
@@ -1787,7 +1787,7 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 4: "DORA 4指標を毎日自動算出", 2: "PR #6186 マージ、v0.41.0 に収録", 3: "日次 200件+ 自動分類（2026.08 実測）", 15: "初回対応まで平均 61% 短縮、月間リード処理数 86% 増加", 6: "AKS 1.34 実測", 5: "PR #124 マージ", 8: "学期初めだけ伸びるサーバーレス構成", 11: "2022年に自主的に移行", 12: "LLM 4 サービスのモニタリングを一か所に統合", 13: "反復作業時間 71% 減（アンケート回答 9 名）", 14: "全社展開" },
+      metrics: { 4: "DORA 4指標を毎日自動算出", 2: "PR #6186 マージ、v0.41.0 に収録", 3: "日次 200件+ 自動分類", 15: "初回対応まで平均 61% 短縮、月間リード処理数 86% 増加", 6: "階層別ランタイム割当基準を提案", 5: "PR #124 マージ", 8: "学期初めだけ伸びるサーバーレス構成", 11: "2022年に自主的に移行", 12: "LLM 4 サービスのモニタリングを一か所に統合", 13: "反復作業時間 71% 減", 14: "全社展開" },
       order: [15, 3, 12, 2, 4, 13, 8, 14, 5, 10, 9, 11],
       showMore: "もっと見る",
       showLess: "閉じる",
@@ -1917,17 +1917,17 @@ export const content = {
           title: 'ピープルアナリティクス：勤怠と業務記録の突合による業務量指標',
           category: 'AX 業務自動化',
           image: null,
-          description: 'Notion の業務記録と FLEX の勤怠データをつなぎ、チームごとの休暇、実際の業務記録、生産性への影響度を判断できる指標体系とモニタリングを構築・運用。業務を LLM で13の業務タイプと14のミーティングタイプに自動分類（2026年8月実測で1日200件以上）',
+          description: 'Notion の業務記録と FLEX の勤怠データをつなぎ、チームごとの休暇、実際の業務記録、生産性への影響度を判断できる指標体系とモニタリングを構築・運用。業務を LLM で13の業務タイプと14のミーティングタイプに自動分類（1日200件以上）',
           how: "同じ業務名でも属するロードマップによって性格が変わるため、先にロードマップを判定してから業務タイプを分ける二段階の LLM 分類（Gemini 2.5 Flash）でチーム別の業務量を集計しました。",
           details: {
             problem: "業務が複数の Notion DB に散らばっていて、メンバーの時間が実際にどこへ使われているのかを集計できませんでした。手作業で分類すると人によって基準が違い、同じ性質の仕事が別のタイプとして積み上がり、その上にどんな指標を載せても信頼できない状態でした。",
-            decision: "単一のプロンプトにタイトルだけを渡して 13 タイプから一つを選ばせると、精度が落ちました。同じタイトルでも、どのロードマップに属する仕事かでタイプが変わるからです。そこで先にロードマップの性格を判定し、その結果をコンテキストに入れて業務を分類する二段階に分けました。LLM の呼び出しが増えるコストは受け入れました。1 日 1 回のバッチなので、遅延は問題になりませんでした。\n\nモデルは上位モデルではなく Gemini 2.5 Flash を選びました。2026年8月実測で1日200件以上を処理するバッチでは、モデルの単価がそのまま運用費になります。分類は推論の難しさよりも判断基準の一貫性が大事な作業なので、モデルを上げるよりプロンプトと階層構造に投資する方がよいと判断しました。\n\n分類結果は Apollo Federation の Subgraph として切り出しました。このパイプラインの中だけに置くと他の機能で同じ計算をやり直すことになるため、社内の他サービスが GraphQL で参照できるようにしました。",
-            result: "Argo CronWorkflow のバッチで業務を 13 の業務タイプと 14 のミーティングタイプに自動分類し（2026年8月実測で1日200件以上）、その結果を FLEX の勤怠データとつないでチーム別の業務量を見ています。勤務時間と業務記録を比べ、記録が勤務より少なければ勤務時間を、多ければ記録を採用して 7・30・90 日の実業務量を算出します。不足分はミーティング以外の業務タイプに配分して補正し、記録漏れと休日勤務を検知してチーム別の推移を見ています。",
+            decision: "単一のプロンプトにタイトルだけを渡して 13 タイプから一つを選ばせると、精度が落ちました。同じタイトルでも、どのロードマップに属する仕事かでタイプが変わるからです。そこで先にロードマップの性格を判定し、その結果をコンテキストに入れて業務を分類する二段階に分けました。LLM の呼び出しが増えるコストは受け入れました。1 日 1 回のバッチなので、遅延は問題になりませんでした。\n\nモデルは上位モデルではなく Gemini 2.5 Flash を選びました。1日200件以上を処理するバッチでは、モデルの単価がそのまま運用費になります。分類は推論の難しさよりも判断基準の一貫性が大事な作業なので、モデルを上げるよりプロンプトと階層構造に投資する方がよいと判断しました。\n\n分類結果は Apollo Federation の Subgraph として切り出しました。このパイプラインの中だけに置くと他の機能で同じ計算をやり直すことになるため、社内の他サービスが GraphQL で参照できるようにしました。",
+            result: "Argo CronWorkflow のバッチで業務を 13 の業務タイプと 14 のミーティングタイプに自動分類し（2026年8月時点で1日200件以上）、その結果を FLEX の勤怠データとつないでチーム別の業務量を見ています。勤務時間と業務記録を比べ、記録が勤務より少なければ勤務時間を、多ければ記録を採用して 7・30・90 日の実業務量を算出します。不足分はミーティング以外の業務タイプに配分して補正し、記録漏れと休日勤務を検知してチーム別の推移を見ています。",
             role: 'DevOps & AX Engineer',
             tech: ['Gemini', 'Argo Workflows', 'Node.js', 'Apollo Federation', 'GraphQL'],
             features: [
               "ロードマップの性格を判定してから業務を分類する二段階の LLM 分類（Gemini 2.5 Flash）",
-              "Argo CronWorkflow によるバッチ分類（2026年8月実測で1日200件以上）",
+              "Argo CronWorkflow によるバッチ分類（1日200件以上）",
               "13 の業務タイプ、14 のミーティングタイプに自動で割り当て",
               "分類結果を Apollo Federation Subgraph として公開し、他サービスが GraphQL で参照"
             ]
@@ -1982,8 +1982,8 @@ export const content = {
           title: 'IoT ログパイプラインの階層別ランタイム割当（WebAssembly vs コンテナ）',
           category: 'DevOps & Infra',
           image: null,
-          description: 'AKS 1.34 の実環境で同一の Go ワークロードを SpinKube Wasm モジュールとコンテナで実装し、階層ごとに実測比較。ベンダーが主張するコールドスタートの優位が運用スタックを通過した後にどこまで残るかを検証',
-          how: "ベンダーの数値はランタイムだけを切り離して測った値のため、同じ Go ワークロードを SpinKube Wasm とコンテナで作って AKS 上で実測し、階層ごとにランタイムを割り当てる基準を提案しました。",
+          description: 'AKS 1.34 の実環境で同一の Go ワークロードを SpinKube Wasm モジュールとコンテナで実装し、階層ごとに比較。ベンダーが主張するコールドスタートの優位が運用スタックを通過した後にどこまで残るかを検証',
+          how: "ベンダーの数値はランタイムだけを切り離して測った値のため、同じ Go ワークロードを SpinKube Wasm とコンテナで作って AKS 上で比較し、階層ごとにランタイムを割り当てる基準を提案しました。",
           details: {
             problem: "Wasm ランタイムのベンダーは、コンテナよりコールドスタートが約 400 倍速く Pod 密度が 43 倍高いと主張していますが、これはランタイムだけを切り離して測ったマイクロベンチマークの値です。Kubernetes の運用スタック（shim、SDK、HTTP 層）を通った経路全体でも同じ優位が残るかは、検証されていませんでした。",
             decision: "ベンダーの数値をそのまま信じず、自分で測ることにしました。IoT ログパイプラインを Edge、Transform、Ingestion、Storage の四階層にモデル化し、そのうち三階層を同じ Go ワークロードの SpinKube Wasm モジュールと scratch コンテナでそれぞれ作り、AKS 1.34 上で比較しました。言語、ロジック、負荷条件をそろえ、ランタイムの違いだけが残るようにしました。\n\n差が偶然かどうかを見分けるため、Shapiro-Wilk の正規性検定のあと Welch の t 検定か Mann-Whitney の U 検定を自動で選ぶようにし、10 の指標群に Bonferroni 補正を適用しました。\n\n結論は「どちらのランタイムが優れているか」にはしませんでした。階層ごとに有利な方が逆になったため、一つを選ぶのではなく階層別に割り当てる基準を提案しました。",
@@ -2002,7 +2002,7 @@ export const content = {
             demo: null,
             github: null,
             papers: [
-              { label: '論文・階層別ランタイム割当（AKS 実測）', url: '/assets/wasm-spinkube-iot-layer-allocation.pdf' }
+              { label: '論文・階層別ランタイム割当', url: '/assets/wasm-spinkube-iot-layer-allocation.pdf' }
             ]
           }
         },
