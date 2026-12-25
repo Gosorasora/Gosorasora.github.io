@@ -8,9 +8,9 @@ export const content = {
       cta: "프로젝트 보기",
       label: "Software Engineer · BUZZ & BEYOND 2026~",
       highlights: [
-        { label: "DevOps", text: "Terraform GitOps 환경 구축 (Atlantis), 개발자 로컬 Access Key 회수" },
+        { label: "DevOps", text: "Terraform GitOps 환경 구축 (Atlantis), 개발자 로컬 Access Key 회수, 제공사마다 다르던 LLM 모니터링을 Grafana로 통합" },
         { label: "Open Source", text: "오픈소스 기여 (Bug Fix): CNCF Atlantis 공식 릴리스 v0.41.0 반영" },
-        { label: "AX", text: "Lead 담당자 배정 평균 33.6시간을 0.4시간으로 단축(영업시간 기준), People Analytics와 개발 생산성 측정 자동화" },
+        { label: "AX", text: "인바운드 Lead 응대 자동화 워크플로우 구축, 배포 전후 첫 대응 시간 평균 61% 단축(영업시간 기준), People Analytics와 개발 생산성 측정 자동화" },
         { label: "Community", text: "AWS SBG at DGU Leader (최고 레벨 Apex 배지), Notion Campus Leader" }
       ],
       links: [
@@ -139,14 +139,15 @@ export const content = {
           company: 'BUZZ & BEYOND (버즈앤비)',
           period: '2026.07 ~ 재직중',
           description: [
-            'Inbound Lead 담당자 배정 개선',
+            '인바운드 Lead 응대 자동화 워크플로우 구축',
             [
-              '영업시간 기준, 접수부터 담당자 배정까지 평균 33.6시간을 0.4시간으로 단축',
-              '배정 시간 자동 측정, 방치 Lead 알림과 Escalation 구축'
+              '문의 접수부터 광고주 조사, 적합도 판정, 첫 메일 초안까지 자동 처리하고 담당자는 검토와 승인에 집중하도록 전환',
+              '배포 전후 접수에서 첫 대응까지 걸리는 시간 평균 61% 단축(영업시간 기준), 에이전시 월 처리 Lead 수 86% 증가',
+              '응대 시간 자동 측정, 방치 Lead 알림과 Escalation 구축'
             ],
-            'Lead 관리와 문의 응대 자동화',
+            'Lead 관리와 영상 검수 자동화',
             [
-              'Lead 관리 파이프라인과 CRM 구축 및 운영, CS와 Lead 응대 에이전트 구축'
+              'Lead 관리 파이프라인과 CRM 구축 및 운영, 영상 검수 에이전트 구축'
             ]
           ],
           tags: ['Notion', 'AI Agent', 'CRM']
@@ -158,6 +159,7 @@ export const content = {
           description: [
             'Terraform GitOps 환경 구축 (Atlantis)',
             [
+              'Atlantis를 Kubernetes에 배포, PR 단위 승인으로 Terraform 작업 기록 확보',
               'AWS AssumeRole 최소 권한 전환, 개발자 로컬 Access Key 회수',
               '오픈소스 기여 (Bug Fix): Atlantis 공식 릴리스 v0.41.0 반영 ([PR #6186](https://github.com/runatlantis/atlantis/pull/6186))'
             ],
@@ -166,15 +168,19 @@ export const content = {
               'FLEX 근태와 Notion 업무 기록을 수집해 구성원별 업무량 측정 자동화',
               'C-level 의사결정용 보고서 자동화, 업무가 몰린 구성원 확인'
             ],
+            'LLM 모니터링 통합과 비용 라벨링',
+            [
+              '여러 파드의 LLM 호출 로그를 분석해 Vertex AI, AI Studio, Amazon Bedrock(Claude), OpenAI마다 다르던 모니터링을 Grafana로 통합',
+              '호출 경로와 용도별 비용 라벨링, 임계치 알림 구축'
+            ],
             '개발 생산성 측정 자동화',
             [
-              '배포 건을 생산성의 최소 지표로 지정하고 배포 기준 문서화',
+              '배포 건을 생산성의 최소 지표로 지정하고 배포 기준 문서화, 2026.02부터 DORA 지표 매일 자동 산출',
               '배포 시 에이전트가 생산성 기준에 맞는 배포인지 확인하는 배포 검수 자동화'
             ],
             'Notion 사내 에이전트 운영',
             [
-              'Google Calendar 일정 생성 시 회의록 자동 생성, 에이전트가 Agenda 선작성 (7주간 141건)',
-              'LLM 호출 경로별 비용 라벨링, Grafana 모니터링과 Alert 구축'
+              'Google Calendar 일정 생성 시 회의록 자동 생성, 에이전트가 Agenda 선작성 (7주간 141건)'
             ]
           ],
           tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Node.js']
@@ -338,8 +344,8 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 4: "DORA 4지표 매일 자동 산출, 검수 에이전트 전사 배포", 3: "일 200건+ 업무 자동 분류 (2026.08 실측)", 15: "담당자 배정 33.6시간 → 0.4시간", 6: "AKS 1.34 실측", 5: "PR #124 머지", 8: "학기 초에만 늘어나는 서버리스 구성", 11: "2022년 자발적 이전", 12: "호출 경로와 용도별 지출 추적, 임계치 알림", 14: "전사 배포" },
-      order: [15, 3, 4, 8, 12, 14, 5, 10, 9, 11],
+      metrics: { 4: "DORA 4지표 매일 자동 산출, 검수 에이전트 전사 배포", 3: "일 200건+ 업무 자동 분류 (2026.08 실측)", 15: "첫 대응까지 평균 61% 단축, 월 처리 Lead 86% 증가", 6: "AKS 1.34 실측", 5: "PR #124 머지", 8: "학기 초에만 늘어나는 서버리스 구성", 11: "2022년 자발적 이전", 12: "제공사마다 다르던 LLM 모니터링을 한 곳으로 통합", 14: "전사 배포" },
+      order: [15, 3, 12, 4, 8, 14, 5, 10, 9, 11],
       showMore: "더 보기",
       showLess: "접기",
       filters: {
@@ -608,18 +614,18 @@ export const content = {
         },
         {
           id: 12,
-          title: 'LLM 비용 라벨링 체계 구축',
+          title: 'LLM 모니터링 통합과 비용 라벨링',
           category: 'DevOps & Infra',
           image: null,
-          description: "LLM 호출마다 호출 경로(Vertex AI, AI Studio, OpenAI)와 용도 라벨을 붙여 지출을 용도별로 나눠 추적하고, 임계치를 넘으면 알림이 가게 했습니다.",
-          how: "Vertex AI, AI Studio, OpenAI 지출을 호출 경로와 용도별로 나눠 보고, 임계치를 넘으면 알림이 갑니다.",
+          description: "여러 파드에서 Vertex AI, AI Studio, Amazon Bedrock(Claude), OpenAI로 나가던 LLM 호출의 로그를 분석해 제공사마다 다르던 모니터링을 Grafana로 통합하고, 호출 경로와 용도별로 지출을 나눠 추적하게 했습니다.",
+          how: "여러 파드의 LLM 호출 로그를 분석해 제공사마다 다르던 모니터링을 Grafana로 통합했습니다. 지출은 호출 경로와 용도별로 나눠 보고, 임계치를 넘으면 알림이 갑니다.",
           details: {
-            problem: "사내 LLM 사용이 늘었지만 어느 회사 모델에, 어떤 기능에 돈이 나가는지 알 수 없었습니다.",
-            decision: "AI 사용을 늘리기 전에 용도별 지출부터 보여야 한다고 보고, 사내 LLM 서버 코드에서 호출마다 호출 경로와 용도 라벨을 붙였습니다.",
-            result: "Vertex AI, AI Studio, OpenAI 지출을 호출 경로와 용도별로 나눠 보고, 임계치를 넘으면 알림이 갑니다.",
+            problem: "여러 파드의 LLM 요청이 Vertex AI, AI Studio, Amazon Bedrock(Claude), OpenAI로 나갔는데, 제공사마다 모니터링 환경이 달라 사용량과 비용을 같은 기준으로 볼 수 없었습니다.",
+            decision: "제공사별 호출 로그를 분석해 사내 LLM 서버 코드에서 호출마다 호출 경로와 용도 라벨을 붙이고, Grafana에서 일관된 기준으로 보도록 통합했습니다.",
+            result: "지출을 호출 경로와 용도별로 나눠 보고, 임계치를 넘으면 알림이 갑니다.",
             learned: "입사 초기 과제로 진행하면서 사내 코드 규칙과 GraphQL 컨벤션을 익혔습니다.",
             role: 'AX / Platform Engineer',
-            tech: ['GraphQL', 'Cost Monitoring', 'FinOps'],
+            tech: ['Grafana', 'GraphQL', 'Cost Monitoring', 'FinOps'],
             features: [
               "라벨 작성 가이드 문서화"
             ]
@@ -631,19 +637,20 @@ export const content = {
         },
         {
           id: 15,
-          title: 'Inbound Lead SLA 체계 구축',
+          title: '인바운드 Lead 응대 자동화 워크플로우 구축',
           category: 'Platform Engineering',
           image: null,
-          description: "「응답」을 무엇으로 볼지 SLA 정의부터 세우고, 영업시간 기준 자동 측정과 알림, 방치된 Lead를 상위 직급자에게 넘기는 Escalation까지 만들었습니다.",
-          how: "담당자 배정만 세면 숫자는 좋아 보여도 고객이 느끼는 응답은 첫 연락이라, SLA를 배정 시각과 첫 고객 연락 두 가지로 재고, 담당자 배정은 전후를 같은 영업시간 기준으로 비교했습니다.",
+          description: "「응답」을 무엇으로 볼지 SLA 정의부터 세워 영업시간 기준 자동 측정과 Escalation을 만들고, 그 위에 광고주 조사, 적합도 판정, 첫 메일 초안, 담당자 승인 발송까지 잇는 자동화 워크플로우를 운영에 배포했습니다.",
+          how: "담당자 배정만 세면 숫자는 좋아 보여도 고객이 느끼는 응답은 첫 연락이라, SLA를 배정 시각과 첫 고객 연락 두 가지로 재고, 전후를 같은 영업시간 기준으로 비교했습니다.",
           details: {
-            problem: "Lead가 접수된 뒤 담당자가 배정되기까지 평균 33.6시간이 걸렸고, 1시간 안에 배정되는 비율은 9%였습니다(영업시간 기준). 고객에게 첫 연락이 언제 닿았는지는 지표로 남지 않아 늦은 대응은 사후에 우연히 발견됐습니다.",
-            decision: "문제가 코드가 아니라 영업 조직의 업무 흐름 안에 있어, 설계에 앞서 영업 담당자의 업무를 따라가며 물었습니다. 왜 연락이 늦었는지, 알림을 보고도 움직이지 못한 이유가 무엇인지를 들었고 지금의 설계는 그 대화에서 나왔습니다.\n\n가장 어려웠던 것은 「응답」의 정의였습니다. 시스템 관점에서는 담당자가 배정된 시각이고, 영업 관점에서는 고객과 실제로 연락이 닿은 시각입니다. 배정만 세면 숫자는 훨씬 좋아 보이지만 두 지표를 모두 남기고, 더 불리한 첫 고객 연락 기준을 버리지 않았습니다. 대가는 성과를 보고할 때 미달 지표를 함께 들고 가야 한다는 점입니다.\n\nSLA는 영업시간 기준으로만 쟀습니다. 금요일 저녁 문의를 월요일 아침에 받은 것까지 지연으로 세면 지표가 현실과 어긋나기 때문입니다. 알림은 담당자가 대응할 수 있는 시간대로 좁히고, 방치된 Lead는 상위 직급자에게 넘어가게 했습니다.",
-            result: "접수에서 담당자 배정까지 평균 33.6시간이 0.4시간으로 줄었고, 1시간 안에 배정되는 비율은 9%에서 86%로 올랐습니다(개선 전후 모두 영업시간 기준). 첫 고객 연락 기준 지표는 아직 목표에 미치지 못합니다. 접수와 배정 시각은 이전에도 기록되던 필드라 전후를 같은 필드, 같은 기준으로 계산했습니다.",
+            problem: "모든 Lead를 사람이 직접 조사하고 판단하고 답장을 써야 했고, 상품과 맞지 않는 Lead는 응대 없이 드랍됐습니다. 접수된 뒤 담당자가 배정되기까지도 오래 걸렸고, 고객에게 첫 연락이 언제 닿았는지는 지표로 남지 않아 늦은 대응은 사후에 우연히 발견됐습니다.",
+            decision: "문제가 코드가 아니라 영업 조직의 업무 흐름 안에 있어, 설계에 앞서 영업 담당자의 업무를 따라가며 물었습니다. 왜 연락이 늦었는지, 알림을 보고도 움직이지 못한 이유가 무엇인지를 들었고 지금의 설계는 그 대화에서 나왔습니다.\n\n가장 어려웠던 것은 「응답」의 정의였습니다. 시스템 관점에서는 담당자가 배정된 시각이고, 영업 관점에서는 고객과 실제로 연락이 닿은 시각입니다. 배정만 세면 숫자는 훨씬 좋아 보이지만 두 지표를 모두 남기고, 더 불리한 첫 고객 연락 기준을 버리지 않았습니다. 대가는 성과를 보고할 때 미달 지표를 함께 들고 가야 한다는 점입니다.\n\nSLA는 영업시간 기준으로만 쟀습니다. 금요일 저녁 문의를 월요일 아침에 받은 것까지 지연으로 세면 지표가 현실과 어긋나기 때문입니다. 알림은 담당자가 대응할 수 있는 시간대로 좁히고, 방치된 Lead는 상위 직급자에게 넘어가게 했습니다.\n\n그다음에는 응대 자체를 자동화했습니다. 문의가 접수되면 LLM이 웹 검색으로 광고주를 조사하고 맞음, 애매함, 아님으로 판정한 뒤 첫 메일 초안을 만듭니다. 고객 회신은 해당 Lead에 자동으로 연결되고, 이후 답장은 담당자가 직접 씁니다. 가격이나 계약처럼 사람이 판단할 문의는 담당자가 처음부터 응대하게 넘기고, 고객에게 나가는 메일은 담당자가 한 통씩 승인해야 발송되게 했습니다.",
+            result: "2026년 11월 자동화 워크플로우를 운영에 배포한 전후를 비교하면, 접수에서 첫 대응까지 걸린 시간이 평균 61% 줄었습니다(영업시간 기준 25.5시간에서 10.0시간). 첫 대응은 진행 상태로 바뀐 시각과 첫 메일을 보낸 시각 중 빠른 쪽입니다. 에이전시가 한 달에 처리한 Lead 수는 밀린 건 정리를 포함해 86% 늘었습니다. 1시간 안에 대응하는 비율은 아직 목표에 미치지 못합니다.",
             learned: "유리한 기준으로 갈아타는 순간 지표는 개선 도구가 아니라 보고용 숫자가 됩니다.",
             role: 'Software Engineer',
-            tech: ['Notion', '사내 백오피스', 'SLA 지표 설계', '알림·Escalation', '과거 데이터 백필'],
+            tech: ['LLM Workflow', 'Notion', '사내 백오피스', 'SLA 지표 설계', '알림·Escalation', '과거 데이터 백필'],
             features: [
+              "광고주 조사, 적합도 판정, 첫 메일 초안을 자동 생성하고 담당자가 승인한 메일만 발송",
               "접수, 담당자 배정, 첫 고객 연락 3구간 시각을 자동 기록하고 실시간 모니터링 화면으로 표시",
               "이중 접수 제거, 접수 시간이 초기화되던 버그 수정, 변경 이력 상세화와 과거 데이터 백필"
             ]
@@ -693,9 +700,9 @@ export const content = {
       cta: "Check out my work",
       label: "Software Engineer · BUZZ & BEYOND 2026~",
       highlights: [
-        { label: "DevOps", text: "Built a Terraform GitOps environment (Atlantis); revoked developer local access keys" },
+        { label: "DevOps", text: "Built a Terraform GitOps environment (Atlantis); revoked developer local access keys; unified per-provider LLM monitoring in Grafana" },
         { label: "Open Source", text: "Open source contribution (Bug Fix): shipped in CNCF Atlantis official release v0.41.0" },
-        { label: "AI Automation", text: "Cut average lead owner assignment from 33.6h to 0.4h (business hours); automated People Analytics and engineering productivity measurement" },
+        { label: "AI Automation", text: "Built an automated inbound lead response workflow; average time to first response down 61% after launch (business hours); automated People Analytics and engineering productivity measurement" },
         { label: "Community", text: "Leader, AWS Student Builder Group at Dongguk University (top-level Apex badge); Notion Campus Leader" }
       ],
       links: [
@@ -825,14 +832,15 @@ export const content = {
           company: 'BUZZ & BEYOND',
           period: '2026.07 ~ Present',
           description: [
-            'Improved owner assignment for inbound leads',
+            'Built an automated inbound lead response workflow',
             [
-              'Cut average intake-to-owner assignment from 33.6h to 0.4h, measured on business hours',
-              'Automated assignment-time measurement, with alerts and escalation for untouched leads'
+              'From intake, advertiser research, qualification and the first email draft run automatically, so owners focus on review and approval',
+              'After launch, average time from intake to first response down 61% (business hours) and leads processed per month by the agency team up 86%',
+              'Automated response-time measurement, with alerts and escalation for untouched leads'
             ],
-            'Automated lead management and inquiry response',
+            'Automated lead management and video review',
             [
-              'Built and run the lead management pipeline and CRM; built customer-support and lead-response agents'
+              'Built and run the lead management pipeline and CRM; built a video-review agent'
             ]
           ],
           tags: ['Notion', 'AI Agent', 'CRM']
@@ -844,6 +852,7 @@ export const content = {
           description: [
             'Built a Terraform GitOps environment (Atlantis)',
             [
+              'Deployed Atlantis on Kubernetes; PR-level approval keeps a record of Terraform operations',
               'Moved AWS access to least-privilege AssumeRole and revoked local developer keys',
               'Open source contribution (Bug Fix): shipped in Atlantis official release v0.41.0 ([PR #6186](https://github.com/runatlantis/atlantis/pull/6186))'
             ],
@@ -852,15 +861,19 @@ export const content = {
               'Automated per-member workload measurement from FLEX attendance and Notion task logs',
               'Automated reports for C-level decisions, flagging members whose workload is piling up'
             ],
+            'Unified LLM monitoring and cost labeling',
+            [
+              'Analyzed LLM call logs from multiple pods and unified monitoring that differed across Vertex AI, AI Studio, Amazon Bedrock (Claude) and OpenAI in Grafana',
+              'Built cost labels by API service and purpose, with threshold alerts'
+            ],
             'Automated engineering productivity measurement',
             [
-              'Set deployments as the minimum productivity metric and documented deployment criteria',
+              'Set deployments as the minimum productivity metric and documented deployment criteria; DORA metrics computed daily since Feb 2026',
               'Automated deployment review: an agent checks each deployment against the productivity criteria'
             ],
             'Operated internal Notion agents',
             [
-              'Auto-generated meeting notes when Google Calendar events are created, with an agent drafting the agenda (141 notes in 7 weeks)',
-              'Labeled LLM cost by API service, with Grafana monitoring and alerts'
+              'Auto-generated meeting notes when Google Calendar events are created, with an agent drafting the agenda (141 notes in 7 weeks)'
             ]
           ],
           tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Node.js']
@@ -1016,8 +1029,8 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 1: "Four DORA metrics computed daily", 4: "PR #6186 merged, in v0.41.0", 2: "200+ tasks auto-classified/day (Aug 2026)", 15: "Owner assignment 33.6h → 0.4h", 6: "Measured on AKS 1.34", 5: "PR #124 merged", 8: "Serverless, scales to zero off-season", 11: "Self-initiated move to AWS, 2022", 12: "Spend tracked by API service and use, threshold alerts", 13: "Release review and task linking automated", 14: "Rolled out company-wide" },
-      order: [15, 2, 4, 1, 13, 8, 12, 14, 5, 10, 9, 11],
+      metrics: { 1: "Four DORA metrics computed daily", 4: "PR #6186 merged, in v0.41.0", 2: "200+ tasks auto-classified/day (Aug 2026)", 15: "First response 61% faster, leads processed per month up 86%", 6: "Measured on AKS 1.34", 5: "PR #124 merged", 8: "Serverless, scales to zero off-season", 11: "Self-initiated move to AWS, 2022", 12: "Per-provider LLM monitoring unified in one place", 13: "Release review and task linking automated", 14: "Rolled out company-wide" },
+      order: [15, 2, 12, 4, 1, 13, 8, 14, 5, 10, 9, 11],
       showMore: "Show more",
       showLess: "Show less",
       filters: {
@@ -1323,20 +1336,20 @@ export const content = {
         },
         {
           id: 12,
-          title: 'LLM Cost Labeling System',
+          title: 'Unified LLM Monitoring and Cost Labeling',
           category: 'DevOps & Infra',
           image: null,
-          description: "Labeled LLM calls with the API service they call (Vertex AI, AI Studio, OpenAI) and purpose, so spend can be tracked by purpose and an alert fires when a threshold is exceeded.",
-          how: "Spend had to be visible before AI use grew, so the internal LLM server code labels each call with the API service it calls (Vertex AI, OpenAI and others) and purpose.",
+          description: "Analyzed the logs of LLM calls going from multiple pods to Vertex AI, AI Studio, Amazon Bedrock (Claude) and OpenAI, unified monitoring that differed by provider in Grafana, and split spend by API service and purpose.",
+          how: "I analyzed LLM call logs from multiple pods and unified monitoring that differed by provider in Grafana. Spend is broken down by API service and purpose, and an alert fires when a threshold is exceeded.",
           details: {
-            problem: "Internal LLM usage was growing, but there was no way to tell which API service or which features the money was going to.",
-            decision: "I judged that spend by purpose had to be visible before AI use grew, so the internal LLM server code labels each call with the API service it calls and purpose.",
-            result: "Spend on Vertex AI, AI Studio and OpenAI is broken down by API service and purpose, and an alert fires when a threshold is exceeded.",
+            problem: "LLM requests from multiple pods went to Vertex AI, AI Studio, Amazon Bedrock (Claude) and OpenAI, but each provider had its own monitoring environment, so usage and cost could not be viewed on the same basis.",
+            decision: "I analyzed the call logs of each provider, labeled each call in the internal LLM server code with the API service it calls and its purpose, and unified the monitoring in Grafana on one consistent basis.",
+            result: "Spend is broken down by API service and purpose, and an alert fires when a threshold is exceeded.",
             learned: "This was an early task after joining, and it is where I learned the internal code rules and GraphQL conventions.",
             role: 'AX / Platform Engineer',
-            tech: ['GraphQL', 'Cost Monitoring', 'FinOps'],
+            tech: ['Grafana', 'GraphQL', 'Cost Monitoring', 'FinOps'],
             features: [
-              "Per-API-service (Vertex AI, AI Studio, OpenAI) LLM cost labeling",
+              "Per-API-service (Vertex AI, AI Studio, Amazon Bedrock, OpenAI) LLM cost labeling",
               "Usage monitoring and alerts when a limit is exceeded",
               "Wrote a guide for adding labels"
             ]
@@ -1348,19 +1361,20 @@ export const content = {
         },
         {
           id: 15,
-          title: 'Inbound Lead SLA System',
+          title: 'Inbound Lead Response Workflow Automation',
           category: 'Platform Engineering',
           image: null,
-          description: "Cut lead intake-to-owner assignment from 33.6h to 0.4h on average (both measured in business hours). Started by defining what counts as a \"response\" in the SLA, then built business-hours measurement, alerts, and escalation that hands neglected leads to someone more senior.",
-          how: "Assignment time alone can look good while what the customer feels is the first contact, so the SLA measures both, and owner assignment is compared before and after in the same business hours.",
+          description: "Started by defining what counts as a \"response\" in the SLA and built business-hours measurement and escalation, then shipped an automated workflow on top of it, from advertiser research and qualification to a first email draft the owner approves.",
+          how: "Assignment time alone can look good while what the customer feels is the first contact, so the SLA measures both, and before and after are compared in the same business hours.",
           details: {
-            problem: "It took 33.6 hours on average from lead intake to owner assignment, and only 9% of leads had an owner within an hour (in business hours). Nothing recorded when the customer was first contacted, so slow responses were found only afterwards, by chance.",
-            decision: "The problem sat inside the sales team's workflow, not in code, so before designing anything I followed the sales reps through their work and asked why contact was late and why an alert could not be acted on. The current design came out of those conversations.\n\nThe hardest part was defining \"response\". From the system's view it is when an owner is assigned; from sales' view it is when the customer is actually reached. Counting assignment alone makes the numbers look far better, but I kept both metrics and did not drop the less flattering first-contact one. The price is carrying a below-target metric into every report.\n\nThe SLA is measured in business hours only. Counting a Friday-evening inquiry picked up on Monday morning as a delay puts the metric out of step with reality. I narrowed alerts to hours when the owner can act instead of adding more, and neglected leads are handed to someone more senior instead.",
-            result: "Average time from intake to owner assignment fell from 33.6 hours to 0.4 hours, and leads assigned to an owner within an hour rose from 9% to 86%. Intake and assignment times were already being recorded, so before and after use the same fields and the same basis. The first-customer-contact metric is still short of target.",
+            problem: "Every lead had to be researched, judged and answered by hand, and leads that did not fit a product were dropped without a reply. Owner assignment after intake was also slow, and nothing recorded when the customer was first contacted, so slow responses were found only afterwards, by chance.",
+            decision: "The problem sat inside the sales team's workflow, not in code, so before designing anything I followed the sales reps through their work and asked why contact was late and why an alert could not be acted on. The current design came out of those conversations.\n\nThe hardest part was defining \"response\". From the system's view it is when an owner is assigned; from sales' view it is when the customer is actually reached. Counting assignment alone makes the numbers look far better, but I kept both metrics and did not drop the less flattering first-contact one. The price is carrying a below-target metric into every report.\n\nThe SLA is measured in business hours only. Counting a Friday-evening inquiry picked up on Monday morning as a delay puts the metric out of step with reality. I narrowed alerts to hours when the owner can act instead of adding more, and neglected leads are handed to someone more senior instead.\n\nNext I automated the response itself. When an inquiry arrives, an LLM researches the advertiser through web search, judges it as a fit, unclear or not a fit, and drafts the first email. Customer replies are linked to the lead automatically, and the owner writes the follow-ups. Questions that need a person, such as pricing or contracts, go to the owner from the start, and no email reaches a customer until the owner approves it.",
+            result: "Comparing before and after the workflow went live in November 2026, average time from intake to first response fell 61% (25.5 to 10.0 business hours). First response is the earlier of the status change to in progress and the first email. Leads processed per month by the agency team rose 86%, including backlog cleanup. The share answered within an hour is still short of target.",
             learned: "The moment you switch to the flattering definition, a metric stops being a tool for improvement and becomes a number for reporting.",
             role: 'DevOps / FDE',
-            tech: ['Notion', 'Backoffice', 'SLA Metrics', 'Alerting', 'Data Backfill'],
+            tech: ['LLM Workflow', 'Notion', 'Backoffice', 'SLA Metrics', 'Alerting', 'Data Backfill'],
             features: [
+              "Advertiser research, qualification and first-email drafts generated automatically; only owner-approved emails are sent",
               "Intake, owner assignment and first customer contact timestamps recorded automatically on one basis",
               "SLA measured automatically in business hours (weekends, holidays, after-hours excluded)",
               "Alerts only in hours the owner can act, escalation for neglected leads, live monitoring screen",
@@ -1439,9 +1453,9 @@ export const content = {
       cta: "プロジェクトを見る",
       label: "Software Engineer · BUZZ & BEYOND 2026~",
       highlights: [
-        { label: "DevOps", text: "Terraform GitOps 環境を構築（Atlantis）、開発者ローカルの Access Key を回収" },
+        { label: "DevOps", text: "Terraform GitOps 環境を構築（Atlantis）、開発者ローカルの Access Key を回収、プロバイダーごとに異なる LLM モニタリングを Grafana に統合" },
         { label: "Open Source", text: "オープンソース貢献（Bug Fix）：CNCF Atlantis 公式リリース v0.41.0 に反映" },
-        { label: "AX", text: "リードの担当者割り当てを平均 33.6 時間から 0.4 時間に短縮（営業時間基準）。ピープルアナリティクスと開発生産性の測定を自動化" },
+        { label: "AX", text: "インバウンドリード対応の自動化ワークフローを構築し、導入前後で初回対応までの時間を平均 61% 短縮（営業時間基準）。ピープルアナリティクスと開発生産性の測定を自動化" },
         { label: "Community", text: "AWS Student Builder Group（東国大学）リーダー（最高レベル Apex バッジ）、Notion Campus Leader" }
       ],
       links: [
@@ -1571,14 +1585,15 @@ export const content = {
           company: 'BUZZ & BEYOND',
           period: '2026.07 ~ 在職中',
           description: [
-            'インバウンドリードの担当者割り当てを改善',
+            'インバウンドリード対応の自動化ワークフローを構築',
             [
-              '営業時間基準で、受付から担当者割り当てまでの平均を 33.6 時間から 0.4 時間へ短縮',
-              '割り当て時間を自動計測し、放置リードの通知とエスカレーションを構築'
+              '問い合わせの受付と同時に、広告主の調査、適合度の判定、初回メールの下書きまで自動処理し、担当者は確認と承認に集中できるように構築',
+              '本番導入の前後で、受付から初回対応までの時間を平均 61% 短縮（営業時間基準）、エージェンシーチームの月間リード処理数は 86% 増加',
+              '対応時間を自動計測し、放置リードの通知とエスカレーションを構築'
             ],
-            'リード管理と問い合わせ対応の自動化',
+            'リード管理と動画検収の自動化',
             [
-              'リード管理パイプラインと CRM を構築・運用、CS とリード対応エージェントを構築'
+              'リード管理パイプラインと CRM を構築・運用、動画検収エージェントを構築'
             ]
           ],
           tags: ['Notion', 'AI Agent', 'CRM']
@@ -1590,6 +1605,7 @@ export const content = {
           description: [
             'Terraform GitOps 環境を構築（Atlantis）',
             [
+              'Atlantis を Kubernetes にデプロイし、PR 単位の承認で Terraform 作業の記録を確保',
               'AWS AssumeRole の最小権限に移行、開発者ローカルの Access Key を回収',
               'オープンソース貢献（Bug Fix）：Atlantis 公式リリース v0.41.0 に反映（[PR #6186](https://github.com/runatlantis/atlantis/pull/6186)）'
             ],
@@ -1598,15 +1614,19 @@ export const content = {
               'FLEX の勤怠と Notion の業務記録を収集し、メンバー別の業務量の測定を自動化',
               'C-level の意思決定用レポートを自動化し、業務が集中しているメンバーを確認'
             ],
+            'LLM モニタリングの統合とコストラベリング',
+            [
+              '複数の Pod からの LLM 呼び出しログを分析し、Vertex AI、AI Studio、Amazon Bedrock（Claude）、OpenAI ごとに異なっていたモニタリングを Grafana に統合',
+              '呼び出し先サービス別、用途別のコストラベリングと、しきい値超過の通知を構築'
+            ],
             '開発生産性の測定自動化',
             [
-              'デプロイ件数を生産性の最小指標に定め、デプロイ基準を文書化',
+              'デプロイ件数を生産性の最小指標に定め、デプロイ基準を文書化、2026.02 から DORA 指標を毎日自動算出',
               'デプロイ時にエージェントが生産性基準に合うデプロイかを確認する、デプロイ検収を自動化'
             ],
             '社内 Notion エージェントの運用',
             [
-              'Google Calendar で予定を作成すると議事録を自動生成し、エージェントが Agenda を事前作成（7 週間で 141 件）',
-              'LLM の呼び出し先サービス別にコストをラベリングし、Grafana でモニタリングと Alert を構築'
+              'Google Calendar で予定を作成すると議事録を自動生成し、エージェントが Agenda を事前作成（7 週間で 141 件）'
             ]
           ],
           tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Node.js']
@@ -1767,8 +1787,8 @@ export const content = {
     },
     portfolio: {
       title: "Other Projects",
-      metrics: { 4: "DORA 4指標を毎日自動算出", 2: "PR #6186 マージ、v0.41.0 に収録", 3: "日次 200件+ 自動分類（2026.08 実測）", 15: "担当者割り当て 33.6時間 → 0.4時間", 6: "AKS 1.34 実測", 5: "PR #124 マージ", 8: "学期初めだけ伸びるサーバーレス構成", 11: "2022年に自主的に移行", 12: "呼び出し先サービスと用途別の支出追跡、しきい値アラート", 13: "リリースレビューとタスク紐付けを自動化", 14: "全社展開" },
-      order: [15, 3, 2, 4, 13, 8, 12, 14, 5, 10, 9, 11],
+      metrics: { 4: "DORA 4指標を毎日自動算出", 2: "PR #6186 マージ、v0.41.0 に収録", 3: "日次 200件+ 自動分類（2026.08 実測）", 15: "初回対応まで平均 61% 短縮、月間リード処理数 86% 増加", 6: "AKS 1.34 実測", 5: "PR #124 マージ", 8: "学期初めだけ伸びるサーバーレス構成", 11: "2022年に自主的に移行", 12: "プロバイダー別の LLM モニタリングを一か所に統合", 13: "リリースレビューとタスク紐付けを自動化", 14: "全社展開" },
+      order: [15, 3, 12, 2, 4, 13, 8, 14, 5, 10, 9, 11],
       showMore: "もっと見る",
       showLess: "閉じる",
       filters: {
@@ -2052,20 +2072,20 @@ export const content = {
         },
         {
           id: 12,
-          title: 'LLM コストのラベリング基盤構築',
+          title: 'LLM モニタリングの統合とコストラベリング',
           category: 'DevOps & Infra',
           image: null,
-          description: "LLM の呼び出しごとに呼び出し先サービス（Vertex AI、AI Studio、OpenAI）と用途のラベルを付け、用途別に支出を追跡し、しきい値を超えると通知が届くようにしました。",
-          how: "AI の利用を広げる前に、どこに費用がかかっているかが見える必要があると判断し、社内 LLM サーバーのコードで呼び出しごとに呼び出し先サービス（Vertex AI、OpenAI など）と用途のラベルを付けました。",
+          description: "複数の Pod から Vertex AI、AI Studio、Amazon Bedrock（Claude）、OpenAI へ送られていた LLM 呼び出しのログを分析し、プロバイダーごとに異なっていたモニタリングを Grafana に統合して、呼び出し先サービス別、用途別に支出を追跡できるようにしました。",
+          how: "複数の Pod からの LLM 呼び出しログを分析し、プロバイダーごとに異なっていたモニタリングを Grafana に統合しました。支出は呼び出し先サービス別、用途別に確認でき、しきい値を超えると通知が届きます。",
           details: {
-            problem: "社内のLLM利用が増えましたが、どの呼び出し先サービスのモデルに、どの機能で費用がかかっているのか分かりませんでした。",
-            decision: "AIの利用を広げる前に用途別の支出が見えている必要があると判断し、社内LLMサーバーのコードで呼び出しごとに呼び出し先サービスと用途のラベルを付けました。",
-            result: "Vertex AI、AI Studio、OpenAIの支出を呼び出し先サービス別、用途別に分けて確認でき、しきい値を超えると通知が届きます。",
+            problem: "複数の Pod からの LLM リクエストが Vertex AI、AI Studio、Amazon Bedrock（Claude）、OpenAI に送られていましたが、プロバイダーごとにモニタリング環境が異なり、使用量と費用を同じ基準で見ることができませんでした。",
+            decision: "プロバイダー別の呼び出しログを分析し、社内 LLM サーバーのコードで呼び出しごとに呼び出し先サービスと用途のラベルを付け、Grafana で一貫した基準で見られるように統合しました。",
+            result: "支出を呼び出し先サービス別、用途別に分けて確認でき、しきい値を超えると通知が届きます。",
             learned: "入社初期の課題として進めながら、社内のコード規約と GraphQL のコンベンションを身につけました。",
             role: 'AX / Platform Engineer',
-            tech: ['GraphQL', 'Cost Monitoring', 'FinOps'],
+            tech: ['Grafana', 'GraphQL', 'Cost Monitoring', 'FinOps'],
             features: [
-              "呼び出し先サービス別（Vertex AI、AI Studio、OpenAI）のLLMコストラベリング",
+              "呼び出し先サービス別（Vertex AI、AI Studio、Amazon Bedrock、OpenAI）のLLMコストラベリング",
               "使用量のモニタリングと上限超過時の通知",
               "ラベル作成ガイドを文書化"
             ]
@@ -2074,19 +2094,20 @@ export const content = {
         },
         {
           id: 15,
-          title: 'インバウンドリードの SLA の仕組み構築',
+          title: 'インバウンドリード対応の自動化ワークフロー構築',
           category: 'Platform Engineering',
           image: null,
-          description: "リード受付から担当者割り当てまでの平均を 33.6 時間から 0.4 時間へ短縮しました（改善前後とも営業時間基準）。「応答」を何と見なすかという SLA の定義から始め、営業時間基準の自動計測、通知、放置されたリードを上位職の人に引き継ぐエスカレーションまで作りました。",
-          how: "担当者の割り当てだけを数えれば数字は良く見えても、顧客が感じる応答は最初の連絡なので、SLA を割り当て時刻と顧客への初回連絡の二つで測り、担当者割り当ては改善前後を同じ営業時間基準で比べました。",
+          description: "「応答」を何と見なすかという SLA の定義から始めて、営業時間基準の自動計測とエスカレーションを作り、その上に広告主の調査、適合度の判定、初回メールの下書き、担当者の承認後の送信までをつなぐ自動化ワークフローを本番に導入しました。",
+          how: "担当者の割り当てだけを数えれば数字は良く見えても、顧客が感じる応答は最初の連絡なので、SLA を割り当て時刻と顧客への初回連絡の二つで測り、改善前後を同じ営業時間基準で比べました。",
           details: {
-            problem: "リードの受付から担当者の割り当てまで平均 33.6 時間かかり、1 時間以内に担当者が割り当てられる割合は 9% でした（営業時間基準）。顧客への最初の連絡がいつ行われたのかは指標として残らず、対応の遅れは後から偶然見つかるだけでした。",
-            decision: "問題はコードではなく営業組織の業務の流れの中にあったため、設計の前に営業担当者の仕事に付いて回って聞きました。なぜ連絡が遅れたのか、通知を見ても動けなかった理由は何か。今の設計はその対話から出てきました。\n\n最も難しかったのは「応答」の定義でした。システムの視点では担当者が割り当てられた時刻が自然で、営業の視点では顧客に実際に連絡がついた時刻です。割り当てだけを数えれば数字はずっと良く見えますが、二つの指標を両方残し、より不利な「顧客への初回連絡」の基準を捨てないことにしました。その代わり、成果を報告するたびに未達の指標も一緒に持っていくことになります。\n\nSLA は営業時間基準でのみ測りました。金曜の夜の問い合わせを月曜の朝に受けたものまで遅延と数えると、指標が現実とずれるからです。通知は増やさず、担当者が対応できる時間帯に絞り、代わりに放置されたリードは上位職の人に引き継がれるようにしました。",
-            result: "受付から担当者割り当てまでの平均は 33.6 時間から 0.4 時間に縮まり、1 時間以内に担当者が割り当てられる割合は 9% から 86% に上がりました。受付と割り当ての時刻は以前から記録されていた項目なので、前後を同じ項目、同じ基準で計算しています。顧客への初回連絡を基準にした指標は、まだ目標に届いていません。",
+            problem: "すべてのリードを人が直接調べ、判断し、返信を書く必要があり、商品に合わないリードは対応されないまま終わっていました。受付から担当者の割り当てまでも時間がかかり、顧客への最初の連絡がいつ行われたのかは指標として残らず、対応の遅れは後から偶然見つかるだけでした。",
+            decision: "問題はコードではなく営業組織の業務の流れの中にあったため、設計の前に営業担当者の仕事に付いて回って聞きました。なぜ連絡が遅れたのか、通知を見ても動けなかった理由は何か。今の設計はその対話から出てきました。\n\n最も難しかったのは「応答」の定義でした。システムの視点では担当者が割り当てられた時刻が自然で、営業の視点では顧客に実際に連絡がついた時刻です。割り当てだけを数えれば数字はずっと良く見えますが、二つの指標を両方残し、より不利な「顧客への初回連絡」の基準を捨てないことにしました。その代わり、成果を報告するたびに未達の指標も一緒に持っていくことになります。\n\nSLA は営業時間基準でのみ測りました。金曜の夜の問い合わせを月曜の朝に受けたものまで遅延と数えると、指標が現実とずれるからです。通知は増やさず、担当者が対応できる時間帯に絞り、代わりに放置されたリードは上位職の人に引き継がれるようにしました。\n\n次に、対応そのものを自動化しました。問い合わせが届くと、LLM がウェブ検索で広告主を調べ、適合、判断が難しい、不適合に分類し、初回メールの下書きを作ります。顧客からの返信は該当リードに自動でひも付き、その後の返信は担当者が直接書きます。価格や契約など人が判断すべき問い合わせは最初から担当者が対応し、顧客に出るメールは担当者が一通ずつ承認しなければ送信されないようにしました。",
+            result: "2026 年 11 月に自動化ワークフローを本番導入した前後を比べると、受付から初回対応までの時間は平均 61% 短縮しました（営業時間基準で 25.5 時間から 10.0 時間）。初回対応は、対応中に変わった時刻と最初のメールを送った時刻の早い方です。エージェンシーチームが 1 か月に処理したリード数は、滞留分の整理を含めて 86% 増えました。1 時間以内に対応する割合は、まだ目標に届いていません。",
             learned: "有利な基準に乗り換えた瞬間、指標は改善の道具ではなく報告用の数字になります。",
             role: 'DevOps / FDE',
-            tech: ['Notion', 'Backoffice', 'SLA Metrics', 'アラート', 'Data Backfill'],
+            tech: ['LLM Workflow', 'Notion', 'Backoffice', 'SLA Metrics', 'アラート', 'Data Backfill'],
             features: [
+              "広告主の調査、適合度の判定、初回メールの下書きを自動生成し、担当者が承認したメールだけを送信",
               "受付、担当者割り当て、顧客への初回連絡の 3 区間の時刻を同じ基準で自動記録",
               "営業時間基準で SLA を自動計測（週末、祝日、時間外を除外）",
               "対応できる時間帯のみの通知、放置リードのエスカレーション、リアルタイムのモニタリング画面",
