@@ -16,14 +16,6 @@
     width: 100%;
 }
 
-.hero-label {
-    font-family: monospace;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #778DA9;
-    margin-bottom: 14px;
-}
-
 .hero-title {
     font-family: var(--font-heading);
     font-size: clamp(2.6rem, 7vw, 4.5rem);

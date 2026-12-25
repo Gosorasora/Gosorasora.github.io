@@ -6,7 +6,6 @@ export const content = {
       subtitle: "Software Engineer.",
       description: "인프라를 만들 때도, 사내 업무를 자동화할 때도 그것을 쓸 사람의 이야기를 먼저 듣습니다.\n사람과의 연결을 중시하는 소프트웨어 엔지니어입니다. 인프라와 AX로 팀의 일을 잇고, 전공과 동아리가 다른 개발자들이 섞이는 커뮤니티를 만들고 이끌어 왔습니다.\n영업팀 Lead 배정처럼 개발 밖의 업무도 담당자를 직접 인터뷰해 측정 기준부터 세웁니다.",
       cta: "프로젝트 보기",
-      label: "Software Engineer · BUZZ & BEYOND 2026~",
       highlights: [
         { label: "DevOps", text: "Terraform GitOps 환경 구축 (Atlantis), 개발자 로컬 Access Key 회수, 제공사마다 다르던 LLM 모니터링을 Grafana로 통합" },
         { label: "Open Source", text: "오픈소스 기여 (Bug Fix): CNCF Atlantis 공식 릴리스 v0.41.0 반영" },
@@ -697,7 +696,6 @@ export const content = {
       subtitle: "Software Engineer.",
       description: "Whether I build infrastructure or automate internal work, I start by listening to the people who will use it.\nI'm a software engineer who cares about connecting people. I tie teams' work together through infrastructure and AI transformation (AX), and I've built and run communities that bring together developers across majors and student clubs.\nEven outside engineering, such as sales lead assignment, I interview the people doing the work and set the measurement criteria first.",
       cta: "Check out my work",
-      label: "Software Engineer · BUZZ & BEYOND 2026~",
       highlights: [
         { label: "DevOps", text: "Built a Terraform GitOps environment (Atlantis); revoked developer local access keys; unified per-provider LLM monitoring in Grafana" },
         { label: "Open Source", text: "Open source contribution (Bug Fix): shipped in CNCF Atlantis official release v0.41.0" },
@@ -1449,7 +1447,6 @@ export const content = {
       subtitle: "Software Engineer.",
       description: "インフラを作るときも社内業務を自動化するときも、まずそれを使う人の話を聞きます。\n人とのつながりを大切にするソフトウェアエンジニアです。インフラと AX でチームの仕事をつなぎ、専攻やサークルの異なる開発者が交わるコミュニティをつくり、率いてきました。\n営業チームのリード割り当てのような開発外の業務も、担当者に直接ヒアリングして測定基準から定めます。",
       cta: "プロジェクトを見る",
-      label: "Software Engineer · BUZZ & BEYOND 2026~",
       highlights: [
         { label: "DevOps", text: "Terraform GitOps 環境を構築（Atlantis）、開発者ローカルの Access Key を回収、プロバイダーごとに異なる LLM モニタリングを Grafana に統合" },
         { label: "Open Source", text: "オープンソース貢献（Bug Fix）：CNCF Atlantis 公式リリース v0.41.0 に反映" },

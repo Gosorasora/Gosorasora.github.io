@@ -21,7 +21,6 @@ const Hero = () => {
   return (
     <section id="home" className="hero-section">
       <div className="container hero-container" key={language}>
-        <motion.p className="hero-label" {...fade(0)}>{t.label}</motion.p>
         <motion.h1 className="hero-title" {...fade(0.05)}>{t.title}</motion.h1>
         <motion.p className="hero-description" {...fade(0.1)}>{t.description.split('\n')[0]}</motion.p>
 
