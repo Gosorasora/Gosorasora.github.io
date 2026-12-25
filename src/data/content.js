@@ -10,7 +10,7 @@ export const content = {
       highlights: [
         { label: "DevOps", text: "Terraform GitOps 환경 구축 (Atlantis), 개발자 로컬 Access Key 회수, 제공사마다 다르던 LLM 모니터링을 Grafana로 통합" },
         { label: "Open Source", text: "오픈소스 기여 (Bug Fix): CNCF Atlantis 공식 릴리스 v0.41.0 반영" },
-        { label: "AX", text: "인바운드 Lead 응대 자동화 워크플로우 구축, 첫 대응 시간 평균 61% 단축(영업시간 기준), People Analytics와 개발 생산성 측정 자동화" },
+        { label: "AX", text: "인바운드 Lead 응대 자동화 워크플로우 구축, 첫 대응 시간 평균 61% 단축, People Analytics와 개발 생산성 측정 자동화" },
         { label: "Community", text: "AWS SBG at DGU Leader (최고 레벨 Apex 배지), Notion Campus Leader" }
       ],
       links: [
@@ -142,12 +142,12 @@ export const content = {
             '인바운드 Lead 응대 자동화 워크플로우 구축',
             [
               '문의 접수부터 광고주 조사, 적합도 판정, 첫 메일 초안까지 자동 처리하고 담당자는 검토와 승인에 집중하도록 전환',
-              '접수에서 첫 대응까지 걸리는 시간 평균 61% 단축(영업시간 기준), 에이전시 월 처리 Lead 수 86% 증가',
+              '접수에서 첫 대응까지 걸리는 시간 평균 61% 단축, 에이전시 월 처리 Lead 수 86% 증가',
               '응대 시간 자동 측정, 방치 Lead 알림과 Escalation 구축'
             ],
             'Lead 관리와 영상 검수 자동화',
             [
-              'Lead 관리 파이프라인과 CRM 구축 및 운영, 영상 검수 에이전트 구축'
+              'Lead 관리 파이프라인과 CRM 구축 및 운영, 멀티모달 에이전트 구축'
             ]
           ],
           tags: ['Notion', 'AI Agent', 'CRM']
@@ -175,12 +175,12 @@ export const content = {
             ],
             '개발 생산성 측정 자동화',
             [
-              '배포 건을 생산성의 최소 지표로 지정하고 배포 기준 문서화, 2026.02부터 DORA 지표 매일 자동 산출',
+              '배포 건을 생산성의 최소 지표로 지정하고 배포 기준 문서화, DORA 지표 매일 자동 산출',
               '배포 시 에이전트가 생산성 기준에 맞는 배포인지 확인하는 배포 검수 자동화, 관련 반복 업무 시간 71% 감소'
             ],
-            'Notion 사내 에이전트 운영',
+            'Notion 기반 문서화와 반복 업무 자동화',
             [
-              'Google Calendar 일정 생성 시 회의록 자동 생성, 에이전트가 Agenda 선작성 (7주간 141건)'
+              '회의록 생성부터 Agenda 작성, 회의 요약, Action Item 추출까지 회의 워크플로우 자동화'
             ]
           ],
           tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Node.js']
@@ -215,7 +215,6 @@ export const content = {
           period: '2026.08 ~ 현재',
           description: [
             'Notion 컨퍼런스 개최: 「노션을 AI 시대의 허브처럼 사용하기」 중상급 세션 진행 (2026.11.13, 동국대학교, 약 70명 참석, [LinkedIn 후기](https://www.linkedin.com/feed/update/urn:li:activity:7530658335247933440/))',
-            '교내 Notion 공식 캠퍼스 리더로 활동, 사내 업무 자동화 사례 공유',
             'Notion Marketplace 템플릿 공유',
             [
               '[대학생 개발 프로젝트 관리 허브](https://www.notion.com/ko/templates/student-dev-project-hub)',
@@ -702,7 +701,7 @@ export const content = {
       highlights: [
         { label: "DevOps", text: "Built a Terraform GitOps environment (Atlantis); revoked developer local access keys; unified per-provider LLM monitoring in Grafana" },
         { label: "Open Source", text: "Open source contribution (Bug Fix): shipped in CNCF Atlantis official release v0.41.0" },
-        { label: "AI Automation", text: "Built an automated inbound lead response workflow; average time to first response down 61% (business hours); automated People Analytics and engineering productivity measurement" },
+        { label: "AI Automation", text: "Built an automated inbound lead response workflow; average time to first response down 61%; automated People Analytics and engineering productivity measurement" },
         { label: "Community", text: "Leader, AWS Student Builder Group at Dongguk University (top-level Apex badge); Notion Campus Leader" }
       ],
       links: [
@@ -835,12 +834,12 @@ export const content = {
             'Built an automated inbound lead response workflow',
             [
               'From intake, advertiser research, qualification and the first email draft run automatically, so owners focus on review and approval',
-              'Average time from intake to first response down 61% (business hours) and leads processed per month by the agency team up 86%',
+              'Average time from intake to first response down 61% and leads processed per month by the agency team up 86%',
               'Automated response-time measurement, with alerts and escalation for untouched leads'
             ],
             'Automated lead management and video review',
             [
-              'Built and run the lead management pipeline and CRM; built a video-review agent'
+              'Built and run the lead management pipeline and CRM; built a multimodal agent'
             ]
           ],
           tags: ['Notion', 'AI Agent', 'CRM']
@@ -868,12 +867,12 @@ export const content = {
             ],
             'Automated engineering productivity measurement',
             [
-              'Set deployments as the minimum productivity metric and documented deployment criteria; DORA metrics computed daily since Feb 2026',
+              'Set deployments as the minimum productivity metric and documented deployment criteria; DORA metrics computed daily',
               'Automated deployment review: an agent checks each deployment against the productivity criteria; related repetitive work down 71%'
             ],
-            'Operated internal Notion agents',
+            'Documentation and repetitive work automated on Notion',
             [
-              'Auto-generated meeting notes when Google Calendar events are created, with an agent drafting the agenda (141 notes in 7 weeks)'
+              'Automated the meeting workflow: creating notes, drafting the agenda, summarizing and extracting action items'
             ]
           ],
           tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Node.js']
@@ -908,7 +907,6 @@ export const content = {
           period: '2026.08 ~ Present',
           description: [
             'Hosted a Notion conference: led an intermediate-to-advanced session, "Using Notion as a hub for the AI era" (2026.11.13, Dongguk University, about 70 attendees, [LinkedIn recap](https://www.linkedin.com/feed/update/urn:li:activity:7530658335247933440/))',
-            'Official Notion Campus Leader on campus, sharing workplace automation cases',
             'Shared templates on the Notion Marketplace',
             [
               '[Student Dev Project Hub](https://www.notion.com/ko/templates/student-dev-project-hub)',
@@ -1455,7 +1453,7 @@ export const content = {
       highlights: [
         { label: "DevOps", text: "Terraform GitOps 環境を構築（Atlantis）、開発者ローカルの Access Key を回収、プロバイダーごとに異なる LLM モニタリングを Grafana に統合" },
         { label: "Open Source", text: "オープンソース貢献（Bug Fix）：CNCF Atlantis 公式リリース v0.41.0 に反映" },
-        { label: "AX", text: "インバウンドリード対応の自動化ワークフローを構築し、初回対応までの時間を平均 61% 短縮（営業時間基準）。ピープルアナリティクスと開発生産性の測定を自動化" },
+        { label: "AX", text: "インバウンドリード対応の自動化ワークフローを構築し、初回対応までの時間を平均 61% 短縮。ピープルアナリティクスと開発生産性の測定を自動化" },
         { label: "Community", text: "AWS Student Builder Group（東国大学）リーダー（最高レベル Apex バッジ）、Notion Campus Leader" }
       ],
       links: [
@@ -1588,12 +1586,12 @@ export const content = {
             'インバウンドリード対応の自動化ワークフローを構築',
             [
               '問い合わせの受付と同時に、広告主の調査、適合度の判定、初回メールの下書きまで自動処理し、担当者は確認と承認に集中できるように構築',
-              '受付から初回対応までの時間を平均 61% 短縮（営業時間基準）、エージェンシーチームの月間リード処理数は 86% 増加',
+              '受付から初回対応までの時間を平均 61% 短縮、エージェンシーチームの月間リード処理数は 86% 増加',
               '対応時間を自動計測し、放置リードの通知とエスカレーションを構築'
             ],
             'リード管理と動画検収の自動化',
             [
-              'リード管理パイプラインと CRM を構築・運用、動画検収エージェントを構築'
+              'リード管理パイプラインと CRM を構築・運用、マルチモーダルエージェントを構築'
             ]
           ],
           tags: ['Notion', 'AI Agent', 'CRM']
@@ -1621,12 +1619,12 @@ export const content = {
             ],
             '開発生産性の測定自動化',
             [
-              'デプロイ件数を生産性の最小指標に定め、デプロイ基準を文書化、2026.02 から DORA 指標を毎日自動算出',
+              'デプロイ件数を生産性の最小指標に定め、デプロイ基準を文書化、DORA 指標を毎日自動算出',
               'デプロイ時にエージェントが生産性基準に合うデプロイかを確認する、デプロイ検収を自動化、関連する反復作業時間を 71% 削減'
             ],
-            '社内 Notion エージェントの運用',
+            'Notion を使った文書化と反復業務の自動化',
             [
-              'Google Calendar で予定を作成すると議事録を自動生成し、エージェントが Agenda を事前作成（7 週間で 141 件）'
+              '議事録の生成から Agenda の作成、会議の要約、アクションアイテムの抽出まで、会議ワークフローを自動化'
             ]
           ],
           tags: ['Kubernetes', 'Terraform', 'Atlantis', 'AWS', 'Notion', 'Argo Workflows', 'Datadog', 'Grafana', 'Gemini', 'Node.js']
@@ -1661,7 +1659,6 @@ export const content = {
           period: '2026.08 ~ 現在',
           description: [
             'Notion カンファレンスを開催：「AI 時代のハブとして Notion を使う」中上級セッションを実施（2026.11.13、東国大学校、約70名参加、[LinkedIn 後記](https://www.linkedin.com/feed/update/urn:li:activity:7530658335247933440/)）',
-            '学内の Notion 公式キャンパスリーダーとして活動、社内業務自動化事例を共有',
             'Notion マーケットプレイスでテンプレートを共有',
             [
               '[大学生開発プロジェクト管理ハブ](https://www.notion.com/ko/templates/student-dev-project-hub)',
